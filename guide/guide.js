@@ -66,7 +66,7 @@
       for (var i = 0; i < authors.length; i++) if (authors[i].id === a.authorId) author = authors[i];
     }
     return {
-      id: a.id, title: a.title || '', slug: a.slug || slugify(a.title),
+      id: a.id, title: a.title || '', slug: a.slug || slugify(a.title), href: a.href || '',
       excerpt: a.excerpt || '', content: a.content || [],
       featuredImage: normImage(a.featuredImage),
       galleryImages: (a.galleryImages || []).map(normImage),
@@ -153,7 +153,7 @@
     for (var i = 0; i < D.categories.length; i++) if (D.categories[i].slug === slug) return D.categories[i];
     return { name: slug, slug: slug };
   }
-  function urlOf(a) { return (window.GUIDE_BASE || '') + 'article.html?slug=' + encodeURIComponent(a.slug); }
+  function urlOf(a) { return a.href || ((window.GUIDE_BASE || '') + 'article.html?slug=' + encodeURIComponent(a.slug)); }
 
   /* ── COMPONENTS ── */
   function Media(image, opts) {
@@ -264,8 +264,37 @@
   Object.defineProperty(G, 'data', { get: function () { return D; } });
   window.Guide = G;
 
+  /* ── Bài viết từ trình viết Blog (content/blog.json) cũng hiện trong Wedding Guide.
+     Chỉ lấy bài mới có ảnh bìa (bỏ 3 bài cũ dạng trang tĩnh). Bấm vào sẽ mở /blog/<slug>. ── */
+  var BLOG_URL = CONTENT.replace(/guide\.json$/, 'blog.json');
+  var BLOG_CAT = { tips: 'planning', beauty: 'makeup', photography: 'photography', wedding: 'wedding-day', dress: 'dress', budget: 'budget' };
+  var blogPosts = [];
+  function blogToArticles(j) {
+    var posts = (j && j.posts) || [];
+    var list = posts.filter(function (p) { return p && !p.legacy && p.cover && p.slug && p.status === 'published'; })
+      .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    return list.map(function (p, i) {
+      var cat = /pre-?wedding/i.test(p.title + ' ' + p.slug) ? 'pre-wedding' : (BLOG_CAT[p.cat] || 'planning');
+      var cover = /^(https?:)?\//.test(p.cover) ? p.cover : '/' + p.cover;
+      return {
+        id: 'blog-' + p.id, title: p.title, slug: p.slug, href: '/blog/' + encodeURIComponent(p.slug),
+        excerpt: p.excerpt || '', category: cat, tags: [],
+        author: { name: p.author || 'NOW Studio', role: 'NOW Studio' },
+        featuredImage: { url: cover, alt: p.title }, status: 'published',
+        publishedAt: (p.date || '') + 'T09:00', readingTime: p.readMin || null,
+        featured: i === 0, sortOrder: i === 0 ? -1 : 0
+      };
+    });
+  }
+  function withBlog(d) {
+    var have = {};
+    d.articles.forEach(function (a) { have[a.slug] = 1; });
+    blogPosts.forEach(function (a) { if (!have[a.slug]) d.articles.push(normArticle(a, d.authors)); });
+    return d;
+  }
+
   function apply(raw) {
-    D = normalize(raw);
+    D = withBlog(normalize(raw));
     G.site = D.site;
     loaded = true;
     queue.splice(0).forEach(function (cb) { cb(G); });
@@ -278,10 +307,14 @@
         if (draft && draft.articles) { apply(draft); return; }
       } catch (e) { /* nháp hỏng → đọc file thật */ }
     }
-    fetch(CONTENT, { cache: 'no-store' })
+    var blog = fetch(BLOG_URL, { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { apply(j || window.GUIDE_DATA || {}); })
-      .catch(function () { apply(window.GUIDE_DATA || {}); });   // file:// hoặc mất mạng
+      .then(function (j) { blogPosts = blogToArticles(j); })
+      .catch(function () { blogPosts = []; });
+    var guide = fetch(CONTENT, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });   // file:// hoặc mất mạng
+    Promise.all([guide, blog]).then(function (res) { apply(res[0] || window.GUIDE_DATA || {}); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
@@ -289,7 +322,7 @@
   /* trang quản lý gửi nháp → vẽ lại ngay */
   window.addEventListener('message', function (e) {
     if (!e.data || e.data.type !== 'nowcms:draft' || e.data.section !== 'guide') return;
-    D = normalize(e.data.data);
+    D = withBlog(normalize(e.data.data));
     G.site = D.site;
     if (typeof window.guideRender === 'function') window.guideRender(G);
   });
