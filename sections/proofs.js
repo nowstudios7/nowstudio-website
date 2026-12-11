@@ -36,7 +36,7 @@
   function srcBy(id) { return find(SRCS, 'id', id); }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function isMedia(u) { return MEDIA.test(String(u || '').trim()); }
-  function validUrl(u) { u = String(u || '').trim(); return isMedia(u) || /^https:\/\/[^\s"'<>]+$/i.test(u); }
+  function validUrl(u) { u = String(u || '').trim(); return isMedia(u) || /^https:\/\/[^\s"'<>]+$/i.test(u) || (window.NOWEDIT_ON === true && /^blob:/.test(u)); }  /* blob: chỉ khi đang ở chế độ sửa (xem trước ảnh chưa đăng) */
   function abs(u) { u = String(u || '').trim(); return isMedia(u) ? BASE + u : u; }
   function isPublic(it) { return !!(it && it.status === 'published' && it.consent === true && (validUrl(it.src) || ((PREVIEW || DEMO) && it._demo && /^data:image\//.test(it.src)))); }
   function fullOf(it) { return abs(it.src); }
@@ -80,7 +80,8 @@
   });
   function apply(f) {
     C = cfgOf(f); PAGE = C.initial; shown = PAGE;
-    ALL = f.items.filter(isPublic).map(function (x) { var o = {}; for (var k in x) o[k] = x[k]; o._id = String(o._id || o.src); return o; });
+    API.order = f.items.map(function (x) { return x && String(x._id || x.src); });
+    ALL = f.items.filter(isPublic).map(function (x) { var o = {}; for (var k in x) o[k] = x[k]; o._id = String(o._id || o.src); o._ri = f.items.indexOf(x); return o; });
     [['fr-hero-img', f.heroImage], ['fr-cta-img', f.ctaImage]].forEach(function (p) { var el = $(p[0]); if (el && validUrl(p[1]) && el.getAttribute('src') !== abs(p[1])) el.src = abs(p[1]); });
     if (cat !== 'all' && !ALL.some(function (x) { return x.category === cat; })) cat = 'all';
     renderTabs();
@@ -130,6 +131,7 @@
       cache[key] = f;
     }
     f.dataset.id = it._id;
+    f.querySelector('img').setAttribute('data-cms-img', 'proofs|items.' + it._ri);   /* chế độ sửa: ảnh này là mục thứ mấy trong JSON */
     return f;
   }
   function say(t) {
@@ -186,6 +188,7 @@
     var f = first && colsEl.querySelector('[data-id="' + CSS.escape(first._id) + '"] .fr-open'); if (f) f.focus({ preventScroll: true });
   });
   window.addEventListener('resize', function () { if (ALL.length && lay() !== lkey) relayoutSoon(); if (lb && !lb.hidden) layout(true); });
+  API.render = function (f) { if (f && Array.isArray(f.items)) apply(f); };   /* chế độ sửa vẽ lại ngay sau khi thêm/xoá/đổi chỗ */
   API.openId = function (id) { if (ALL.some(function (x) { return x._id === id; })) open(id); };
 
   /* ── lightbox ── */

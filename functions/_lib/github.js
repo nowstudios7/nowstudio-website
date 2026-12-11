@@ -27,6 +27,15 @@ export async function getFile(env, path) {
   return { sha: j.sha };
 }
 
+/* Đọc nguyên văn một file chữ (vd. index.html) để sửa đúng chỗ. */
+export async function getText(env, path) {
+  const url = `${API}/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${path}?ref=${encodeURIComponent(env.GITHUB_BRANCH)}`;
+  const h = Object.assign({}, authHeaders(env.GITHUB_TOKEN), { Accept: 'application/vnd.github.raw' });
+  const res = await fetch(url, { headers: h });
+  if (!res.ok) throw new Error(`GitHub GET ${path} lỗi ${res.status}`);
+  return res.text();
+}
+
 export async function putFile(env, path, contentStr, message, sha) {
   const url = `${API}/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${path}`;
   const body = { message, content: b64encodeUnicode(contentStr), branch: env.GITHUB_BRANCH };

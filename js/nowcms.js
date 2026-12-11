@@ -23,7 +23,7 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function rich(s) { // *chữ* → in nghiêng gold · xuống dòng → <br>
-    return esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+    return esc(s).replace(/==([^=]+)==/g, '<mark class="hl">$1</mark>').replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
   }
   function get(obj, path) {
     return String(path).split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
@@ -47,6 +47,24 @@
       srcset: v.srcset || null
     };
   }
+  /* ── ảnh tải lên qua chế độ sửa: /media/photos/ten.webp (2000px) kèm ten-500/-900/-1400 ──
+     Dùng chung cho mọi phần của website: window.NOWMedia.sized(url, w) / .srcset(url) */
+  var MEDIA_RE = /^\/?(media\/photos\/[a-z0-9-]+)\.(webp|jpg)$/;
+  function sized(url, w) {
+    url = String(url || '');
+    var m = MEDIA_RE.exec(url);
+    if (m) return '/' + m[1] + (w >= 2000 ? '' : '-' + (w <= 500 ? 500 : w <= 900 ? 900 : 1400)) + '.' + m[2];
+    if (url.indexOf('res.cloudinary.com') > -1 && url.indexOf('/upload/') > -1 && !/\/upload\/w_/.test(url))
+      return url.replace('/upload/', '/upload/w_' + w + ',q_auto,f_auto/');
+    if (url.indexOf('images.unsplash.com') > -1) return url.split('?')[0] + '?w=' + w + '&q=80&auto=format&fit=crop';
+    return url;
+  }
+  function srcsetOf(url) {
+    if (!MEDIA_RE.test(String(url || ''))) return '';
+    return [500, 900, 1400, 2000].map(function (w) { return sized(url, w) + ' ' + w + 'w'; }).join(', ');
+  }
+  window.NOWMedia = { sized: sized, srcset: srcsetOf, isMedia: function (u) { return MEDIA_RE.test(String(u || '')); } };
+
   function imgAttrs(im) {
     var a = 'src="' + esc(im.url) + '" alt="' + esc(im.alt) + '"';
     if (im.srcset) a += ' srcset="' + esc([].concat(im.srcset).join(', ')) + '"';
@@ -106,25 +124,43 @@
       }
       if (v.href) el.setAttribute('href', v.href);
     },
-    imageList: function (el, v, f) {
-      var list = [].concat(v || []).map(normalizeImage).filter(function (i) { return i.url; });
+    /* một ảnh đơn đặt sẵn trong HTML (<img data-cms=…>): đổi src, thêm srcset nếu là ảnh tải lên */
+    image: function (el, v) {
+      var im = normalizeImage(v);
+      if (!im.url || el.tagName !== 'IMG') return;
+      if (im.alt) el.alt = im.alt;
+      if (el.getAttribute('src') === im.url && !el.hasAttribute('data-cms-touched')) return;   // giống HTML tĩnh → giữ nguyên (trừ khi chế độ sửa vừa đổi ảnh này)
+      var pic = el.parentNode && el.parentNode.tagName === 'PICTURE' ? el.parentNode : null;
+      if (pic) [].slice.call(pic.querySelectorAll('source')).forEach(function (s) { s.remove(); });
+      var set = srcsetOf(im.url);
+      if (set) { el.srcset = set; el.sizes = el.getAttribute('data-cms-sizes') || '100vw'; } else el.removeAttribute('srcset');
+      el.src = sized(im.url, 1400);
+    },
+    imageList: function (el, v, f, ctx) {
+      var raw = [].concat(v || []);
+      var list = raw.map(function (x, i) { var n = normalizeImage(x); n._i = i; return n; }).filter(function (i) { return i.url; });
       if (!list.length) return;
       el.innerHTML =
         list.map(function (im, i) {
-          return '<div class="slide' + (i === 0 ? ' active' : '') + '"><img ' + imgAttrs(im) + '></div>';
+          var set = srcsetOf(im.url), a = imgAttrs(im);
+          if (set) a = a.replace('src="' + esc(im.url) + '"', 'src="' + esc(sized(im.url, 1400)) + '" srcset="' + esc(set) + '" sizes="100vw"');
+          var tag = ctx ? ' data-cms-img="' + ctx + '|' + f.key + '.' + im._i + '"' : '';
+          return '<div class="slide' + (i === 0 ? ' active' : '') + '"><img loading="lazy"' + tag + ' ' + a + '></div>';
         }).join('') +
         '<div class="slider-dots">' + list.map(function (im, i) {
           return '<span class="sdot' + (i === 0 ? ' active' : '') + '" onclick="goSlide(' + i + ')" aria-label="Ảnh ' + (i + 1) + '"></span>';
         }).join('') + '</div>';
       if (f && f.onRender && typeof window[f.onRender] === 'function') window[f.onRender]();
     },
-    statList: function (el, v, f) {
-      var list = [].concat(v || []).filter(function (s) { return s && (s.value || s.label); });
+    statList: function (el, v, f, ctx) {
+      var raw = [].concat(v || []);
+      var list = raw.filter(function (s) { return s && (s.value || s.label); });
       if (!list.length) return;
       var keep = f && f.keepChild ? el.querySelector(f.keepChild) : null;
       el.innerHTML = list.map(function (s) {
-        return '<div class="stat-item"><span class="stat-num">' + esc(s.value) +
-               '</span><span class="stat-label">' + esc(s.label) + '</span></div>';
+        var at = function (k) { return ctx ? ' data-cms-txt="' + ctx + '|' + f.key + '.' + raw.indexOf(s) + '.' + k + '" data-fmt="plain"' : ''; };
+        return '<div class="stat-item"><span class="stat-num"' + at('value') + '>' + esc(s.value) +
+               '</span><span class="stat-label"' + at('label') + '>' + esc(s.label) + '</span></div>';
       }).join('');
       if (keep) el.appendChild(keep);
     }
@@ -141,7 +177,7 @@
       var v = get(doc.fields || doc, f.key);
       if (v === undefined || v === null) return;
       var fn = TYPES[f.type];
-      if (fn) fn(el, v, f);
+      if (fn) fn(el, v, f, name);
     });
     root.querySelectorAll && root.querySelectorAll('[data-cms-section="' + name + '"]').forEach(function (n) {
       n.setAttribute('data-cms-rev', doc._rev || '');
@@ -215,6 +251,7 @@
     schema: SCHEMA,
     sources: SOURCES,
     types: TYPES,
+    sized: sized,
     preview: PREVIEW,
     draftKey: draftKey,
     normalizeDoc: normalizeDoc,

@@ -149,6 +149,42 @@ window.NOWCMS_SCHEMA = {
       sanityType: 'section.social',
       groups: [],
       fields: []
+    },
+
+    /* Giao diện: tông màu của TOÀN BỘ website (trang chủ + trang con).
+       Áp dụng bằng js/now-theme.js, màu khai báo ở sections/now-theme.css.
+       Trang quản lý: admin/theme.html */
+    theme: {
+      title: 'Giao diện & màu',
+      icon: '◐',
+      external: true,
+      admin: 'theme.html',
+      source: 'content/theme.json',
+      sanityType: 'site.theme',
+      groups: [],
+      fields: []
+    },
+
+    /* Các phần dựng riêng của trang chủ mới: "Từng chi tiết" (5 chương ảnh chồng ảnh) và ảnh Lời mời cuối trang.
+       Sửa bằng chế độ sửa trực tiếp (/sua): bấm chữ để gõ, thả ảnh vào ảnh để thay. */
+    page: {
+      title: 'Trang chủ: Từng chi tiết & Lời mời',
+      icon: '◫',
+      source: 'content/page.json',
+      sanityType: 'section.page',
+      groups: [{ id: 'atelier', title: 'Từng chi tiết' }, { id: 'closing', title: 'Lời mời cuối trang' }],
+      fields: [0, 1, 2, 3, 4].reduce(function (all, i) {
+        var n = 'Chương ' + (i + 1) + ' · ';
+        return all.concat([
+          { key: 'atelier.' + i + '.name', target: 'page.atelier.' + i + '.name', type: 'text', group: 'atelier', label: n + 'tên' },
+          { key: 'atelier.' + i + '.desc', target: 'page.atelier.' + i + '.desc', type: 'text', group: 'atelier', label: n + 'mô tả' },
+          { key: 'atelier.' + i + '.tag', target: 'page.atelier.' + i + '.tag', type: 'text', group: 'atelier', label: n + 'nhãn góc' },
+          { key: 'atelier.' + i + '.bg', target: 'page.atelier.' + i + '.bg', type: 'image', group: 'atelier', label: n + 'ảnh nền (chỉ cảnh, không người)' },
+          { key: 'atelier.' + i + '.card', target: 'page.atelier.' + i + '.card', type: 'image', group: 'atelier', label: n + 'ảnh giữa' }
+        ]);
+      }, []).concat([
+        { key: 'closing.image', target: 'page.closing.image', type: 'image', group: 'closing', label: 'Ảnh nền Lời mời' }
+      ])
     }
 
     /* Section tiếp theo làm y hệt — ví dụ:

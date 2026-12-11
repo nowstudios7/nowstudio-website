@@ -1,0 +1,60 @@
+/* NOW·STUDIO · tông màu dùng chung cho TOÀN BỘ website.
+   Tông đang dùng do CMS quyết định: admin/theme.html → content/theme.json → js/now-theme.js
+   gắn data-palette="…" lên <html>. File này chỉ khai báo màu, không có bố cục.
+   Thêm tông mới: thêm một khối [data-palette="ten"] bên dưới + một dòng trong js/now-theme.js (PALETTES). */
+
+:root,
+[data-palette="toi"] {           /* A · Phòng tối: đen ấm, giấy ảnh trung tính, đỏ đèn an toàn */
+  --dark: #0F0E0D;  --dark-2: #1A1816;  --dark-3: #252220;
+  --paper: #EEEDE9; --paper-2: #E2E0DA;
+  --ink-d: #EDE8E1; --ink-d-soft: #A39B92;
+  --ink-l: #1A1816; --ink-l-soft: #5B554F;
+  --accent: #E0614A; --accent-l: #B0381F; --accent-ink: #160B08;
+  --print: #F6F4EF;
+}
+[data-palette="rung"] {          /* B · Rừng & hổ phách */
+  --dark: #0E1714;  --dark-2: #16221D;  --dark-3: #203029;
+  --paper: #ECEEE9; --paper-2: #DEE3DB;
+  --ink-d: #E8ECE5; --ink-d-soft: #9BA79E;
+  --ink-l: #14201B; --ink-l-soft: #52605A;
+  --accent: #E3A54B; --accent-l: #8F5A10; --accent-ink: #1A1305;
+  --print: #F4F5F1;
+}
+[data-palette="navy"] {          /* C · Mực navy */
+  --dark: #0C1423;  --dark-2: #142036;  --dark-3: #1D2B45;
+  --paper: #EDF0F3; --paper-2: #DEE3EA;
+  --ink-d: #E8ECF3; --ink-d-soft: #98A3B6;
+  --ink-l: #101A2B; --ink-l-soft: #4D596C;
+  --accent: #7D97FF; --accent-l: #2D4CCB; --accent-ink: #070D1E;
+  --print: #F5F6F8;
+}
+[data-palette="gach"] {          /* D · Ô liu & gạch */
+  --dark: #1F231A;  --dark-2: #2A2F23;  --dark-3: #353B2D;
+  --paper: #ECEBE5; --paper-2: #DFDDD3;
+  --ink-d: #ECE9DF; --ink-d-soft: #A9A797;
+  --ink-l: #23271D; --ink-l-soft: #5A5C4D;
+  --accent: #DD7A57; --accent-l: #A3462A; --accent-ink: #1C0D07;
+  --print: #F5F4EF;
+}
+
+/* Trang con (Wedding Guide, Feedback...) là trang nền sáng: nối các biến cũ
+   của site-base.css / guide.css / proofs-page.css vào tông đang chọn.
+   Trang chủ ghi đè lại các biến này trong sections/now-v2.css. */
+:root {
+  --gold: var(--accent-l);
+  --gold-light: color-mix(in oklab, var(--accent) 55%, var(--paper));
+  --gold-dark: var(--accent-l);
+  --bg: var(--paper);
+  --white: var(--print);
+  --mid: var(--ink-l-soft);
+  --muted: var(--ink-l-soft);
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Be Vietnam Pro", system-ui, sans-serif;
+}
+html.now-sub {
+  --pf-cream: var(--paper-2); --pf-ink: var(--ink-l);                  /* trang Feedback */
+  --rule: color-mix(in oklab, var(--accent-l) 28%, transparent);       /* Wedding Guide */
+  --rule-soft: color-mix(in oklab, var(--ink-l) 8%, transparent);
+}
+html.now-sub body { background: var(--paper); color: var(--ink-l); }
+html.now-sub ::selection { background: var(--accent); color: var(--accent-ink); }

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <!-- Đóm · linh vật NOW Studio: chú đom đóm cầm máy ảnh, tự sáng lên để thắp sáng ngày vui của người khác -->
+  <defs>
+    <radialGradient id="dm-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFE7A8" stop-opacity=".9"/>
+      <stop offset=".35" stop-color="#F6A55C" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#E0614A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dm-lamp" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#FFF8E1"/>
+      <stop offset=".45" stop-color="#FFD27A"/>
+      <stop offset="1" stop-color="#F08A4B"/>
+    </radialGradient>
+    <linearGradient id="dm-wing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4EEE6" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#F4EEE6" stop-opacity=".03"/>
+    </linearGradient>
+  </defs>
+
+  <circle class="dm-halo" cx="200" cy="296" r="104" fill="url(#dm-halo)"/>
+
+  <g class="dm-body">
+    <!-- cánh -->
+    <g class="dm-wing dm-wing-l">
+      <path d="M182 190 C 128 178 66 128 84 88 C 102 50 162 98 192 176 Z" fill="url(#dm-wing)" stroke="#F4EEE6" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M186 180 C 154 148 122 116 100 92" stroke="#F4EEE6" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g class="dm-wing dm-wing-r">
+      <path d="M218 190 C 272 178 334 128 316 88 C 298 50 238 98 208 176 Z" fill="url(#dm-wing)" stroke="#F4EEE6" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M214 180 C 246 148 278 116 300 92" stroke="#F4EEE6" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- đèn (bụng phát sáng) -->
+    <ellipse class="dm-lamp" cx="200" cy="296" rx="40" ry="42" fill="url(#dm-lamp)"/>
+    <path d="M166 284 Q200 296 234 284 M164 304 Q200 318 236 304" stroke="#B4532F" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- thân -->
+    <ellipse cx="200" cy="226" rx="42" ry="44" fill="#2B2420" stroke="#F4EEE6" stroke-width="2.2"/>
+
+    <!-- tay ôm máy ảnh -->
+    <path d="M162 214 C 152 228 156 240 170 242" stroke="#F4EEE6" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M238 214 C 248 228 244 240 230 242" stroke="#F4EEE6" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- máy ảnh -->
+    <rect x="176" y="208" width="16" height="10" rx="3" fill="#F4EEE6"/>
+    <rect x="166" y="214" width="68" height="44" rx="9" fill="#F4EEE6"/>
+    <circle cx="200" cy="236" r="15" fill="#2B2420"/>
+    <circle cx="200" cy="236" r="9" fill="#3D332D" stroke="#F4EEE6" stroke-opacity=".25" stroke-width="1.5"/>
+    <circle cx="196" cy="232" r="3" fill="#FFF8E1"/>
+    <circle cx="224" cy="222" r="3" fill="#E0614A"/>
+
+    <!-- đầu -->
+    <circle cx="200" cy="146" r="50" fill="#2B2420" stroke="#F4EEE6" stroke-width="2.2"/>
+    <!-- râu: một bên cuộn, một bên trái tim -->
+    <path d="M184 100 C 178 80 166 70 152 64" stroke="#F4EEE6" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="150" cy="63" r="5" fill="#FFD27A"/>
+    <path d="M216 100 C 222 80 234 70 248 64" stroke="#F4EEE6" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M250 66 c -4 -5 -12 -3 -11 3 c 1 5 7 8 11 11 c 4 -3 10 -6 11 -11 c 1 -6 -7 -8 -11 -3 z" fill="#E0614A"/>
+    <!-- mắt cười híp, má hồng, miệng cười -->
+    <path d="M176 146 q9 -10 18 0" stroke="#F4EEE6" stroke-width="3" stroke-linecap="round"/>
+    <path d="M206 146 q9 -10 18 0" stroke="#F4EEE6" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="172" cy="162" r="7" fill="#E0614A" fill-opacity=".55"/>
+    <circle cx="228" cy="162" r="7" fill="#E0614A" fill-opacity=".55"/>
+    <path d="M192 164 q8 8 16 0" stroke="#F4EEE6" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- đốm sáng nhỏ quanh -->
+  <g class="dm-spark" fill="#FFD27A">
+    <path d="M92 250 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+    <path d="M318 232 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/>
+    <path d="M300 330 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z"/>
+    <circle cx="120" cy="320" r="3"/>
+    <circle cx="286" cy="170" r="2.5"/>
+  </g>
+</svg>

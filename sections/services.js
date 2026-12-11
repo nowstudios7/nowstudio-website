@@ -28,14 +28,15 @@
     return f && Array.isArray(f.items) ? f : null;
   }
 
-  function card(it) {
+  function card(it, i) {
+    var T = function (k) { return ' data-cms-txt="services|items.' + i + '.' + k + '" data-fmt="plain"'; };
     var cls = 'service-card' + (it.showDesktop === false ? ' svc-hide-d' : '') + (it.showMobile === false ? ' svc-hide-m' : '');
     return '<div class="' + cls + '" data-svc="' + esc(it._id || it.slug) + '">' +
       '<div class="service-num" data-auto=""></div>' +
       '<svg class="service-icon" viewBox="0 0 48 48" fill="none">' + (ICONS[it.icon] || ICONS.camera) + '</svg>' +
-      '<div class="service-name">' + esc(it.title || it.name) + '</div>' +
-      '<p class="service-desc">' + esc(it.description) + '</p>' +
-      (String(it.note || '').trim() ? '<p class="service-desc service-note">' + esc(it.note) + '</p>' : '') +
+      '<div class="service-name"' + T(it.title != null || it.name == null ? 'title' : 'name') + '>' + esc(it.title || it.name) + '</div>' +
+      '<p class="service-desc"' + T('description') + '>' + esc(it.description) + '</p>' +
+      (String(it.note || '').trim() ? '<p class="service-desc service-note"' + T('note') + '>' + esc(it.note) + '</p>' : '') +
       '</div>';
   }
 
@@ -45,11 +46,11 @@
     var grid = sec.querySelector('.services-grid');
     var lab = sec.querySelector('.services-header .section-label');
     var tit = sec.querySelector('.services-header .section-title');
-    if (lab && d.label != null) lab.textContent = d.label;
-    if (tit && d.title != null) tit.innerHTML = String(d.title).split('\n').map(esc).join('<br>');
+    if (lab && d.label != null) { lab.textContent = d.label; lab.setAttribute('data-cms-txt', 'services|label'); lab.setAttribute('data-fmt', 'plain'); }
+    if (tit && d.title != null) { tit.innerHTML = String(d.title).split('\n').map(esc).join('<br>'); tit.setAttribute('data-cms-txt', 'services|title'); tit.setAttribute('data-fmt', 'plain'); }
     var items = d.items.filter(function (it) { return it && it.status !== 'hidden'; });
     sec.style.display = items.length ? '' : 'none';
-    grid.innerHTML = items.map(card).join('');
+    grid.innerHTML = items.map(function (it) { return card(it, d.items.indexOf(it)); }).join('');
     var nD = items.filter(function (it) { return it.showDesktop !== false; }).length;
     grid.style.setProperty('--svc-n', Math.max(1, Math.min(nD, 4)));
     if (document.body.style.color === 'rgb(240, 236, 230)')           // giữ nền tối nếu tweak Dark đang bật

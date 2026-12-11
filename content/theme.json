@@ -1,0 +1,8 @@
+{
+  "_type": "site.theme",
+  "_id": "theme",
+  "_note": "Tông màu của toàn bộ website. Quản lý bằng admin/theme.html. Giá trị: toi | rung | navy | gach.",
+  "fields": {
+    "palette": "toi"
+  }
+}

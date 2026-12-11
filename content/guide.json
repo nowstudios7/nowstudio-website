@@ -223,12 +223,12 @@
     },
     {
       "id": "m2",
-      "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a",
+      "url": "/assets/stock/rung-thong-keo-tay.webp",
       "filename": "duong-que-buoi-sang",
-      "altText": "Cặp đôi đi trên đường quê buổi sáng sớm",
+      "altText": "Cặp đôi kéo tay nhau chạy trong rừng thông",
       "caption": "",
-      "width": 2000,
-      "height": 1333,
+      "width": 1280,
+      "height": 853,
       "fileSize": null,
       "mimeType": "image/jpeg",
       "createdAt": "2026-08-18",
@@ -236,12 +236,12 @@
     },
     {
       "id": "m3",
-      "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc",
+      "url": "/assets/stock/doi-che.webp",
       "filename": "canh-dong-chieu",
-      "altText": "Cặp đôi giữa cánh đồng lúc chiều",
+      "altText": "Cặp đôi đứng giữa đồi chè xanh",
       "caption": "",
-      "width": 2000,
-      "height": 1333,
+      "width": 1280,
+      "height": 853,
       "fileSize": null,
       "mimeType": "image/jpeg",
       "createdAt": "2026-07-09",
@@ -288,12 +288,12 @@
     },
     {
       "id": "m7",
-      "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff",
+      "url": "/assets/stock/doi-thong-nang-som.webp",
       "filename": "co-dau-buoi-sang",
-      "altText": "Cô dâu chuẩn bị trong buổi sáng",
+      "altText": "Cặp đôi trên đồi thông lúc nắng sớm",
       "caption": "",
-      "width": 2000,
-      "height": 1333,
+      "width": 1280,
+      "height": 853,
       "fileSize": null,
       "mimeType": "image/jpeg",
       "createdAt": "2026-06-15",
@@ -301,12 +301,12 @@
     },
     {
       "id": "m8",
-      "url": "https://images.unsplash.com/photo-1511578314322-379afb476865",
+      "url": "/assets/stock/nang-vang.webp",
       "filename": "chi-tiet-vay",
-      "altText": "Chi tiết váy cưới",
+      "altText": "Cặp đôi trong nắng vàng",
       "caption": "",
-      "width": 2000,
-      "height": 1333,
+      "width": 1280,
+      "height": 853,
       "fileSize": null,
       "mimeType": "image/jpeg",
       "createdAt": "2026-06-02",
@@ -314,12 +314,12 @@
     },
     {
       "id": "m9",
-      "url": "https://images.unsplash.com/photo-1519689680058-324335c77eba",
+      "url": "/assets/stock/om-nhau-dong-co.webp",
       "filename": "khong-gian-tiec",
-      "altText": "Không gian tiệc cưới buổi sớm",
+      "altText": "Cặp đôi ôm nhau giữa đồng cỏ",
       "caption": "",
-      "width": 2000,
-      "height": 1333,
+      "width": 1280,
+      "height": 853,
       "fileSize": null,
       "mimeType": "image/jpeg",
       "createdAt": "2026-05-20",
@@ -340,12 +340,12 @@
     },
     {
       "id": "m11",
-      "url": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d",
+      "url": "/assets/stock/den-trang-dat-tay.webp",
       "filename": "trang-diem-chi-tiet",
-      "altText": "Chi tiết trang điểm cô dâu",
+      "altText": "Cô dâu chú rể dắt tay nhau, ảnh đen trắng",
       "caption": "",
-      "width": 2000,
-      "height": 1333,
+      "width": 1280,
+      "height": 853,
       "fileSize": null,
       "mimeType": "image/jpeg",
       "createdAt": "2026-04-24",
@@ -366,12 +366,12 @@
     },
     {
       "id": "m13",
-      "url": "https://images.unsplash.com/photo-1525328437458-0c4d4db7cab4",
+      "url": "/assets/stock/hoang-hon-trao-hoa.webp",
       "filename": "thu-vay",
-      "altText": "Cô dâu thử váy",
+      "altText": "Cô dâu cầm hoa nhìn lại lúc hoàng hôn",
       "caption": "",
-      "width": 2000,
-      "height": 1333,
+      "width": 1280,
+      "height": 853,
       "fileSize": null,
       "mimeType": "image/jpeg",
       "createdAt": "2026-03-28",
@@ -379,12 +379,12 @@
     },
     {
       "id": "m14",
-      "url": "https://images.unsplash.com/photo-1481253127861-534498168948",
+      "url": "/assets/stock/hoang-hon-cham-mui.webp",
       "filename": "khoanh-khac-rieng",
-      "altText": "Khoảnh khắc riêng của cặp đôi",
+      "altText": "Cặp đôi chạm mũi lúc hoàng hôn",
       "caption": "",
-      "width": 2000,
-      "height": 1333,
+      "width": 1280,
+      "height": 853,
       "fileSize": null,
       "mimeType": "image/jpeg",
       "createdAt": "2026-08-18",
@@ -392,12 +392,12 @@
     },
     {
       "id": "m15",
-      "url": "https://images.unsplash.com/photo-1478146896981-b80fe463b330",
+      "url": "/assets/stock/bien-may.webp",
       "filename": "cap-doi-ngoi-canh-nhau",
-      "altText": "Cặp đôi ngồi cạnh nhau",
+      "altText": "Cặp đôi ngắm biển mây",
       "caption": "",
-      "width": 2000,
-      "height": 1333,
+      "width": 1280,
+      "height": 853,
       "fileSize": null,
       "mimeType": "image/jpeg",
       "createdAt": "2026-08-18",
@@ -405,12 +405,12 @@
     },
     {
       "id": "m16",
-      "url": "https://images.unsplash.com/photo-1544078751-58fee2d8a03b",
+      "url": "/assets/stock/nam-tay-bong-nang.webp",
       "filename": "nghi-thuc-nha-tho",
-      "altText": "Nghi thức trong nhà thờ",
+      "altText": "Hai bàn tay nắm lấy nhau, bóng đổ trên cỏ",
       "caption": "",
-      "width": 2000,
-      "height": 1333,
+      "width": 1280,
+      "height": 853,
       "fileSize": null,
       "mimeType": "image/jpeg",
       "createdAt": "2026-09-01",
@@ -438,13 +438,13 @@
       "galleryImages": [
         {
           "mediaId": "m2",
-          "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a",
-          "alt": "Cặp đôi đi trên đường quê"
+          "url": "/assets/stock/rung-thong-keo-tay.webp",
+          "alt": "Cặp đôi kéo tay nhau chạy trong rừng thông"
         },
         {
           "mediaId": "m3",
-          "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc",
-          "alt": "Cặp đôi giữa cánh đồng"
+          "url": "/assets/stock/doi-che.webp",
+          "alt": "Cặp đôi đứng giữa đồi chè xanh"
         }
       ],
       "status": "published",
@@ -489,8 +489,8 @@
           "images": [
             {
               "mediaId": "m2",
-              "url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a",
-              "alt": "Cặp đôi đi bộ trên đường quê buổi sáng sớm"
+              "url": "/assets/stock/rung-thong-keo-tay.webp",
+              "alt": "Cặp đôi kéo tay nhau chạy trong rừng thông"
             }
           ],
           "caption": "Ánh sáng sớm ở miền Tây — khoảng 6h30, trước khi nắng gắt."
@@ -534,13 +534,13 @@
           "images": [
             {
               "mediaId": "m14",
-              "url": "https://images.unsplash.com/photo-1481253127861-534498168948",
-              "alt": "Khoảnh khắc riêng của cặp đôi"
+              "url": "/assets/stock/hoang-hon-cham-mui.webp",
+              "alt": "Cặp đôi chạm mũi lúc hoàng hôn"
             },
             {
               "mediaId": "m15",
-              "url": "https://images.unsplash.com/photo-1478146896981-b80fe463b330",
-              "alt": "Cặp đôi ngồi cạnh nhau"
+              "url": "/assets/stock/bien-may.webp",
+              "alt": "Cặp đôi ngắm biển mây"
             }
           ],
           "caption": "Hai khung hình cách nhau bốn phút — không có tấm nào được sắp đặt."
@@ -673,8 +673,8 @@
       "authorId": "a2",
       "featuredImage": {
         "mediaId": "m3",
-        "url": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc",
-        "alt": "Cặp đôi giữa cánh đồng lúc chiều"
+        "url": "/assets/stock/doi-che.webp",
+        "alt": "Cặp đôi đứng giữa đồi chè xanh"
       },
       "galleryImages": [],
       "status": "published",
@@ -746,8 +746,8 @@
       "authorId": "a2",
       "featuredImage": {
         "mediaId": "m7",
-        "url": "https://images.unsplash.com/photo-1591604466107-ec97de577aff",
-        "alt": "Cô dâu chuẩn bị trong buổi sáng"
+        "url": "/assets/stock/doi-thong-nang-som.webp",
+        "alt": "Cặp đôi trên đồi thông lúc nắng sớm"
       },
       "galleryImages": [],
       "status": "published",
@@ -783,8 +783,8 @@
       "authorId": "a2",
       "featuredImage": {
         "mediaId": "m8",
-        "url": "https://images.unsplash.com/photo-1511578314322-379afb476865",
-        "alt": "Chi tiết váy cưới"
+        "url": "/assets/stock/nang-vang.webp",
+        "alt": "Cặp đôi trong nắng vàng"
       },
       "galleryImages": [],
       "status": "published",
@@ -820,8 +820,8 @@
       "authorId": "a2",
       "featuredImage": {
         "mediaId": "m9",
-        "url": "https://images.unsplash.com/photo-1519689680058-324335c77eba",
-        "alt": "Không gian tiệc cưới"
+        "url": "/assets/stock/om-nhau-dong-co.webp",
+        "alt": "Cặp đôi ôm nhau giữa đồng cỏ"
       },
       "galleryImages": [],
       "status": "published",
@@ -895,8 +895,8 @@
       "authorId": "a2",
       "featuredImage": {
         "mediaId": "m11",
-        "url": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d",
-        "alt": "Chi tiết trang điểm cô dâu"
+        "url": "/assets/stock/den-trang-dat-tay.webp",
+        "alt": "Cô dâu chú rể dắt tay nhau, ảnh đen trắng"
       },
       "galleryImages": [],
       "status": "published",
@@ -970,8 +970,8 @@
       "authorId": "a2",
       "featuredImage": {
         "mediaId": "m13",
-        "url": "https://images.unsplash.com/photo-1525328437458-0c4d4db7cab4",
-        "alt": "Cô dâu thử váy"
+        "url": "/assets/stock/hoang-hon-trao-hoa.webp",
+        "alt": "Cô dâu cầm hoa nhìn lại lúc hoàng hôn"
       },
       "galleryImages": [],
       "status": "published",
@@ -1005,8 +1005,8 @@
       "authorId": "a1",
       "featuredImage": {
         "mediaId": "m16",
-        "url": "https://images.unsplash.com/photo-1544078751-58fee2d8a03b",
-        "alt": "Nghi thức trong nhà thờ"
+        "url": "/assets/stock/nam-tay-bong-nang.webp",
+        "alt": "Hai bàn tay nắm lấy nhau, bóng đổ trên cỏ"
       },
       "galleryImages": [],
       "status": "draft",

@@ -34,6 +34,9 @@
     if (!url) return '';
     if (url.indexOf('res.cloudinary.com') > -1 && url.indexOf('/upload/') > -1) return url.replace('/upload/', '/upload/w_' + w + ',q_auto,f_auto/');
     if (url.indexOf('images.unsplash.com') > -1) return url + '?w=' + w + '&q=80&auto=format&fit=crop';
+    /* ảnh tải lên qua CMS: /media/photos/ten.webp (2000px) kèm ten-500/900/1400.webp, chọn bản vừa đủ */
+    var m = /^(\/media\/photos\/[a-z0-9-]+)\.(webp|jpg)$/.exec(url);
+    if (m) return w >= 2000 ? url : m[1] + '-' + (w <= 500 ? 500 : w <= 900 ? 900 : 1400) + '.' + m[2];
     return url;
   }
   function srcset(url) { return [500, 900, 1400, 2000].map(function (w) { return sized(url, w) + ' ' + w + 'w'; }).join(', '); }

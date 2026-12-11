@@ -5,7 +5,7 @@
   "fields": {
     "featured": {
       "label": "Our Work",
-      "heading": "Những khoảnh khắc đáng giữ lại.",
+      "heading": "Những khoảnh khắc ==đáng giữ lại==.",
       "description": "Những khoảnh khắc thật, được ghi lại theo cách tự nhiên nhất.",
       "cta": {
         "label": "Xem tiếp phần kể chuyện",
@@ -15,8 +15,8 @@
       "images": [
         {
           "_id": "fw-1",
-          "src": "https://images.unsplash.com/photo-1519225421980-715cb0215aed",
-          "alt": "Cô dâu chú rể trong nắng chiều",
+          "src": "/media/photos/hon-nhau-nang-som.webp",
+          "alt": "Cô dâu chú rể hôn nhau trong nắng sớm bên khung cửa",
           "category": "Couple",
           "couple": "Hải & Ngân",
           "year": "2025"
@@ -31,16 +31,16 @@
         },
         {
           "_id": "fw-3",
-          "src": "https://images.unsplash.com/photo-1583939003579-730e3918a45a",
-          "alt": "Cặp đôi nắm tay trên đường quê",
+          "src": "/assets/stock/hoang-hon-cham-mui.webp",
+          "alt": "Cặp đôi chạm mũi lúc hoàng hôn",
           "category": "Couple",
           "couple": "Duy & Linh",
           "year": "2024"
         },
         {
           "_id": "fw-4",
-          "src": "https://images.unsplash.com/photo-1520854221256-17451cc331bf",
-          "alt": "Nghi thức trao nhẫn",
+          "src": "/media/photos/tay-tao-trai-tim.webp",
+          "alt": "Hai bàn tay cô dâu chú rể tạo hình trái tim",
           "category": "Ceremony",
           "couple": "Phúc & Trâm",
           "year": "2024"
@@ -63,24 +63,24 @@
         },
         {
           "_id": "fw-7",
-          "src": "https://images.unsplash.com/photo-1522673607200-164d1b6ce486",
-          "alt": "Chú rể chuẩn bị trước lễ",
+          "src": "/media/photos/co-dau-voan-ren.webp",
+          "alt": "Cô dâu ngồi bên cửa sổ, voan ren phủ vai",
           "category": "Groom",
           "couple": "Duy & Linh",
           "year": "2024"
         },
         {
           "_id": "fw-8",
-          "src": "https://images.unsplash.com/photo-1519741497674-611481863552",
-          "alt": "Khoảnh khắc cười của cặp đôi",
+          "src": "/media/photos/cau-ba-son-sai-gon.webp",
+          "alt": "Cặp đôi trên cầu Ba Son, phía sau là Sài Gòn",
           "category": "Candid",
           "couple": "Hải & Ngân",
           "year": "2025"
         },
         {
           "_id": "fw-9",
-          "src": "https://images.unsplash.com/photo-1537633552985-df8429e8048b",
-          "alt": "Cặp đôi trong không gian tiệc cưới",
+          "src": "/assets/stock/rung-thong-nang-xien.webp",
+          "alt": "Cặp đôi trong rừng thông nắng xiên",
           "category": "Reception",
           "couple": "Phúc & Trâm",
           "year": "2024"
@@ -92,12 +92,12 @@
       "heading": "ẢNH CƯỚI *tự nhiên*,\nKHÔNG DÀN DỰNG,\nKHÔNG DIỄN.",
       "heading2": "GHI LẠI ĐÚNG NHỮNG GÌ\n*đã xảy ra* HÔM ĐÓ.",
       "description": "Chúng mình ghi lại những khoảnh khắc diễn ra tự nhiên trong ngày cưới — lúc mẹ sửa tóc cho con, lúc hai người tranh thủ đứng cạnh nhau vài phút trước giờ làm lễ.\n\nKhông cần lúc nào cũng nhìn máy ảnh hay tạo dáng. Cứ vui với ngày cưới theo cách của mình, để sau này nhìn lại, vẫn nhớ mọi thứ đã diễn ra như thế nào.",
-      "recommendedCount": 14,
+      "recommendedCount": 23,
       "images": [
         {
           "_id": "ed-1",
-          "src": "https://images.unsplash.com/photo-1583939003579-730e3918a45a",
-          "alt": "Cặp đôi đi trên đường quê",
+          "src": "/assets/stock/rung-thong-keo-tay-3x4.webp",
+          "alt": "Cặp đôi kéo tay nhau chạy trong rừng thông",
           "caption": "",
           "column": "left",
           "order": 1,
@@ -108,8 +108,8 @@
         },
         {
           "_id": "ed-2",
-          "src": "https://images.unsplash.com/photo-1519689680058-324335c77eba",
-          "alt": "Không gian tiệc cưới buổi sớm",
+          "src": "/assets/stock/den-trang-dat-tay.webp",
+          "alt": "Cô dâu chú rể dắt tay nhau, ảnh đen trắng",
           "caption": "Buổi sáng, trước khi mọi thứ bắt đầu",
           "column": "left",
           "order": 2,
@@ -120,8 +120,8 @@
         },
         {
           "_id": "ed-3",
-          "src": "https://images.unsplash.com/photo-1591604466107-ec97de577aff",
-          "alt": "Cô dâu trong nắng cuối ngày",
+          "src": "/assets/stock/doi-thong-nang-som-4x5.webp",
+          "alt": "Cặp đôi trên đồi thông lúc nắng sớm",
           "caption": "",
           "column": "left",
           "order": 3,
@@ -132,8 +132,8 @@
         },
         {
           "_id": "ed-4",
-          "src": "https://images.unsplash.com/photo-1469371670807-013ccf25f16a",
-          "alt": "Khoảnh khắc candid trong tiệc",
+          "src": "/media/photos/bong-hai-nguoi-ben-cua.webp",
+          "alt": "Bóng hai người tựa trán bên khung cửa sáng",
           "caption": "",
           "column": "left",
           "order": 4,
@@ -144,8 +144,8 @@
         },
         {
           "_id": "ed-5",
-          "src": "https://images.unsplash.com/photo-1460978812857-470ed1c77af0",
-          "alt": "Chi tiết nhẫn và hoa",
+          "src": "/assets/stock/doi-che.webp",
+          "alt": "Cặp đôi đứng giữa đồi chè xanh",
           "caption": "",
           "column": "left",
           "order": 5,
@@ -156,8 +156,8 @@
         },
         {
           "_id": "ed-6",
-          "src": "https://images.unsplash.com/photo-1511578314322-379afb476865",
-          "alt": "Chi tiết váy cô dâu",
+          "src": "/assets/stock/veil-lung-co-dau.webp",
+          "alt": "Tà voan của cô dâu nhìn từ phía sau",
           "caption": "",
           "column": "center",
           "order": 1,
@@ -168,8 +168,8 @@
         },
         {
           "_id": "ed-7",
-          "src": "https://images.unsplash.com/photo-1481253127861-534498168948",
-          "alt": "Cặp đôi trong khoảnh khắc riêng",
+          "src": "/assets/stock/nang-vang-4x5.webp",
+          "alt": "Cặp đôi trong nắng vàng",
           "caption": "",
           "column": "center",
           "order": 2,
@@ -180,8 +180,8 @@
         },
         {
           "_id": "ed-8",
-          "src": "https://images.unsplash.com/photo-1478146896981-b80fe463b330",
-          "alt": "Cặp đôi ngồi cạnh nhau",
+          "src": "/assets/stock/om-nhau-dong-co-3x4.webp",
+          "alt": "Cặp đôi ôm nhau giữa đồng cỏ",
           "caption": "",
           "column": "center",
           "order": 3,
@@ -192,8 +192,8 @@
         },
         {
           "_id": "ed-9",
-          "src": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6",
-          "alt": "Nghi thức trước cổng lễ",
+          "src": "/media/photos/co-dau-trum-voan.webp",
+          "alt": "Cô dâu trùm voan dài, váy đính kết",
           "caption": "Nghi thức, chụp từ phía sau khách",
           "column": "center",
           "order": 4,
@@ -204,8 +204,8 @@
         },
         {
           "_id": "ed-10",
-          "src": "https://images.unsplash.com/photo-1507504031003-b417219a0fde",
-          "alt": "Toàn cảnh nơi tổ chức",
+          "src": "/media/photos/chong-chong-ho-phan-chieu.webp",
+          "alt": "Cặp đôi trong vọng đình bên hồ nước, cây bách phản chiếu",
           "caption": "",
           "column": "right",
           "order": 1,
@@ -216,8 +216,8 @@
         },
         {
           "_id": "ed-11",
-          "src": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d",
-          "alt": "Hoa và trang trí bàn tiệc",
+          "src": "/assets/stock/doi-che-voan-bay-4x5.webp",
+          "alt": "Voan cô dâu bay trên đồi chè",
           "caption": "",
           "column": "right",
           "order": 2,
@@ -228,8 +228,8 @@
         },
         {
           "_id": "ed-12",
-          "src": "https://images.unsplash.com/photo-1544078751-58fee2d8a03b",
-          "alt": "Gia đình hai bên",
+          "src": "/media/photos/om-nhau-co-lau.webp",
+          "alt": "Cặp đôi ôm nhau giữa cỏ lau trong nắng",
           "caption": "",
           "column": "right",
           "order": 3,
@@ -240,8 +240,8 @@
         },
         {
           "_id": "ed-13",
-          "src": "https://images.unsplash.com/photo-1525328437458-0c4d4db7cab4",
-          "alt": "Cặp đôi cuối ngày",
+          "src": "/assets/stock/thuyen-ho-suong.webp",
+          "alt": "Cặp đôi trên thuyền giữa hồ sương",
           "caption": "",
           "column": "right",
           "order": 4,
@@ -252,8 +252,8 @@
         },
         {
           "_id": "ed-14",
-          "src": "https://images.unsplash.com/photo-1509927083803-4bd519298ac4",
-          "alt": "Chi tiết cuối buổi",
+          "src": "/media/photos/bo-hoa-cuoi-nen-toi.webp",
+          "alt": "Bó hoa cưới trắng và vàng trên nền tối",
           "caption": "",
           "column": "right",
           "order": 5,
@@ -261,6 +261,114 @@
           "type": "detail",
           "ratio": "1/1",
           "role": "Detail"
+        },
+        {
+          "_id": "ed-15",
+          "src": "/media/photos/doi-ban-cong-pho-co.webp",
+          "alt": "Cặp đôi đứng trước quán cà phê cổ, tay cầm bó hoa",
+          "caption": "",
+          "column": "left",
+          "order": 6,
+          "size": "medium",
+          "type": "portrait",
+          "ratio": "3/4",
+          "role": "Couple"
+        },
+        {
+          "_id": "ed-16",
+          "src": "/media/photos/ao-dai-do-truoc-cong-chua.webp",
+          "alt": "Cặp đôi mặc áo đỏ truyền thống trước cổng chùa",
+          "caption": "",
+          "column": "left",
+          "order": 7,
+          "size": "medium",
+          "type": "landscape",
+          "ratio": "3/2",
+          "role": "Culture"
+        },
+        {
+          "_id": "ed-17",
+          "src": "/media/photos/hoa-cai-toc-co-dau.webp",
+          "alt": "Búi tóc cô dâu cài hoa trắng",
+          "caption": "",
+          "column": "left",
+          "order": 8,
+          "size": "small",
+          "type": "detail",
+          "ratio": "4/5",
+          "role": "Detail"
+        },
+        {
+          "_id": "ed-18",
+          "src": "/media/photos/co-dau-voan-ren-canh-cua.webp",
+          "alt": "Cô dâu trùm voan ren bên khung cửa sáng",
+          "caption": "",
+          "column": "center",
+          "order": 5,
+          "size": "large",
+          "type": "portrait",
+          "ratio": "2/3",
+          "role": "Bride portrait"
+        },
+        {
+          "_id": "ed-19",
+          "src": "/media/photos/bong-doi-hoang-hon-mua.webp",
+          "alt": "Bóng cặp đôi nắm tay dưới trời hoàng hôn",
+          "caption": "",
+          "column": "center",
+          "order": 6,
+          "size": "medium",
+          "type": "landscape",
+          "ratio": "3/2",
+          "role": "Silhouette"
+        },
+        {
+          "_id": "ed-20",
+          "src": "/media/photos/co-dau-voan-mong-nang-ben-cua.webp",
+          "alt": "Cô dâu qua lớp voan mỏng trong nắng",
+          "caption": "",
+          "column": "center",
+          "order": 7,
+          "size": "medium",
+          "type": "portrait",
+          "ratio": "3/4",
+          "role": "Bride"
+        },
+        {
+          "_id": "ed-21",
+          "src": "/media/photos/co-dau-doi-suong-mai.webp",
+          "alt": "Cô dâu trên đồi giữa sương sớm",
+          "caption": "",
+          "column": "right",
+          "order": 6,
+          "size": "medium",
+          "type": "landscape",
+          "ratio": "3/2",
+          "role": "Landscape bride"
+        },
+        {
+          "_id": "ed-22",
+          "src": "/media/photos/rung-thong-bong-nang-dai.webp",
+          "alt": "Cặp đôi nhỏ bé giữa rừng thông bóng nắng dài",
+          "caption": "",
+          "column": "right",
+          "order": 7,
+          "size": "medium",
+          "type": "landscape",
+          "ratio": "3/2",
+          "role": "Wide"
+        },
+        {
+          "_id": "ed-23",
+          "src": "/media/photos/bong-doi-sau-khung-cua-so.webp",
+          "alt": "Bóng hai người tựa trán bên cửa sổ, ảnh đen trắng",
+          "caption": "",
+          "column": "right",
+          "order": 8,
+          "size": "small",
+          "type": "portrait",
+          "ratio": "4/5",
+          "role": "Intimate"
         }
       ],
       "signature": {

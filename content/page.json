@@ -1,0 +1,80 @@
+{
+  "_type": "section.page",
+  "_id": "page",
+  "_note": "Ảnh và chữ của các phần dựng riêng trên trang chủ (Từng chi tiết, Lời mời cuối trang). Sửa bằng chế độ sửa trực tiếp: /sua",
+  "fields": {
+    "atelier": [
+      {
+        "name": "Soiree & Veston",
+        "desc": "Từ váy áo đến những chi tiết cuối cùng, NOW lắng nghe và tư vấn để bạn tìm được lựa chọn vừa vặn với mình.",
+        "tag": "Váy cưới · Vest",
+        "bg": {
+          "url": "/media/photos/vay-cuoi-canh-hoa-hong.webp",
+          "alt": ""
+        },
+        "card": {
+          "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046755/DSC01186-Evoto.jpg",
+          "alt": "Cô dâu trong chiếc váy cưới đính kết lấp lánh, cầm bó hoa rum"
+        }
+      },
+      {
+        "name": "Bridal Makeup",
+        "desc": "Hiểu làn da, đường nét và ánh sáng, để cô dâu trông tự nhiên, hài hòa và tự tin trong từng khoảnh khắc.",
+        "tag": "Trang điểm cô dâu",
+        "bg": {
+          "url": "/media/photos/lung-vay-ren-den-trang.webp",
+          "alt": ""
+        },
+        "card": {
+          "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046758/J84A9983_20221212054153pm.jpg",
+          "alt": "Cô dâu đội vương miện, lớp trang điểm trong trẻo"
+        }
+      },
+      {
+        "name": "Photography",
+        "desc": "Hơn 500 câu chuyện cưới, ghi lại qua những khoảnh khắc chân thật, ánh sáng và những chi tiết riêng của mỗi gia đình.",
+        "tag": "Chụp ảnh cưới",
+        "bg": {
+          "url": "/media/photos/nhan-cuoi-tren-trang-sach.webp",
+          "alt": ""
+        },
+        "card": {
+          "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046755/DSCF6716.jpg",
+          "alt": "Chú rể hôn cô dâu, cô dâu ôm bó hoa hồng"
+        }
+      },
+      {
+        "name": "Films",
+        "desc": "Những thước phim giữ lại cả nhịp đi, tiếng cười và cái nắm tay mà ảnh tĩnh chưa kể hết.",
+        "tag": "Quay phim cưới",
+        "bg": {
+          "url": "/media/photos/tay-deo-nhan-bo-hoa.webp",
+          "alt": ""
+        },
+        "card": {
+          "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046757/IMG_3166.jpg",
+          "alt": "Cặp đôi che chung chiếc ô trong suốt, bước đi giữa vườn cây"
+        }
+      },
+      {
+        "name": "Giữa đất trời",
+        "desc": "Có những khoảnh khắc chỉ cần hai người và một khoảng trời đủ rộng. NOW lùi lại một bước, để cảm xúc tự kể.",
+        "tag": "Khoảnh khắc tự nhiên",
+        "bg": {
+          "url": "/media/photos/dai-da-dinh-ket-thang-vay.webp",
+          "alt": ""
+        },
+        "card": {
+          "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046757/_MG_0230.jpg",
+          "alt": "Cặp đôi ôm nhau trước biển"
+        }
+      }
+    ],
+    "closing": {
+      "image": {
+        "url": "assets/now/hero-wall-bg.webp",
+        "alt": ""
+      }
+    }
+  }
+}

@@ -11,8 +11,8 @@
     ],
     "subheadline": "Mỗi khoảnh khắc là một câu chuyện",
     "body": [
-      "Không phải đám cưới nào cũng giống nhau.",
-      "Có những bộ ảnh khiến bạn mỉm cười mỗi lần xem lại. Có những bộ ảnh bạn muốn chia sẻ với mọi người. Và có những bộ ảnh, càng nhiều năm trôi qua, bạn càng thấy trân trọng.",
+      "==Không phải đám cưới nào cũng giống nhau.==",
+      "Có những bộ ảnh khiến bạn mỉm cười mỗi lần xem lại. Có những bộ ảnh bạn muốn chia sẻ với mọi người. Và có những bộ ảnh, ==càng nhiều năm trôi qua, bạn càng thấy trân trọng==.",
       "NOW muốn tạo nên những bộ ảnh như thế."
     ],
     "note": "Dịch vụ cưới trọn gói: váy cưới, vest, makeup, chụp ảnh và quay phim.\n\nMọi thứ cho ngày vui của hai bạn, để hai bạn cứ thoải mái tận hưởng từng khoảnh khắc. Còn chuyện lưu giữ kỷ niệm, để NOW lo.",
@@ -114,12 +114,11 @@
       },
       {
         "_id": "img-4g8bq3m",
-        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046754/IMG_4291.jpg",
-        "alt": "Ảnh cưới NOW Studio",
+        "url": "/media/photos/stocksnap-people-2606358-nxg8o88.webp",
+        "alt": "Stocksnap people",
         "focus": "center 26%",
-        "width": 5296,
-        "height": 3736,
-        "srcset": null
+        "width": 2000,
+        "height": 1333
       }
     ],
     "stats": [
@@ -143,5 +142,5 @@
   },
   "status": "published",
   "_rev": "2026-10-20T11:34:36.847Z",
-  "updatedAt": "2026-10-20T11:34:36.847Z"
+  "updatedAt": "2026-12-10T14:32:06.602Z"
 }

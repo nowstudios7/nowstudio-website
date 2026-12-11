@@ -52,6 +52,21 @@
         return stamp({ _type: 'collection.feedbackProofs', _id: 'feedback-proofs', _note: 'Feedback ảnh thật — section #feedback trang chủ. Xuất từ admin/proofs.html. Chỉ hiện item status=published và consent=true.', fields: fields || {} });
       }
     },
+    theme: {
+      path: 'content/theme.json', label: 'Giao diện & màu', commit: 'Update site theme',
+      build: function (draft) {
+        var f = draft && draft.fields ? draft.fields : (draft || {});
+        var ok = ['toi', 'rung', 'navy', 'gach'];
+        return stamp({ _type: 'site.theme', _id: 'theme', _note: 'Tông màu của toàn bộ website. Xuất từ admin/theme.html. Giá trị: ' + ok.join(' | ') + '.',
+          fields: { palette: ok.indexOf(f.palette) > -1 ? f.palette : 'toi' } });
+      }
+    },
+    page: {
+      path: 'content/page.json', label: 'Nội dung trang chủ', commit: 'Update homepage content',
+      build: function (draft) {
+        return stamp(Object.assign({}, draft, { _type: 'section.page', _id: 'page' }));
+      }
+    },
     guide: {
       path: 'content/guide.json', label: 'Wedding Guide', commit: 'Update Wedding Guide',
       build: function (draft) {

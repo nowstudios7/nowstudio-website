@@ -42,6 +42,9 @@
     if (url.indexOf('res.cloudinary.com') > -1 && url.indexOf('/upload/') > -1)
       return url.replace('/upload/', '/upload/w_' + w + ',q_auto,f_auto/');
     if (url.indexOf('images.unsplash.com') > -1) return url + '?w=' + w + '&q=80&auto=format&fit=crop';
+    /* ảnh tải lên qua CMS: /media/photos/ten.webp (2000px) kèm ten-500/900/1400.webp, chọn bản vừa đủ */
+    var m = /^(\/media\/photos\/[a-z0-9-]+)\.(webp|jpg)$/.exec(url);
+    if (m) return w >= 2000 ? url : m[1] + '-' + (w <= 500 ? 500 : w <= 900 ? 900 : 1400) + '.' + m[2];
     return url;
   }
   var WIDTHS = [500, 900, 1400, 2000];
@@ -112,9 +115,11 @@
 
   /* ── helpers ── */
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function rich(s) { return esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>'); }
+  function rich(s) { return esc(s).replace(/==([^=]+)==/g, '<mark class="hl">$1</mark>').replace(/\*([^*]+)\*/g, '<em>$1</em>'); }
   function nl(s) { return s.replace(/\n/g, '<br>'); }
   function srcOf(im) { return im.src || im.url || ''; }
+  /* nhãn cho chế độ sửa (/sua): chữ này nằm ở đâu trong gallery.json */
+  function T(path, fmt) { return ' data-cms-txt="gallery|' + path + '"' + (fmt ? ' data-fmt="' + fmt + '"' : ''); }
 
   var lbList = [];
 
@@ -124,13 +129,13 @@
     var url = srcOf(im);
     var meta = '';
     if (opts.meta !== false && (im.couple || im.category)) {
-      meta = '<figcaption class="g-meta"><b>' + esc(im.couple || '') + '</b><span>' +
+      meta = '<figcaption class="g-meta"><b' + (opts.cms ? ' data-cms-txt="' + esc(opts.cms) + '.couple" data-fmt="plain"' : '') + '>' + esc(im.couple || '') + '</b><span>' +
              esc([im.category, im.year].filter(Boolean).join(' · ')) + '</span></figcaption>';
     }
     return '<figure class="g-fig" role="button" tabindex="0" data-lb="' + idx + '"' +
       (opts.ratio ? ' style="aspect-ratio:' + esc(opts.ratio) + '"' : '') +
       ' data-label="' + esc(im.role || im.category || 'Ảnh') + ' — chưa có ảnh">' +
-      '<img loading="' + (opts.eager ? 'eager' : 'lazy') + '" decoding="async" src="' + esc(sized(url, 1200)) +
+      '<img' + (opts.cms ? ' data-cms-img="' + esc(opts.cms) + '"' : '') + ' loading="' + (opts.eager ? 'eager' : 'lazy') + '" decoding="async" src="' + esc(sized(url, 1200)) +
       '" srcset="' + esc(srcset(url)) + '" sizes="' + esc(opts.sizes || '33vw') +
       '" alt="' + esc(im.alt) + '">' + meta + '</figure>';
   }
@@ -139,25 +144,25 @@
     if (!d) return;
     var head = root.querySelector('[data-cms="gallery.featured.head"]');
     if (head) head.innerHTML =
-      '<div class="g-eyebrow">' + esc(d.label) + '</div>' +
-      '<h2 class="g-head">' + rich(d.heading) + '</h2>' +
-      '<p class="g-desc">' + rich(d.description) + '</p><div class="f-rule"></div>';
+      '<div class="g-eyebrow"' + T('featured.label', 'plain') + '>' + esc(d.label) + '</div>' +
+      '<h2 class="g-head"' + T('featured.heading') + '>' + rich(d.heading) + '</h2>' +
+      '<p class="g-desc"' + T('featured.description') + '>' + rich(d.description) + '</p><div class="f-rule"></div>';
     var grid = root.querySelector('[data-cms="gallery.featured.items"]');
     if (grid) grid.innerHTML = (d.images || []).filter(srcOf).map(function (im, i) {
-      return figure(im, { sizes: '(max-width:768px) 100vw, (max-width:1024px) 50vw, 400px', eager: i < 3 });
+      return figure(im, { sizes: '(max-width:768px) 100vw, (max-width:1024px) 50vw, 400px', eager: i < 3, cms: 'gallery|featured.images.' + d.images.indexOf(im) });
     }).join('');
     var cta = root.querySelector('[data-cms="gallery.featured.cta"]');
-    if (cta && d.cta) { cta.setAttribute('href', d.cta.href || '#'); cta.querySelector('span').textContent = d.cta.label || ''; }
+    if (cta && d.cta) { cta.setAttribute('href', d.cta.href || '#'); var cs = cta.querySelector('span'); cs.textContent = d.cta.label || ''; cs.setAttribute('data-cms-txt', 'gallery|featured.cta.label'); cs.setAttribute('data-fmt', 'plain'); }
   }
 
   function renderEditorial(root, d) {
     if (!d) return;
     var head = root.querySelector('[data-cms="gallery.editorial.head"]');
     if (head) head.innerHTML =
-      '<div><span class="g-eyebrow">' + esc(d.label) + '</span>' +
-      '<h2 class="g-head">' + nl(rich(d.heading || '')) + '</h2>' +
-      (d.heading2 ? '<h2 class="g-head">' + nl(rich(d.heading2)) + '</h2>' : '') + '</div>' +
-      '<p class="e-philosophy">' + nl(rich(d.description || '')) + '</p>';
+      '<div><span class="g-eyebrow"' + T('editorial.label', 'plain') + '>' + esc(d.label) + '</span>' +
+      '<h2 class="g-head"' + T('editorial.heading') + '>' + nl(rich(d.heading || '')) + '</h2>' +
+      (d.heading2 ? '<h2 class="g-head"' + T('editorial.heading2') + '>' + nl(rich(d.heading2)) + '</h2>' : '') + '</div>' +
+      '<p class="e-philosophy"' + T('editorial.description') + '>' + nl(rich(d.description || '')) + '</p>';
 
     var cols = root.querySelector('[data-cms="gallery.editorial.columns"]');
     if (cols) {
@@ -168,8 +173,8 @@
         return '<div class="e-col ' + (c.offset || '') + '" data-col="' + c.key + '">' +
           list.map(function (u) {
             return '<figure class="e-unit">' +
-              figure(u, { ratio: ratioOf(u), sizes: '(max-width:768px) 100vw, (max-width:1024px) 46vw, 380px', meta: false }) +
-              (u.caption ? '<figcaption class="e-cap">' + esc(u.caption) + '</figcaption>' : '') +
+              figure(u, { ratio: ratioOf(u), sizes: '(max-width:768px) 100vw, (max-width:1024px) 46vw, 380px', meta: false, cms: 'gallery|editorial.images.' + d.images.indexOf(u) }) +
+              (u.caption ? '<figcaption class="e-cap"' + T('editorial.images.' + d.images.indexOf(u) + '.caption', 'plain') + '>' + esc(u.caption) + '</figcaption>' : '') +
               '</figure>';
           }).join('') + '</div>';
       }).join('');
@@ -177,7 +182,7 @@
 
     var sg = d.signature || {};
     var label = root.querySelector('[data-cms="gallery.editorial.label"]');
-    if (label) label.textContent = sg.label || d.label || '';
+    if (label) { label.textContent = sg.label || d.label || ''; label.setAttribute('data-cms-txt', 'gallery|' + (sg.label ? 'editorial.signature.label' : 'editorial.label')); label.setAttribute('data-fmt', 'plain'); }
     var sig = root.querySelector('[data-cms="gallery.editorial.signature"]');
     if (sig) {
       var words = (sg.words || []).filter(function (w) { return w.enabled !== false && String(w.text || '').trim(); });
@@ -186,12 +191,12 @@
         var row = words.filter(function (w) { return (+w.level || 4) === lv; });
         if (!row.length) return '';
         return '<div class="e-sig-row r' + (i + 1) + '">' + row.map(function (w) {
-          return '<span class="lv' + lv + '">' + esc(w.text) + '</span>';
+          return '<span class="lv' + lv + '"' + T('editorial.signature.words.' + sg.words.indexOf(w) + '.text', 'plain') + '>' + esc(w.text) + '</span>';
         }).join('') + '</div>';
       }).join('');
     }
     var cta = root.querySelector('[data-cms="gallery.editorial.cta"]');
-    if (cta && sg.cta) { cta.setAttribute('href', sg.cta.href || '#'); cta.querySelector('span').textContent = sg.cta.label || ''; }
+    if (cta && sg.cta) { cta.setAttribute('href', sg.cta.href || '#'); var cs = cta.querySelector('span'); cs.textContent = sg.cta.label || ''; cs.setAttribute('data-cms-txt', 'gallery|editorial.signature.cta.label'); cs.setAttribute('data-fmt', 'plain'); }
   }
 
   /* ── lightbox ── */

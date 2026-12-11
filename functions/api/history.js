@@ -8,7 +8,9 @@ const ALLOWED_PATHS = new Set([
   'content/guide.json',
   'content/services.json',
   'content/feedback-proofs.json',
-  'content/social.json'
+  'content/social.json',
+  'content/theme.json',
+  'content/page.json'
 ]);
 
 function json(obj, status) {
