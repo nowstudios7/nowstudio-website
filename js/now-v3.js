@@ -38,8 +38,10 @@
 
   function cloudSized(url, w) {
     if (!url || url.indexOf('res.cloudinary.com') < 0 || url.indexOf('/upload/') < 0) return url;
-    if (/\/upload\/w_\d+/.test(url)) return url.replace(/\/upload\/w_\d+[^/]*\//, '/upload/w_' + w + ',q_auto,f_auto/');
-    return url.replace('/upload/', '/upload/w_' + w + ',q_auto,f_auto/');
+    var N = window.NOWNET; if (N && w > 500) w = N.cap(w);   /* điện thoại / mạng yếu: xin ảnh vừa đủ màn hình */
+    var q = N ? N.q : 'q_auto';
+    if (/\/upload\/w_\d+/.test(url)) return url.replace(/\/upload\/w_\d+[^/]*\//, '/upload/w_' + w + ',' + q + ',f_auto/');
+    return url.replace('/upload/', '/upload/w_' + w + ',' + q + ',f_auto/');
   }
 
   /* ═════════ 1. Mở màn ═════════ */
@@ -237,6 +239,7 @@
       introOn = en[0].isIntersecting; startTimer();
     }).observe(intro);
     whileVisible(intro, function () {
+      if (isMobile()) return;   /* điện thoại: chữ cuộn tự nhiên, không sáng từng từ */
       var r = intro.getBoundingClientRect(), vh = innerHeight;
       intro.style.setProperty('--in-p', cl(-r.top / Math.max(1, r.height - vh)).toFixed(4));
       if (!inBody || !words.length) return;
@@ -257,6 +260,16 @@
     var inLast = -1;
     var paintIntro = function () {
       var slides = heroSlides(), n = slides.length; if (!n) return;
+      if (isMobile()) {
+        inSlider.classList.remove('is-scroll');
+        var rr = inSec.getBoundingClientRect(), pp = cl(-rr.top / Math.max(1, rr.height - innerHeight * .9));
+        var ci = Math.min(n - 1, Math.floor(pp * n));
+        if (ci === inLast) return; inLast = ci;
+        ensure(slides[ci]); ensure(slides[Math.min(n - 1, ci + 1)]);
+        slides.forEach(function (sl, i) { sl.classList.toggle('active', i === ci); sl.style.removeProperty('--e'); sl.style.removeProperty('--nx'); });
+        heroDots().forEach(function (d, i) { d.classList.toggle('active', i === ci); });
+        return;
+      }
       inSlider.classList.add('is-scroll');
       inSec.style.setProperty('--n', Math.min(n, 7));
       var r = inSec.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);

@@ -1164,3 +1164,41 @@ mark.hl {
 }
 mark.hl.on { background-size: 100% .52em; }
 @media (prefers-reduced-motion: reduce) { mark.hl { background-size: 100% .52em; transition: none; } }
+
+/* ═════════ Bản điện thoại · nhẹ và mượt ═════════
+   Điện thoại không có chỗ cho chữ lớn đè lên ảnh động: Lời ngỏ thành "ảnh dính phía trên + tờ chữ trượt lên che dần".
+   Ảnh chỉ đổi bằng mờ chồng (opacity), không còn clip-path / filter / scale mỗi khung hình; chữ cuộn tự nhiên. */
+@media (max-width: 860px) {
+  #intro .in-grid { display: block; min-height: 0; }
+  #intro .in-media { position: sticky; top: 0; height: 44svh; z-index: 4; box-shadow: 0 14px 30px rgb(0 0 0 / .45); }
+  #intro .in-sticky { position: relative; top: auto; height: 100%; }
+  #intro .in-sticky::after { display: none; }
+  .hero-slider { transform: none; }
+  .hero-slider .slide { transition: opacity .7s ease; }
+  .hero-slider .slide img { transform: none !important; transition: none !important; filter: none !important; }
+  .hero-slider .slide::after, .hero-slider .slide::before { display: none !important; }
+  .slide-bg { display: none; }
+  .hero-slider .slide.is-fit img { object-fit: cover; }
+  .slider-dots { top: auto; bottom: 14px; left: var(--gut); }
+  #intro .in-text { position: relative; z-index: 2; height: auto; overflow: visible; padding: 34px var(--gut) 72px; background: var(--dark); }
+  .in-flow { transform: none !important; will-change: auto; gap: 26px; }
+  .in-sub { font-size: clamp(30px, 9vw, 40px); }
+  .in-body p { font-size: clamp(19px, 5.4vw, 22px); line-height: 1.5; }
+  .wd, .wd.on { opacity: 1; transition: none; }
+  .in-note { font-size: 14px; }
+
+  /* Từng chi tiết: tấm ảnh dọc nằm đúng chính giữa nền, không chữ bên dưới */
+  .at-stage { --cw: min(72vw, 330px, calc(46svh * .75)); }
+  .at-card { top: 50%; width: var(--cw); }
+  .at-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0 !important; bottom: auto; top: auto; left: 0; }
+  .at-tag { display: none; }
+  .at-kicker { top: calc(env(safe-area-inset-top, 0px) + 76px); font-size: 16px; }
+  .at-count { top: calc(env(safe-area-inset-top, 0px) + 76px); }
+  .at-bg img { transform: none; }
+  .at-card img { transform: none; }
+}
+/* Mạng yếu hoặc máy yếu: bỏ lớp làm mờ nền (rất tốn GPU) và các hiệu ứng chỉ để trang trí */
+html[data-net="slow"] * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-net="slow"] .slide-bg { display: none !important; }
+html[data-net="slow"] .at-bg img { filter: brightness(.5) !important; }
+@media (max-width: 860px) { html[data-net] .at-bg, html[data-net] .at-card { will-change: auto; } }

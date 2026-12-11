@@ -39,8 +39,9 @@
   /* ── ảnh: srcset theo bề rộng ô, Cloudinary/Unsplash đều nhận ── */
   function sized(url, w) {
     if (!url) return '';
+    if (w >= 1400 && window.NOWNET) w = NOWNET.cap(w);
     if (url.indexOf('res.cloudinary.com') > -1 && url.indexOf('/upload/') > -1)
-      return url.replace('/upload/', '/upload/w_' + w + ',q_auto,f_auto/');
+      return url.replace('/upload/', '/upload/w_' + w + ',' + (window.NOWNET ? NOWNET.q : 'q_auto') + ',f_auto/');
     if (url.indexOf('images.unsplash.com') > -1) return url + '?w=' + w + '&q=80&auto=format&fit=crop';
     /* ảnh tải lên qua CMS: /media/photos/ten.webp (2000px) kèm ten-500/900/1400.webp, chọn bản vừa đủ */
     var m = /^(\/media\/photos\/[a-z0-9-]+)\.(webp|jpg)$/.exec(url);
