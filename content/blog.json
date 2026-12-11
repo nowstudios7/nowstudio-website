@@ -1,6 +1,279 @@
 {
   "posts": [
     {
+      "id": "p-photographer-hop",
+      "slug": "lam-sao-biet-mot-photographer-hop-voi-minh",
+      "title": "Làm sao biết một photographer hợp với mình",
+      "cat": "tips",
+      "date": "2026-12-12",
+      "author": "NOW Studio",
+      "cover": "media/blog/ph-bia.webp",
+      "status": "published",
+      "blocks": [
+        {
+          "t": "lead",
+          "x": "Ảnh đẹp thì studio nào cũng có vài tấm. Điều cần biết là người cầm máy có hợp với hai bạn không, vì họ sẽ đi cùng hai bạn cả buổi chụp, và hai bạn sẽ nhìn lại ảnh đó nhiều năm. Dưới đây là những việc hai bạn có thể tự làm trước khi chốt."
+        },
+        {
+          "t": "h2",
+          "x": "Xem ảnh của nhiều đám cưới, không dừng ở một bộ"
+        },
+        {
+          "t": "p",
+          "x": "Trang giới thiệu thường đặt những bộ ảnh nổi nhất lên đầu. Hai bạn nên xem thêm các bộ khác, càng nhiều cặp đôi khác nhau càng tốt, rồi tự hỏi: nếu đây là ảnh của mình thì mình có thích không. Một tấm đẹp có thể do may mắn. ==Cả một bộ đẹp thì mới cho biết cách làm việc của người chụp==."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-nhieu-bo.webp",
+          "r": 3.689,
+          "alt": "Ba bộ ảnh cưới khác nhau: cô dâu trên đồi sương, cặp đôi trước quán cà phê, cặp đôi trên cây cầu",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "Chuyện này nằm trong bài [Trước khi chụp ảnh Pre-Wedding, hai bạn nên chuẩn bị những gì?](https://www.nowstudio.vn/blog/truoc-khi-chup-anh-pre-wedding-hai-ban-nen-chuan-bi-nhung-gi), ở phần xem cả bộ ảnh."
+        },
+        {
+          "t": "h2",
+          "x": "Ảnh giữa các đám cưới có nhất quán không"
+        },
+        {
+          "t": "p",
+          "x": "Mở hai ba bộ cạnh nhau. Màu, ánh sáng, cách lấy khung có cùng một gu không, hay mỗi bộ một kiểu? ==Nhất quán nghĩa là người chụp biết mình muốn gì và làm lại được==. Hai bạn đỡ phải đoán ảnh của mình sẽ ra sao."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-nhat-quan.webp",
+          "r": 4.523,
+          "alt": "Ba ảnh cặp đôi chụp ngược sáng lúc hoàng hôn, bên cửa và bên mặt hồ",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "Nếu mỗi bộ mỗi khác, hai bạn nên hỏi thêm xem khác vì cặp đôi yêu cầu, hay vì người chụp chưa có hướng riêng."
+        },
+        {
+          "t": "h2",
+          "x": "Nhìn người trong ảnh, đừng chỉ nhìn cảnh"
+        },
+        {
+          "t": "p",
+          "x": "Cảnh đẹp thì dễ. Hai bạn hãy nhìn vào người: nét mặt có thoải mái không, bàn tay đặt ở đâu, dáng đứng có gượng không, hai người có đang nhìn nhau thật không hay chỉ nhìn về phía máy."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-nguoi-trong-anh.webp",
+          "r": 1.5,
+          "alt": "Cô dâu chú rể hôn nhau trong nắng sớm",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "Ảnh có khoảnh khắc thật thường có những thứ không hoàn hảo: một nụ cười hơi lệch, một cái nhìn vội. ==Càng ít diễn, ảnh càng có chuyện để kể==."
+        },
+        {
+          "t": "h2",
+          "x": "Màu và ánh sáng: nhìn lâu còn hợp mắt không"
+        },
+        {
+          "t": "p",
+          "x": "Có kiểu ảnh nhìn lần đầu thấy ấn tượng, nhìn lâu lại mệt. Hai bạn nên xem màu da trong ảnh có tự nhiên không, vùng sáng có cháy không, vùng tối có mất chi tiết không. Hai bạn cũng nên xem cùng một người chụp ở nhiều giờ khác nhau, trong nhà và ngoài trời, để thấy cách họ xử lý khi ánh sáng không thuận."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-anh-sang.webp",
+          "r": 1.498,
+          "alt": "Cặp đôi đi giữa rừng thông, nắng xuyên qua hàng cây",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "==Màu nào đẹp là tùy gu của hai bạn, không có chuẩn chung==."
+        },
+        {
+          "t": "h2",
+          "x": "Hai bạn thích chụp tự nhiên hay có dàn dựng"
+        },
+        {
+          "t": "p",
+          "x": "Hai kiểu này cho ra hai loại ảnh khác nhau, và hai bạn nên biết mình thuộc kiểu nào trước khi tìm người. Người thích ảnh được sắp đặt kỹ sẽ cần photographer chỉnh dáng, chỉnh ánh sáng từng tấm. Người thích ảnh như ngày thường thì cần photographer biết chờ và biết nhìn."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-tu-nhien-dan-dung.webp",
+          "r": 0.665,
+          "alt": "Cô dâu mặc váy ren ngồi bên cửa sổ, ánh sáng dịu",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "Photographer nào cũng làm được cả hai ở mức nào đó, nhưng thường mỗi người mạnh một bên. Xem ảnh họ chụp sẽ thấy ngay họ mạnh bên nào."
+        },
+        {
+          "t": "h2",
+          "x": "Photographer hướng dẫn như thế nào"
+        },
+        {
+          "t": "p",
+          "x": "Có người chỉ từng động tác: nghiêng đầu, đặt tay, bước một bước. Có người để hai bạn đi, nói chuyện, rồi chụp lúc hai bạn không để ý. Hai cách đều dùng được, miễn hợp với hai bạn."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-huong-dan.webp",
+          "r": 1.779,
+          "alt": "Cặp đôi mặc áo dài đỏ trước cổng chùa",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "Hai bạn có thể hỏi thẳng: \"Anh chị hay hướng dẫn thế nào khi cặp đôi chụp?\" Câu trả lời cho biết buổi chụp sẽ diễn ra thế nào."
+        },
+        {
+          "t": "h2",
+          "x": "Nếu hai bạn ngại ống kính"
+        },
+        {
+          "t": "p",
+          "x": "Ngại ống kính là chuyện thường gặp. Hai bạn hãy nói trước với photographer. Người phù hợp sẽ cho hai bạn thời gian làm quen, không bắt tạo dáng liên tục, và biết bắt khoảnh khắc lúc hai bạn đã thả lỏng."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-ngai-ong-kinh.webp",
+          "r": 0.667,
+          "alt": "Cô dâu chú rể ôm nhau giữa đồng cỏ lúc nắng sớm",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "Hai bạn nên xem ảnh của những cặp đôi trông cũng không quen máy mà vẫn thoải mái trong ảnh."
+        },
+        {
+          "t": "h2",
+          "x": "Photographer có hỏi về hai bạn không"
+        },
+        {
+          "t": "p",
+          "x": "Ngay lúc trao đổi đầu tiên, hãy để ý họ hỏi gì. Hỏi hai bạn quen nhau thế nào, thích làm gì cùng nhau, ngại điều gì khi chụp, thì họ đang tìm cách chụp hợp với hai bạn. Nếu cuộc nói chuyện chỉ xoay quanh gói chụp và ngày giờ thì hai bạn vẫn có thể hợp tác tốt, nhưng hai bạn nên chủ động kể thêm về mình."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-hoi-ve-hai-ban.webp",
+          "r": 0.666,
+          "alt": "Cô dâu trùm voan mỏng, nhìn nghiêng bên cửa sổ có nắng",
+          "cap": ""
+        },
+        {
+          "t": "h2",
+          "x": "Ai trực tiếp chụp ngày của mình"
+        },
+        {
+          "t": "p",
+          "x": "Điều này cần hỏi rõ trước khi đặt cọc. Người hai bạn gặp và xem ảnh có phải người sẽ cầm máy vào ngày chụp không? Nếu studio có nhiều photographer, hai bạn cần biết ai chụp, và xem ảnh của chính người đó."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-ai-chup.webp",
+          "r": 0.666,
+          "alt": "Người phụ giúp cô dâu cài khóa lưng váy cưới",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "Hai bạn cũng nên hỏi nếu người đó bận hoặc ốm vào ngày chụp thì studio xử lý ra sao."
+        },
+        {
+          "t": "h2",
+          "x": "Hỏi cặp đôi đã chụp"
+        },
+        {
+          "t": "p",
+          "x": "Nếu có bạn bè hoặc người quen từng chụp với studio, hãy hỏi họ. Studio cũng có thể giới thiệu cặp đôi cũ nếu hai bạn xin."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-cap-doi-cu.webp",
+          "r": 1.503,
+          "alt": "Tay cô dâu đeo nhẫn cầm bó hoa",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "Các câu đáng hỏi: ngày chụp có thoải mái không, ảnh giao đúng hẹn không, ảnh nhận về có giống ảnh mẫu không, và nếu chụp lại thì họ có chọn người này lần nữa không."
+        },
+        {
+          "t": "h2",
+          "x": "Đọc kỹ gói dịch vụ"
+        },
+        {
+          "t": "p",
+          "x": "Hai gói giá gần nhau có thể khác nhau nhiều ở những dòng nhỏ. Hai bạn nên đọc và hỏi lại:"
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-goi-dich-vu.webp",
+          "r": 1.0,
+          "alt": "Chi tiết lưng váy cưới ren buộc dây, nền đen trắng",
+          "cap": ""
+        },
+        {
+          "t": "ul",
+          "items": [
+            "Số ảnh giao là bao nhiêu, đã chỉnh hay chưa",
+            "Bao lâu thì nhận ảnh",
+            "Chụp trong bao nhiêu giờ, có tính giờ phát sinh không",
+            "Có album hoặc ảnh in không, kích thước và số trang ra sao",
+            "Phần nào phải trả thêm"
+          ]
+        },
+        {
+          "t": "p",
+          "x": "Hai bạn nên ghi các mục này ra giấy, mỗi studio một cột, rồi so sánh theo đúng những gì mình nhận được."
+        },
+        {
+          "t": "h2",
+          "x": "Hợp đồng và đặt cọc"
+        },
+        {
+          "t": "p",
+          "x": "Trước khi ký, hãy kiểm tra hợp đồng có đủ: tên người sẽ chụp, ngày giờ và địa điểm, số ảnh giao, ngày giao ảnh, điều kiện dời ngày, và điều kiện hoàn hoặc không hoàn tiền cọc. Nếu hai bạn muốn đăng ảnh lên mạng hay cho phép studio dùng ảnh, hãy ghi rõ điều này."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-hop-dong.webp",
+          "r": 1.504,
+          "alt": "Hai chiếc nhẫn cưới đặt trên trang sách",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "Danh sách câu hỏi trước khi đặt cọc đã có trong bài trước của NOW, hai bạn xem lại ở bài [Trước khi chụp ảnh Pre-Wedding, hai bạn nên chuẩn bị những gì?](https://www.nowstudio.vn/blog/truoc-khi-chup-anh-pre-wedding-hai-ban-nen-chuan-bi-nhung-gi)."
+        },
+        {
+          "t": "h2",
+          "x": "Hai bạn chọn khác nhau thì làm sao"
+        },
+        {
+          "t": "p",
+          "x": "Chuyện này hay xảy ra: một người thích bộ này, người kia thích bộ khác. Mỗi người có thể tự ghi ra ba điều mình muốn nhất ở ảnh cưới, rồi đối chiếu. Thường sẽ thấy hai danh sách có chỗ trùng."
+        },
+        {
+          "t": "img",
+          "src": "media/blog/ph-hai-nguoi.webp",
+          "r": 1.503,
+          "alt": "Đôi tay cô dâu chú rể ghép thành hình trái tim",
+          "cap": ""
+        },
+        {
+          "t": "p",
+          "x": "Nếu vẫn lệch, hai bạn thử cùng đi gặp trực tiếp một lần. Cảm giác khi nói chuyện với người đó đôi khi làm cả hai thấy rõ hơn."
+        },
+        {
+          "t": "p",
+          "x": "Nếu cảm thấy một trong hai người vẫn chưa yên tâm, hai bạn nên tìm thêm một studio nữa để so sánh, chưa cần chốt ngay."
+        }
+      ]
+    },
+    {
       "id": "p-pre-wedding",
       "slug": "truoc-khi-chup-anh-pre-wedding-hai-ban-nen-chuan-bi-nhung-gi",
       "title": "Trước khi chụp ảnh Pre-Wedding, hai bạn nên chuẩn bị những gì?",
