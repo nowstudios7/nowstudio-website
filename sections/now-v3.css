@@ -1218,8 +1218,8 @@ html[data-net="slow"] .at-bg img { filter: brightness(.5) !important; }
 #hero.is-in .hb-photo img { filter: brightness(1) saturate(1); }
 .hb-shade { position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(180deg, rgb(6 14 24 / .62) 0%, rgb(6 14 24 / .34) 24%, rgb(6 14 24 / .08) 46%, transparent 58%),
-    linear-gradient(0deg, rgb(6 14 24 / .55) 0%, transparent 26%);
+    linear-gradient(180deg, rgb(6 14 24 / var(--sh-a, .62)) 0%, rgb(6 14 24 / var(--sh-b, .34)) 24%, rgb(6 14 24 / var(--sh-c, .08)) 46%, transparent var(--sh-e, 58%)),
+    linear-gradient(0deg, rgb(6 14 24 / var(--sh-d, .55)) 0%, transparent 26%);
   opacity: 0; transition: opacity 1.2s ease .9s; }
 #hero.is-in .hb-shade { opacity: 1; }
 .hb-bars i { position: absolute; left: 0; right: 0; height: 15svh; background: #0b0f14; z-index: 2; will-change: transform;
@@ -1321,3 +1321,12 @@ html[data-net="slow"] .at-bg img { filter: brightness(.5) !important; }
 #hero.is-done .hb-photo { clip-path: none; transition: none; }
 #hero.is-done .hb-photo img { filter: none; transition: none; }
 #hero.is-done .hb-shade { transition: none; }
+
+/* ── Ảnh bìa ngẫu nhiên: mỗi ảnh có điểm nhìn (object-position) và độ tối của lớp phủ chữ riêng ── */
+html[data-hero="bridge"] .hb-photo img { object-position: 49% 100%; }
+html[data-hero="kiss"] .hb-photo img { object-position: 62% 0%; }
+html[data-hero="dark"] .hb-photo img { object-position: 48% 50%; }
+html[data-hero="kiss"] { --sh-a: .7; --sh-b: .46; --sh-c: .2; --sh-d: .6; --sh-e: 62%; }      /* ảnh sáng, chữ trắng: phủ tối hơn */
+html[data-hero="dark"] { --sh-a: .45; --sh-b: .2; --sh-c: .04; --sh-d: .5; }                    /* ảnh vốn tối: phủ nhẹ */
+.hb-quote blockquote { text-shadow: 0 1px 3px rgb(4 10 18 / .6), 0 0 20px rgb(4 10 18 / .65); }
+.hb-quote figcaption { text-shadow: 0 1px 8px rgb(4 10 18 / .7); }

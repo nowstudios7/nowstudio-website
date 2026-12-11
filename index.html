@@ -11,17 +11,37 @@
 <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-<link rel="preload" as="image" href="assets/now/bridge-1400.webp" media="(min-aspect-ratio: 4/5) and (max-width: 1500px)">
-<link rel="preload" as="image" href="assets/now/bridge-m.webp" media="(max-aspect-ratio: 4/5)">
-<link rel="stylesheet" href="sections/scrollcraft.css?v=20261211h">
-<link rel="stylesheet" href="sections/gallery.css?v=20261211h">
-<link rel="stylesheet" href="sections/guide-home.css?v=20261211h">
-<link rel="stylesheet" href="sections/proofs.css?v=20261211h">
-<link rel="stylesheet" href="sections/legacy-album.css?v=20261211h">
-<link rel="stylesheet" href="sections/now-theme.css?v=20261211h">
-<link rel="stylesheet" href="sections/now-v3.css?v=20261211h">
-<script src="js/now-net.js?v=20261211h"></script>
-<script src="js/now-theme.js?v=20261211h"></script>
+<script>
+/* Ảnh bìa ngẫu nhiên: mỗi lần mở trang lấy một trong các ảnh trong assets/now/hero-*.
+   Thêm/bớt ảnh: sửa danh sách NOW_HEROES (slug trùng với tên tệp hero-<slug>-2800/2000/1400/m/m2.webp). Không lặp lại ảnh của lần trước. */
+(function () {
+  var L = [
+    { s: 'bridge', a: 'Cô dâu chú rể giơ tay vui mừng trên cầu, phía sau là các toà nhà thành phố trong sương sớm' },
+    { s: 'kiss', a: 'Chú rể hôn cô dâu trong ánh nắng xuyên qua khung cửa, cạnh những chậu cây xanh' },
+    { s: 'dark', a: 'Bóng hai người đứng trán chạm trán trước ô cửa sáng, rèm cam hai bên' }
+  ], i = Math.floor(Math.random() * L.length), last = -1;
+  try { last = parseInt(sessionStorage.getItem('nowHero'), 10); } catch (e) {}
+  if (L.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (L.length - 1))) % L.length;
+  var q = /[?&]hero=([a-z]+)/.exec(location.search);                /* xem thử một ảnh cụ thể: /?hero=kiss */
+  if (q) for (var k = 0; k < L.length; k++) if (L[k].s === q[1]) i = k;
+  try { sessionStorage.setItem('nowHero', i); } catch (e) {}
+  var h = L[i], d = document.documentElement; d.setAttribute('data-hero', h.s);
+  window.NOW_HERO = h;
+  var P = 'assets/now/hero-' + h.s + '-', ln = function (u, m) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = P + u + '.webp'; l.media = m; document.head.appendChild(l); };
+  ln('m2', '(max-aspect-ratio: 4/5) and (min-resolution: 1.4dppx)'); ln('m', '(max-aspect-ratio: 4/5) and (max-resolution: 1.39dppx)');
+  ln('2800', '(min-aspect-ratio: 4/5) and (min-resolution: 1.4dppx)'); ln('1400', '(min-aspect-ratio: 4/5) and (max-width: 1500px) and (max-resolution: 1.39dppx)');
+  ln('2000', '(min-aspect-ratio: 4/5) and (min-width: 1501px) and (max-resolution: 1.39dppx)');
+})();
+</script>
+<link rel="stylesheet" href="sections/scrollcraft.css?v=20261211n">
+<link rel="stylesheet" href="sections/gallery.css?v=20261211n">
+<link rel="stylesheet" href="sections/guide-home.css?v=20261211n">
+<link rel="stylesheet" href="sections/proofs.css?v=20261211n">
+<link rel="stylesheet" href="sections/legacy-album.css?v=20261211n">
+<link rel="stylesheet" href="sections/now-theme.css?v=20261211n">
+<link rel="stylesheet" href="sections/now-v3.css?v=20261211n">
+<script src="js/now-net.js?v=20261211n"></script>
+<script src="js/now-theme.js?v=20261211n"></script>
 </head>
 <body>
 
@@ -62,11 +82,17 @@
 <section id="hero" data-sc-act="pin" data-sc-span="3.2" data-folio="Mở màn" aria-labelledby="hero-title">
   <div data-sc-stage class="hb-stage">
     <div class="hb-frame">
-      <picture class="hb-photo">
-        <source media="(max-aspect-ratio: 4/5)" srcset="assets/now/bridge-m.webp">
-        <source media="(max-width: 1500px)" srcset="assets/now/bridge-1400.webp">
-        <img src="assets/now/bridge.webp" alt="Cô dâu chú rể giơ tay vui mừng trên cầu, phía sau là các toà nhà thành phố trong sương sớm" width="2000" height="1333" fetchpriority="high" decoding="async">
-      </picture>
+      <picture class="hb-photo" id="hb-photo"><img alt="" width="2000" height="1333" fetchpriority="high" decoding="async"></picture>
+      <script>
+      (function () {
+        var h = window.NOW_HERO, pc = document.getElementById('hb-photo'); if (!h || !pc) return;
+        var P = 'assets/now/hero-' + h.s + '-', add = function (m, f) { var s = document.createElement('source'); s.media = m; s.srcset = f; pc.insertBefore(s, pc.lastChild); };
+        add('(max-aspect-ratio: 4/5)', P + 'm.webp 1x, ' + P + 'm2.webp 2x');
+        add('(min-resolution: 1.4dppx)', P + '2800.webp');
+        add('(max-width: 1500px)', P + '1400.webp');
+        var im = pc.querySelector('img'); im.alt = h.a; im.src = P + '2000.webp';
+      })();
+      </script>
       <div class="hb-shade" aria-hidden="true"></div>
       <div class="hb-bars" aria-hidden="true"><i></i><i></i></div>
       <div class="hx-veil" aria-hidden="true"></div>
@@ -606,12 +632,12 @@
   <button class="lb-nav lb-next" onclick="lbNav(1)">&#8594;</button>
 </div>
 
-<script src="js/legacy-album.js?v=20261211h"></script>
-<script src="js/scrollcraft.js?v=20261211h"></script>
-<script src="js/now-v3.js?v=20261211h"></script>
+<script src="js/legacy-album.js?v=20261211n"></script>
+<script src="js/scrollcraft.js?v=20261211n"></script>
+<script src="js/now-v3.js?v=20261211n"></script>
 <script>window.GUIDE_BASE='guide/';</script>
-<script src="guide/guide.data.js?v=20261211h"></script>
-<script src="guide/guide.js?v=20261211h"></script>
+<script src="guide/guide.data.js?v=20261211n"></script>
+<script src="guide/guide.js?v=20261211n"></script>
 <script>
 window.Guide&&window.Guide.ready(function(G){
   var S=G.data.site,q=function(k){return document.querySelector('#blog [data-guide="'+k+'"]')};
@@ -622,16 +648,16 @@ window.Guide&&window.Guide.ready(function(G){
   G.guardImages(document.getElementById('blog'));
 });
 </script>
-<script src="sections/gallery.js?v=20261211h"></script>
-<script src="sections/services.js?v=20261211h"></script>
-<script src="sections/social.js?v=20261211h"></script>
-<script src="sections/proofs.js?v=20261211h"></script>
-<script src="js/nowcms.schema.js?v=20261211h"></script>
-<script src="js/nowcms.js?v=20261211h"></script>
-<script src="js/now-hl.js?v=20261211h" defer></script>
+<script src="sections/gallery.js?v=20261211n"></script>
+<script src="sections/services.js?v=20261211n"></script>
+<script src="sections/social.js?v=20261211n"></script>
+<script src="sections/proofs.js?v=20261211n"></script>
+<script src="js/nowcms.schema.js?v=20261211n"></script>
+<script src="js/nowcms.js?v=20261211n"></script>
+<script src="js/now-hl.js?v=20261211n" defer></script>
 <script>/* Chế độ sửa trực tiếp: chỉ nạp khi địa chỉ có ?sua (mở bằng /sua) */
 if (/[?&]sua(=|&|$)/.test(location.search)) { var se = document.createElement('script'); se.src = 'js/now-editor.js'; se.defer = true; document.body.appendChild(se); }</script>
-<script src="js/scroll-hint.js?v=20261211h" defer></script>
+<script src="js/scroll-hint.js?v=20261211n" defer></script>
 <a class="to-top" href="#hero" aria-label="Về đầu trang"><svg width="14" height="18" viewBox="0 0 14 18" fill="none" aria-hidden="true"><path d="M7 17V2M1.5 7.5 7 2l5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đầu trang</span></a>
 </body>
 </html>
