@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Viết blog · NOW·STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#c9a876;--gd:#a8864f;--bg:#faf8f5;--dark:#1a1714;--mid:#4a4440;--muted:#8a7e76;--line:rgba(201,168,118,.32);--warn:#b4552f;--ok:#5c7a52;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--dark);font-size:14px;line-height:1.6;overflow:hidden}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--mid);padding:0 14px;min-height:36px;border-radius:2px;font-size:12px;letter-spacing:.06em}
+button:hover{border-color:var(--gold);color:var(--dark)}
+button:disabled{opacity:.4;cursor:default}
+button.solid{background:var(--dark);color:#fff;border-color:var(--dark)}
+button.solid:hover{background:var(--gd);border-color:var(--gd)}
+button.big{min-height:46px;padding:0 24px;font-size:13px}
+button.ghost{border-color:transparent;background:none}
+input,textarea,select{font:inherit;color:var(--dark);width:100%;border:1px solid var(--line);background:#fff;border-radius:2px;padding:9px 11px}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--gold)}
+label{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+.hint{font-size:12px;color:var(--muted)}
+/* khung */
+.app{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:56px minmax(0,1fr);height:100vh}
+.top{display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);background:rgba(250,248,245,.96)}
+.brand{font-family:var(--serif);font-size:18px;letter-spacing:.12em;white-space:nowrap}
+.brand em{font-style:normal;color:var(--gold)}
+.brand small{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-left:10px}
+.sp{flex:1}
+.chip{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:5px 10px;border-radius:2px;color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--ok);border-color:#bdcdb5}.chip.warn{color:var(--warn);border-color:#e2c0ae}
+/* danh sách */
+#list{overflow:auto;padding:40px 22px 100px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.15}
+.sub{color:var(--muted);margin:6px 0 26px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.post{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);padding:16px 18px;margin-bottom:10px;border-radius:2px}
+.post b{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25;display:block}
+.post .m{font-size:12px;color:var(--muted)}
+.post .grow{flex:1;min-width:0}
+.post.old{opacity:.6}
+/* soạn bài */
+#edit{display:none;min-height:0}
+#edit.on{display:grid;grid-template-columns:minmax(420px,1fr) minmax(380px,1fr)}
+.col{overflow:auto;min-height:0}
+#write{padding:28px 28px 160px;border-right:1px solid var(--line)}
+#write .in{max-width:680px;margin:0 auto}
+#title{font-family:var(--serif);font-size:38px;line-height:1.18;border:0;background:none;padding:6px 0;resize:none;overflow:hidden}
+#title:focus{border:0}
+.set{border:1px solid var(--line);background:#fff;margin:14px 0 26px;border-radius:2px}
+.set summary{cursor:pointer;padding:11px 14px;font-size:12px;letter-spacing:.08em;color:var(--mid);list-style:none}
+.set summary::before{content:"＋ ";color:var(--gd)}
+.set[open] summary::before{content:"－ "}
+.set .body{padding:0 14px 16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cats{display:flex;gap:6px;flex-wrap:wrap}
+.cats button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.cover{display:flex;gap:12px;align-items:center}
+.cover img{width:120px;height:68px;object-fit:cover;background:#e6d9cc}
+/* khối */
+.blk{position:relative;padding:3px 0 3px 40px;margin:2px 0}
+.blk .ty{position:absolute;left:0;top:7px;width:32px;min-height:24px;padding:0;font-size:10px;letter-spacing:0;color:var(--muted);background:none;border-color:transparent;opacity:.55}
+.blk:hover .ty,.blk:focus-within .ty{opacity:1;border-color:var(--line);background:#fff}
+.blk textarea,.blk input.t{border:1px solid transparent;background:transparent;resize:none;overflow:hidden;padding:7px 9px;line-height:1.75;font-size:16px;color:var(--mid)}
+.blk textarea:hover,.blk textarea:focus,.blk input.t:hover,.blk input.t:focus{border-color:var(--line);background:#fff}
+.blk.h2 textarea{font-family:var(--serif);font-size:27px;line-height:1.3;color:var(--dark);margin-top:16px}
+.blk.h3 textarea{font-family:var(--serif);font-size:21px;line-height:1.3;color:var(--dark);margin-top:6px}
+.blk.lead textarea{font-family:var(--serif);font-style:italic;font-size:19px;border-left:2px solid var(--gold);color:var(--dark)}
+.blk.quote textarea{font-family:var(--serif);font-style:italic;font-size:21px;text-align:center;color:var(--dark)}
+.blk.tip{border-left:3px solid var(--gold);background:#fff;margin:8px 0 8px 40px;padding-left:10px}
+.blk.tip .ty{left:-40px}
+.blk.ul textarea::placeholder{font-style:italic}
+.tools{position:absolute;right:0;top:4px;display:none;gap:2px;background:#fff;border:1px solid var(--line);padding:2px;z-index:3}
+.blk:hover .tools,.blk:focus-within .tools{display:flex}
+.tools button{min-height:24px;padding:0 7px;border:0;font-size:12px}
+.imgb img{max-width:100%;max-height:260px;display:block;margin:4px 0 6px;background:#e6d9cc}
+.add{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 0 40px}
+.add button{min-height:32px;font-size:12px}
+.menu{position:absolute;z-index:20;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.12);padding:4px;left:0;top:34px;display:grid;min-width:170px}
+.menu button{border:0;text-align:left;min-height:32px}
+/* xem thử */
+#view{background:#e8e2d8;display:flex;flex-direction:column;min-height:0}
+.vbar{display:flex;gap:8px;align-items:center;padding:10px 14px;background:rgba(250,248,245,.9);border-bottom:1px solid var(--line)}
+.vbar button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.stage{flex:1;overflow:auto;display:flex;justify-content:center;padding:16px;min-height:0}
+#frame{border:0;background:#fff;width:100%;height:100%;box-shadow:0 8px 30px rgba(0,0,0,.14)}
+.stage.phone #frame{width:390px;max-width:100%}
+.tabs{display:none}
+/* hộp thoại / toast */
+.ov{position:fixed;inset:0;background:rgba(26,23,20,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.ov.on{display:flex}
+.card{background:var(--bg);width:min(680px,100%);padding:26px;border:1px solid var(--line);max-height:92vh;overflow:auto}
+.card h2{font-family:var(--serif);font-weight:400;font-size:28px;margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 18px;font-size:13px;display:none;z-index:60;max-width:92vw;border-radius:2px}
+#toast.on{display:block}#toast.bad{background:var(--warn)}
+#toast a{color:#f0d9b0}
+@media(max-width:900px){
+ #edit.on{display:block}
+ #write,#view{height:calc(100vh - 56px - 44px)}
+ #edit:not(.show-view) #view{display:none}
+ #edit.show-view #write{display:none}
+ .tabs{display:flex;border-bottom:1px solid var(--line);background:#fff}
+ .tabs button{flex:1;border:0;min-height:44px;border-radius:0}
+ .tabs button.on{background:var(--dark);color:#fff}
+ #write{padding:18px 14px 160px}
+ .brand small,#bFull{display:none}
+ .top{padding:0 10px;gap:6px}
+ .chip{font-size:9px;padding:4px 6px;white-space:normal;max-width:110px;line-height:1.2}
+ button{padding:0 10px}
+ .brand{font-size:15px}
+ #title{font-size:30px}
+ .row2{grid-template-columns:1fr}
+ .blk{padding-left:0}.blk .ty{position:static;margin:0 0 2px;opacity:1}
+ .add{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand">NOW<em>·</em>STUDIO<small>Viết blog</small></div>
+    <span class="sp"></span>
+    <span class="chip" id="state" hidden></span>
+    <button id="bBack" hidden>← Danh sách bài</button>
+    <button id="bFull" hidden>Xem toàn màn hình</button>
+    <button class="solid" id="bPub" hidden>Đăng bài</button>
+  </div>
+
+  <div id="list"><div class="wrap">
+    <h1>Bài viết blog</h1>
+    <p class="sub">Viết xong bấm “Đăng bài”, vài phút sau bài lên website. Bài đang viết tự lưu trên máy này, đóng trang rồi quay lại vẫn còn.</p>
+    <div class="cta">
+      <button class="solid big" id="bNew">✍ Viết bài mới</button>
+      <button class="big" id="bPaste">📋 Dán cả bài có sẵn</button>
+    </div>
+    <div id="posts"></div>
+  </div></div>
+
+  <div id="edit">
+    <div class="tabs"><button id="tW" class="on">Viết</button><button id="tV">Xem thử</button></div>
+    <div class="col" id="write"><div class="in">
+      <textarea id="title" rows="1" placeholder="Tiêu đề bài viết"></textarea>
+      <details class="set" id="set"><summary>Cài đặt bài: chuyên mục, ảnh bìa, mô tả ngắn</summary><div class="body">
+        <label>Chuyên mục</label><div class="cats" id="cats"></div>
+        <label>Ảnh bìa (ảnh lớn đầu bài, cũng là ảnh khi chia sẻ Facebook)</label>
+        <div class="cover"><img id="coverImg" alt="" hidden><button id="bCover">Chọn ảnh bìa</button><button id="bCoverX" class="ghost" hidden>Bỏ ảnh bìa</button></div>
+        <label>Mô tả ngắn (hiện ở danh sách blog và Google)</label>
+        <textarea id="excerpt" rows="2" placeholder="Để trống: tự lấy từ đoạn đầu bài"></textarea>
+        <div class="row2"><div><label>Ngày đăng</label><input type="date" id="date"></div><div><label>Tác giả</label><input id="author"></div></div>
+        <label>Địa chỉ bài trên web</label>
+        <input id="slug"><p class="hint" id="slugHint"></p>
+      </div></details>
+      <div id="blocks"></div>
+      <div class="add" id="addbar"></div>
+      <p class="hint" style="margin:22px 0 0 40px">Mẹo: dán cả bài vào một ô trống, tự chia tiêu đề, đoạn, danh sách. Gõ <code>## </code> đầu dòng để thành tiêu đề, <code>- </code> thành danh sách. Kéo ảnh từ máy thả vào đây để chèn. <code>**đậm**</code> · <code>==nổi bật==</code> · <code>[chữ](liên kết)</code></p>
+    </div></div>
+    <div class="col" id="view">
+      <div class="vbar"><b style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Xem thử đúng như web</b><span class="sp"></span>
+        <button id="vD" class="on">Máy tính</button><button id="vP">Điện thoại</button></div>
+      <div class="stage" id="stage"><iframe id="frame" title="Xem thử bài viết"></iframe></div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ovPaste"><div class="card">
+  <h2>Dán cả bài viết vào đây</h2>
+  <p class="hint" style="margin-bottom:12px">Tự chia: tiêu đề lớn, tiêu đề nhỏ, đoạn văn, danh sách gạch đầu dòng. Chia xong vẫn sửa được từng chỗ.</p>
+  <textarea id="pasteTx" rows="12" placeholder="Dán nội dung bài ở đây…"></textarea>
+  <label style="text-transform:none;letter-spacing:0;font-size:13px;display:flex;gap:8px;align-items:center;color:var(--mid)"><input type="checkbox" id="pasteT" checked style="width:auto"> Dòng đầu tiên là tiêu đề bài</label>
+  <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end"><button id="pasteNo">Huỷ</button><button class="solid" id="pasteGo">Chia bài tự động</button></div>
+</div></div>
+<div id="toast"></div>
+<input type="file" id="picker" accept="image/*" multiple hidden>
+
+<script src="../js/nowcms.publish-api.js"></script>
+<script type="module">
+import { CATS, slugify, readMinutes, excerptOf, postPage, parsePaste } from '/js/blog-render.js';
+
+const $ = (s) => document.querySelector(s);
+const LS = 'nowBlog.v1';
+const TYPES = { p: 'Đoạn', lead: 'Mở bài', h2: 'Tiêu đề', h3: 'Tiêu đề nhỏ', ul: 'Danh sách', quote: 'Trích dẫn', tip: 'Mẹo', img: 'Ảnh' };
+let remote = [];                 // bài đã đăng (content/blog.json)
+let store = load();              // { drafts:{id:post}, up:[đường dẫn ảnh đã lên web] }
+let cur = null;                  // bài đang mở
+let pickMode = null;
+const blobUrls = {}, ratios = {};
+
+function load() { try { return Object.assign({ drafts: {}, up: [] }, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) { return { drafts: {}, up: [] }; } }
+function saveLocal() { if (cur) store.drafts[cur.id] = cur; try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) { toast('Máy đầy bộ nhớ, bài chưa lưu được. Hãy đăng bài sớm.', 1); } }
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const rid = () => Math.random().toString(36).slice(2, 10);
+const today = () => new Date().toISOString().slice(0, 10);
+
+/* ── kho ảnh trên máy (IndexedDB) ── */
+const idb = new Promise((res, rej) => { const r = indexedDB.open('nowBlogImg', 1); r.onupgradeneeded = () => r.result.createObjectStore('i'); r.onsuccess = () => res(r.result); r.onerror = rej; });
+const idbPut = async (k, v) => { const d = await idb; return new Promise((res) => { const t = d.transaction('i', 'readwrite'); t.objectStore('i').put(v, k); t.oncomplete = res; }); };
+const idbGet = async (k) => { const d = await idb; return new Promise((res) => { const q = d.transaction('i').objectStore('i').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(null); }); };
+async function warmImages(p) {
+  for (const s of usedImages(p)) if (!blobUrls[s]) { const b = await idbGet(s); if (b) blobUrls[s] = URL.createObjectURL(b); }
+}
+const usedImages = (p) => [...new Set([p.cover, ...p.blocks.filter((b) => b.t === 'img').map((b) => b.src)].filter(Boolean))];
+const resolve = (s) => blobUrls[s] || '/' + s;
+
+async function shrink(file) {
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  let blob = await new Promise((r) => c.toBlob(r, 'image/webp', 0.82));
+  if (!blob || blob.type !== 'image/webp') throw new Error('Trình duyệt này chưa nén được ảnh, hãy dùng Chrome hoặc Safari mới.');
+  c.blob = blob; blob.r = c.width / c.height;
+  return blob;
+}
+async function addImage(file) {
+  const blob = await shrink(file);
+  const src = 'media/blog/b' + rid() + '.webp';
+  await idbPut(src, blob); blobUrls[src] = URL.createObjectURL(blob); ratios[src] = blob.r;
+  return src;
+}
+
+/* ── thông báo ── */
+let tT = 0;
+function toast(msg, bad, ms) { const t = $('#toast'); t.innerHTML = msg; t.className = 'on' + (bad ? ' bad' : ''); clearTimeout(tT); tT = setTimeout(() => (t.className = ''), ms || 3800); }
+
+/* ── dữ liệu ── */
+async function loadRemote() {
+  try { const r = await fetch('/content/blog.json?t=' + Date.now(), { cache: 'no-store' }); remote = r.ok ? (await r.json()).posts || [] : []; } catch (e) { remote = []; }
+}
+const blank = () => ({ id: 'p' + rid(), slug: '', title: '', cat: 'tips', date: today(), author: 'NOW Studio', cover: '', excerpt: '', status: 'draft', blocks: [{ t: 'p', x: '' }] });
+const clean = (p) => { const q = clone(p); q.status = 'published'; q.readMin = readMinutes(q.blocks); q.excerpt = (q.excerpt || '').trim() || excerptOf(q.blocks); q.blocks = q.blocks.filter((b) => (b.t === 'img' ? b.src : (b.x || b.title || (b.items || []).length))); return q; };
+const remoteOf = (id) => remote.find((p) => p.id === id);
+function stateOf(p) {
+  const r = remoteOf(p.id);
+  if (!r) return ['Bản nháp', 'warn'];
+  return JSON.stringify(clean(p)) === JSON.stringify(clean(Object.assign({}, r))) ? ['Đã đăng', 'ok'] : ['Đã đăng · có sửa chưa đăng', 'warn'];
+}
+
+/* ── danh sách ── */
+function showList() {
+  cur = null; $('#list').style.display = ''; $('#edit').classList.remove('on');
+  ['#bBack', '#bFull', '#bPub', '#state'].forEach((s) => ($(s).hidden = true));
+  const map = new Map();
+  remote.forEach((p) => map.set(p.id, p));
+  Object.values(store.drafts).forEach((p) => map.set(p.id, p));
+  const all = [...map.values()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  $('#posts').innerHTML = all.map((p) => {
+    if (p.legacy) return `<div class="post old"><div class="grow"><b>${esc(p.title)}</b><span class="m">Bài cũ (file riêng) · chưa sửa được ở đây</span></div><a href="/blog/${p.url}" target="_blank"><button>Xem</button></a></div>`;
+    const [st] = stateOf(p);
+    return `<div class="post"><div class="grow"><b>${esc(p.title || 'Chưa có tiêu đề')}</b><span class="m">${st} · ${CATS[p.cat] || ''} · ${p.date}</span></div><button data-open="${p.id}">Sửa</button></div>`;
+  }).join('') || '<p class="hint">Chưa có bài nào. Bấm “Viết bài mới” nhé.</p>';
+}
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ── mở bài ── */
+async function open(p) {
+  cur = clone(p); if (!cur.blocks.length) cur.blocks = [{ t: 'p', x: '' }];
+  await warmImages(cur);
+  $('#list').style.display = 'none'; $('#edit').classList.add('on');
+  ['#bBack', '#bFull', '#bPub', '#state'].forEach((s) => ($(s).hidden = false));
+  $('#title').value = cur.title; fit($('#title'));
+  $('#excerpt').value = cur.excerpt || ''; $('#date').value = cur.date; $('#author').value = cur.author || '';
+  $('#slug').value = cur.slug; const pub = !!remoteOf(cur.id); $('#slug').disabled = pub;
+  $('#slugHint').textContent = pub ? 'Bài đã đăng nên không đổi địa chỉ (để link cũ khỏi hỏng).' : 'Tự tạo từ tiêu đề. Link sẽ là www.nowstudio.vn/blog/' + (cur.slug || '…');
+  renderCats(); renderBlocks(); renderCover(); refresh(true);
+}
+function renderCats() {
+  $('#cats').innerHTML = Object.entries(CATS).map(([k, v]) => `<button data-cat="${k}" class="${cur.cat === k ? 'on' : ''}">${v}</button>`).join('');
+}
+function renderCover() {
+  const im = $('#coverImg'); im.hidden = !cur.cover; if (cur.cover) im.src = resolve(cur.cover);
+  $('#bCoverX').hidden = !cur.cover; $('#bCover').textContent = cur.cover ? 'Đổi ảnh bìa' : 'Chọn ảnh bìa';
+}
+function fit(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+
+/* ── khối nội dung ── */
+function renderBlocks(focusI, atEnd) {
+  const box = $('#blocks');
+  box.innerHTML = cur.blocks.map((b, i) => {
+    const tools = `<div class="tools"><button data-mv="-1" title="Đưa lên">↑</button><button data-mv="1" title="Đưa xuống">↓</button><button data-del title="Xoá khối này">✕</button></div>`;
+    const ty = `<button class="ty" data-ty title="Đổi kiểu khối">${TYPES[b.t]}</button>`;
+    let body;
+    if (b.t === 'img') body = `<div class="imgb">${b.src ? `<img src="${esc(resolve(b.src))}" alt="">` : ''}<input class="t" data-f="cap" placeholder="Chú thích ảnh (có thể để trống)" value="${esc(b.cap || '')}"></div>`;
+    else if (b.t === 'tip') body = `<input class="t" data-f="title" placeholder="Tiêu đề mẹo, ví dụ: Lưu ý nhỏ" value="${esc(b.title || '')}"><textarea data-f="x" rows="2" placeholder="Nội dung mẹo">${esc(b.x || '')}</textarea>`;
+    else if (b.t === 'ul') body = `<textarea data-f="items" rows="3" placeholder="Mỗi dòng là một ý">${esc((b.items || []).join('\n'))}</textarea>`;
+    else body = `<textarea data-f="x" rows="1" placeholder="${b.t === 'p' ? 'Viết ở đây… (hoặc dán cả bài)' : b.t === 'quote' ? 'Câu trích đáng nhớ' : 'Tiêu đề'}">${esc(b.x || '')}</textarea>`;
+    return `<div class="blk ${b.t}" data-i="${i}">${ty}${body}${tools}</div>`;
+  }).join('');
+  box.querySelectorAll('textarea').forEach(fit);
+  $('#addbar').innerHTML = ['p', 'h2', 'h3', 'ul', 'quote', 'tip', 'img'].map((t) => `<button data-add="${t}">+ ${TYPES[t]}</button>`).join('');
+  if (focusI != null) { const el = box.querySelector(`.blk[data-i="${focusI}"] textarea, .blk[data-i="${focusI}"] input`); if (el) { el.focus(); if (atEnd && el.setSelectionRange) el.setSelectionRange(el.value.length, el.value.length); } }
+}
+function insertBlocks(at, arr) { cur.blocks.splice(at, 0, ...arr); }
+function setType(i, t) {
+  const b = cur.blocks[i]; const old = b.t;
+  const text = old === 'ul' ? (b.items || []).join(' ') : (b.x || '');
+  cur.blocks[i] = t === 'ul' ? { t, items: text ? text.split(/\n/) : [''] } : t === 'img' ? { t, src: b.src || '', cap: '' } : { t, x: text, title: b.title };
+  if (t === 'img' && !b.src) { pickMode = { replace: i }; $('#picker').click(); }
+}
+
+$('#blocks').addEventListener('input', (e) => {
+  const blk = e.target.closest('.blk'); if (!blk) return;
+  const i = +blk.dataset.i, b = cur.blocks[i], f = e.target.dataset.f;
+  if (e.target.tagName === 'TEXTAREA') fit(e.target);
+  if (f === 'items') b.items = e.target.value.split('\n');
+  else if (f) b[f] = e.target.value;
+  /* gõ tắt: ## tiêu đề, ### tiêu đề nhỏ, - danh sách, > trích dẫn */
+  if (f === 'x' && /^(p|lead)$/.test(b.t)) {
+    const m = /^(#{2,3}|[-*]|>)\s/.exec(b.x);
+    if (m) {
+      const rest = b.x.slice(m[0].length);
+      cur.blocks[i] = m[1] === '##' ? { t: 'h2', x: rest } : m[1] === '###' ? { t: 'h3', x: rest } : m[1] === '>' ? { t: 'quote', x: rest } : { t: 'ul', items: [rest] };
+      renderBlocks(i, true);
+    }
+  }
+  changed();
+});
+$('#blocks').addEventListener('keydown', (e) => {
+  const blk = e.target.closest('.blk'); if (!blk) return;
+  const i = +blk.dataset.i, b = cur.blocks[i];
+  if (e.key === 'Enter' && !e.shiftKey && e.target.tagName === 'TEXTAREA') {
+    if (b.t === 'ul') {
+      const lines = e.target.value.split('\n');
+      if (lines[lines.length - 1] === '' && e.target.selectionStart === e.target.value.length) { e.preventDefault(); b.items = lines.filter(Boolean); insertBlocks(i + 1, [{ t: 'p', x: '' }]); renderBlocks(i + 1); changed(); }
+      return;
+    }
+    e.preventDefault();
+    const t = e.target, pos = t.selectionStart, rest = t.value.slice(pos);
+    b.x = t.value.slice(0, pos);
+    insertBlocks(i + 1, [{ t: 'p', x: rest }]); renderBlocks(i + 1); changed();
+  } else if (e.key === 'Backspace' && e.target.tagName === 'TEXTAREA' && e.target.value === '' && cur.blocks.length > 1) {
+    e.preventDefault(); cur.blocks.splice(i, 1); renderBlocks(Math.max(0, i - 1), true); changed();
+  }
+});
+$('#blocks').addEventListener('paste', (e) => {
+  const t = e.target; if (t.tagName !== 'TEXTAREA' || t.dataset.f !== 'x') return;
+  const txt = (e.clipboardData || window.clipboardData).getData('text/plain');
+  if (txt.split('\n').filter((l) => l.trim()).length < 3) return;
+  e.preventDefault();
+  const i = +t.closest('.blk').dataset.i;
+  const first = cur.blocks.length === 1 && !cur.blocks[0].x && !cur.title;
+  const r = parsePaste(txt, { takeTitle: first });
+  if (r.title) { cur.title = r.title; $('#title').value = r.title; fit($('#title')); autoSlug(); }
+  const empty = !cur.blocks[i].x;
+  cur.blocks.splice(empty ? i : i + 1, empty ? 1 : 0, ...r.blocks);
+  renderBlocks(); changed(); toast('Đã tự chia bài thành ' + r.blocks.length + ' khối. Xem bên phải và sửa nếu cần.');
+});
+$('#blocks').addEventListener('click', (e) => {
+  const blk = e.target.closest('.blk'); if (!blk) return;
+  const i = +blk.dataset.i;
+  document.querySelectorAll('.menu').forEach((m) => m.remove());
+  if (e.target.matches('[data-del]')) { cur.blocks.splice(i, 1); if (!cur.blocks.length) cur.blocks.push({ t: 'p', x: '' }); renderBlocks(); changed(); }
+  else if (e.target.matches('[data-mv]')) { const j = i + +e.target.dataset.mv; if (j >= 0 && j < cur.blocks.length) { [cur.blocks[i], cur.blocks[j]] = [cur.blocks[j], cur.blocks[i]]; renderBlocks(); changed(); } }
+  else if (e.target.matches('[data-ty]')) {
+    const m = document.createElement('div'); m.className = 'menu';
+    m.innerHTML = Object.entries(TYPES).map(([k, v]) => `<button data-set="${k}">${v}</button>`).join('');
+    blk.appendChild(m);
+    m.addEventListener('click', (ev) => { const k = ev.target.dataset.set; if (!k) return; setType(i, k); renderBlocks(i); changed(); });
+  } else if (e.target.matches('.imgb img')) { pickMode = { replace: i }; $('#picker').click(); }
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.blk')) document.querySelectorAll('.menu').forEach((m) => m.remove()); });
+$('#addbar').addEventListener('click', (e) => {
+  const t = e.target.dataset.add; if (!t) return;
+  if (t === 'img') { pickMode = { add: cur.blocks.length }; $('#picker').click(); return; }
+  const last = cur.blocks[cur.blocks.length - 1];
+  const nb = t === 'ul' ? { t, items: [''] } : { t, x: '' };
+  if (last && last.t === 'p' && !last.x) { cur.blocks[cur.blocks.length - 1] = nb; renderBlocks(cur.blocks.length - 1); }
+  else { cur.blocks.push(nb); renderBlocks(cur.blocks.length - 1); }
+  changed();
+});
+
+/* ── ảnh: chọn / kéo thả ── */
+$('#picker').addEventListener('change', async (e) => { const fs = [...e.target.files]; e.target.value = ''; await takeFiles(fs); });
+async function takeFiles(files) {
+  files = files.filter((f) => /^image\//.test(f.type)); if (!files.length) return;
+  const mode = pickMode || { add: cur.blocks.length }; pickMode = null;
+  toast('Đang nén ảnh cho nhẹ…', 0, 6000);
+  try {
+    if (mode.cover) { cur.cover = await addImage(files[0]); renderCover(); }
+    else if (mode.replace != null) { const b = cur.blocks[mode.replace]; b.t = 'img'; b.src = await addImage(files[0]); b.r = ratios[b.src]; renderBlocks(mode.replace); }
+    else {
+      const nbs = []; for (const f of files) { const src = await addImage(f); nbs.push({ t: 'img', src, r: ratios[src], cap: '' }); }
+      let at = mode.add;
+      const lastEmpty = cur.blocks[at - 1] && cur.blocks[at - 1].t === 'p' && !cur.blocks[at - 1].x && at === cur.blocks.length;
+      if (lastEmpty) { cur.blocks.splice(at - 1, 1); at--; }
+      insertBlocks(at, nbs); renderBlocks();
+    }
+    changed(); toast('Đã thêm ảnh');
+  } catch (err) { toast(String(err.message || err), 1); }
+}
+const drop = $('#write');
+['dragover', 'dragenter'].forEach((ev) => drop.addEventListener(ev, (e) => { if ([...(e.dataTransfer.types || [])].includes('Files')) e.preventDefault(); }));
+drop.addEventListener('drop', (e) => { if (!e.dataTransfer.files.length) return; e.preventDefault(); const b = e.target.closest('.blk'); pickMode = { add: b ? +b.dataset.i + 1 : cur.blocks.length }; takeFiles([...e.dataTransfer.files]); });
+
+/* ── ô thông tin ── */
+function autoSlug() { if (!remoteOf(cur.id)) { cur.slug = slugify(cur.title); $('#slug').value = cur.slug; $('#slugHint').textContent = 'Tự tạo từ tiêu đề. Link sẽ là www.nowstudio.vn/blog/' + (cur.slug || '…'); } }
+$('#title').addEventListener('input', (e) => { cur.title = e.target.value.replace(/\n/g, ' '); fit(e.target); autoSlug(); changed(); });
+$('#title').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const f = $('#blocks textarea, #blocks input'); if (f) f.focus(); } });
+$('#excerpt').addEventListener('input', (e) => { cur.excerpt = e.target.value; changed(); });
+$('#date').addEventListener('input', (e) => { cur.date = e.target.value; changed(); });
+$('#author').addEventListener('input', (e) => { cur.author = e.target.value; changed(); });
+$('#slug').addEventListener('input', (e) => { cur.slug = slugify(e.target.value); $('#slugHint').textContent = 'Link: www.nowstudio.vn/blog/' + cur.slug; changed(); });
+$('#cats').addEventListener('click', (e) => { const k = e.target.dataset.cat; if (!k) return; cur.cat = k; renderCats(); changed(); });
+$('#bCover').onclick = () => { pickMode = { cover: 1 }; $('#picker').click(); };
+$('#bCoverX').onclick = () => { cur.cover = ''; renderCover(); changed(); };
+
+/* ── lưu nháp + xem thử ── */
+let rT = 0, sT = 0;
+function changed() { clearTimeout(sT); sT = setTimeout(saveLocal, 400); clearTimeout(rT); rT = setTimeout(refresh, 300); setState(); }
+function setState() { const [t, c] = stateOf(cur); const s = $('#state'); s.textContent = t; s.className = 'chip ' + c; }
+function previewHtml() {
+  const q = clean(cur); q.slug = q.slug || 'ten-bai';
+  const rel = remote.filter((p) => p.status === 'published' && p.id !== cur.id);
+  return postPage(Object.assign(q, { title: q.title || 'Chưa có tiêu đề' }), { resolve, related: rel, origin: location.origin });
+}
+function refresh(first) {
+  setState();
+  const f = $('#frame'); let y = 0;
+  try { y = f.contentWindow.scrollY || 0; } catch (e) {}
+  f.onload = () => { try { f.contentWindow.scrollTo(0, y); f.contentDocument.querySelectorAll('a').forEach((a) => a.addEventListener('click', (ev) => ev.preventDefault())); } catch (e) {} };
+  f.srcdoc = previewHtml().replace('<head>', '<head><base href="' + location.origin + '/">');
+}
+$('#vD').onclick = () => { $('#stage').classList.remove('phone'); $('#vD').classList.add('on'); $('#vP').classList.remove('on'); };
+$('#vP').onclick = () => { $('#stage').classList.add('phone'); $('#vP').classList.add('on'); $('#vD').classList.remove('on'); };
+$('#tW').onclick = () => { $('#edit').classList.remove('show-view'); $('#tW').classList.add('on'); $('#tV').classList.remove('on'); };
+$('#tV').onclick = () => { $('#edit').classList.add('show-view'); $('#tV').classList.add('on'); $('#tW').classList.remove('on'); refresh(); };
+$('#bFull').onclick = () => { const u = URL.createObjectURL(new Blob([previewHtml().replace('<head>', '<head><base href="' + location.origin + '/">')], { type: 'text/html' })); window.open(u, '_blank'); };
+
+/* ── đăng bài ── */
+const b64 = (blob) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
+async function post(body) {
+  const send = () => fetch('/api/publish', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then((r) => r.json().catch(() => ({ ok: false, error: 'Máy chủ trả về dữ liệu lạ (mã ' + r.status + ')' })).then((j) => Object.assign(j, { _s: r.status })));
+  let j = await send();
+  if (j._s === 401) { await window.NOWCMSPublish.showLogin(); j = await send(); }
+  return j;
+}
+let busy = false;
+async function publish() {
+  if (busy) return;
+  if (!cur.title.trim()) return toast('Bài chưa có tiêu đề. Nhập tiêu đề ở trên cùng nhé.', 1);
+  if (!cur.slug) return toast('Chưa có địa chỉ bài. Mở “Cài đặt bài” để điền.', 1);
+  const q = clean(cur);
+  if (!q.blocks.length) return toast('Bài chưa có nội dung.', 1);
+  const dup = remote.find((p) => p.slug === q.slug && p.id !== q.id);
+  if (dup) return toast('Địa chỉ này đang dùng cho bài khác. Sửa lại địa chỉ ở “Cài đặt bài”.', 1);
+  busy = true; $('#bPub').disabled = true; $('#bPub').textContent = 'Đang đăng…';
+  try {
+    if (!(await window.NOWCMSPublish.checkAuth())) await window.NOWCMSPublish.showLogin();
+    await loadRemote();
+    const posts = remote.filter((p) => p.id !== q.id).concat([q]).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const need = usedImages(q).filter((s) => !store.up.includes(s));
+    const images = [];
+    for (const s of need) { const bl = await idbGet(s); if (bl) images.push({ path: s, b64: await b64(bl) }); }
+    if (images.length > 18) throw new Error('Quá nhiều ảnh mới trong một lần đăng (tối đa 18). Hãy đăng trước một phần.');
+    const j = await post({ files: [{ path: 'content/blog.json', json: { posts } }], images, message: 'Blog: ' + q.title });
+    if (!j.ok) throw new Error(j.error || 'Đăng chưa được');
+    store.up.push(...need); await loadRemote(); saveLocal(); setState();
+    toast(j.status === 'nochange' ? 'Không có gì mới để đăng.' : `Đã đăng! Khoảng 1 phút nữa bài lên web: <a href="/blog/${q.slug}" target="_blank">xem bài</a>`, 0, 9000);
+  } catch (e) { toast('Chưa đăng được: ' + (e.message || e), 1, 8000); }
+  busy = false; $('#bPub').disabled = false; $('#bPub').textContent = 'Đăng bài';
+}
+$('#bPub').onclick = publish;
+
+/* ── điều hướng ── */
+$('#bBack').onclick = () => { saveLocal(); showList(); };
+$('#bNew').onclick = () => open(blank());
+$('#posts').addEventListener('click', (e) => { const id = e.target.dataset.open; if (!id) return; open(store.drafts[id] || remoteOf(id)); });
+function pasteDlg() { $('#pasteTx').value = ''; $('#ovPaste').classList.add('on'); setTimeout(() => $('#pasteTx').focus(), 50); }
+$('#bPaste').onclick = pasteDlg;
+$('#pasteNo').onclick = () => $('#ovPaste').classList.remove('on');
+$('#pasteGo').onclick = async () => {
+  const txt = $('#pasteTx').value; if (!txt.trim()) return;
+  const r = parsePaste(txt, { takeTitle: $('#pasteT').checked });
+  const p = blank(); p.title = r.title; p.slug = slugify(r.title); p.blocks = r.blocks.length ? r.blocks : p.blocks;
+  $('#ovPaste').classList.remove('on'); await open(p); saveLocal(); toast('Đã chia bài thành ' + r.blocks.length + ' khối. Xem bên phải và sửa nếu cần.');
+};
+window.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); if (cur) { saveLocal(); toast('Đã lưu nháp trên máy'); } } });
+window.addEventListener('beforeunload', () => { if (cur) saveLocal(); });
+
+const refit = () => document.querySelectorAll('#blocks textarea, #title').forEach(fit);
+document.fonts && document.fonts.ready.then(refit);
+window.addEventListener('resize', refit);
+await loadRemote(); showList();
+</script>
+</body>
+</html>

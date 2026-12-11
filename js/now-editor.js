@@ -264,6 +264,7 @@
   }).join('');
   var menu = h('div', { id: 'cms-menu', class: 'cms-ui', role: 'menu' },
     '<button type="button" data-act="discard">Bỏ hết thay đổi chưa đăng</button>' +
+    '<a href="/admin/blog.html" target="_blank" rel="noopener" style="font-weight:600">✍ Viết bài blog</a>' +
     '<button type="button" data-act="help">Xem lại hướng dẫn</button>' +
     '<button type="button" data-act="exit">Thoát chế độ sửa</button>' +
     (adminLinks ? '<p>Quản lý chi tiết (trang cũ)</p>' + adminLinks : ''));

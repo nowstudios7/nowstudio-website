@@ -303,5 +303,21 @@ function filterPosts(cat, btn) {
 }
 </script>
 <script src="../js/scroll-hint.js" defer></script>
+<script type="module">
+/* bài làm bằng trình viết blog (content/blog.json) hiện lên đầu danh sách; bài mới nhất là bài nổi bật */
+import { cardHtml } from '/js/blog-render.js';
+try {
+  const r = await fetch('/content/blog.json', { cache: 'no-cache' });
+  const posts = ((await r.json()).posts || []).filter(p => p.status === 'published' && !p.legacy)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  if (posts.length) {
+    const grid = document.getElementById('blog-grid');
+    const old = grid.querySelector('.blog-card.featured'); if (old) old.classList.remove('featured');
+    const oldThumb = old && old.querySelector('div:not(.blog-thumb)');
+    if (old && oldThumb && oldThumb.parentNode === old) { while (oldThumb.firstChild) old.appendChild(oldThumb.firstChild); oldThumb.remove(); }
+    grid.insertAdjacentHTML('afterbegin', posts.map((p, i) => cardHtml(p, i === 0)).join(''));
+  }
+} catch (e) {}
+</script>
 </body>
 </html>

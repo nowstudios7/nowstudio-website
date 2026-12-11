@@ -23,13 +23,14 @@ const ALLOWED_PATHS = new Set([
   'content/feedback-proofs.json',
   'content/social.json',
   'content/theme.json',
-  'content/page.json'
+  'content/page.json',
+  'content/blog.json'
 ]);
 /* Ảnh từ chế độ sửa: media/photos/<tên>.webp (2000px) và các cỡ -500/-900/-1400;
    ảnh feedback: media/feedback/<tên>.webp và bản nhỏ -640. Không ghi đè ảnh đã có.
    Giới hạn theo gói Cloudflare miễn phí (50 lượt gọi GitHub mỗi lần): tối đa 8 ảnh × 4 cỡ mỗi lần đăng. */
-const IMG_PATH_OK = /^media\/(photos|feedback)\/[a-z0-9][a-z0-9-]{2,80}(-500|-640|-900|-1400)?\.(webp|jpg)$/;
-const IMG_MASTER = /^media\/(photos|feedback)\/[a-z0-9][a-z0-9-]{2,80}\.(webp|jpg)$/;
+const IMG_PATH_OK = /^media\/(photos|feedback|blog)\/[a-z0-9][a-z0-9-]{2,80}(-500|-640|-900|-1400)?\.(webp|jpg)$/;
+const IMG_MASTER = /^media\/(photos|feedback|blog)\/[a-z0-9][a-z0-9-]{2,80}\.(webp|jpg)$/;
 const IMG_SIZED = /-(500|640|900|1400)\.(webp|jpg)$/;
 const MAX_HTML_EDITS = 120;
 const B64_OK = /^[A-Za-z0-9+/]+={0,2}$/;
