@@ -58,20 +58,44 @@
       };
       spaceBr(); new MutationObserver(spaceBr).observe(el, { childList: true });
     });
-    var hLast = -1;
+    /* Nhịp cuộn mượt: con lăn chuột nhảy từng nấc ~100px, nên không vẽ thẳng theo vị trí cuộn mà cho
+       một "kim chỉ" đuổi theo nó (giảm dần theo thời gian thật, nên 60Hz hay 120Hz đều mượt như nhau).
+       Chỉ ghi biến khi giá trị đổi; mọi chuyển động trong hero chỉ dùng transform/opacity để máy vẽ bằng GPU. */
+    var hSm = -1, hT = 0, hLastW = '';
+    var hRate = FINE ? 7.5 : 11;          // chuột: đuổi chậm hơn một chút cho mềm; cảm ứng: bám tay hơn
+    var hVars = function (p) {
+      var q = cl((p - .56) / .44);
+      var v = {
+        '--hz': ease(cl(p / .78)), '--hb': cl((p - .1) / .5), '--he': ease(cl((p - .5) / .3)),
+        '--hq': RM ? 0 : q, '--hd': ease(cl((q - .72) / .28)),
+        '--hs': inout(cl(p / .5)),               // hai nửa tiêu đề tách ra
+        '--hl': ease(cl((p - .12) / .32)),       // câu giữa trời hiện lên
+        '--hk': inout(cl((p - .08) / .5)),       // dải đen điện ảnh khép lại
+        '--hn': cl((p - .34) / .34),             // logo NOW·STUDIO hiện từng chữ
+        '--hp': p
+      };
+      var key = '';
+      for (var k in v) key += v[k].toFixed(4);
+      if (key === hLastW) return; hLastW = key;
+      for (var k2 in v) hero.style.setProperty(k2, v[k2].toFixed(4));
+    };
     whileVisible(hero, function () {
-      var p = readP(hero);
-      if (p === hLast) return;
-      hLast = p;
-      hero.style.setProperty('--hz', ease(cl(p / .78)).toFixed(4));
-      hero.style.setProperty('--hw', inout(cl(p / .72)).toFixed(4));
-      hero.style.setProperty('--hb', cl((p - .1) / .5).toFixed(4));
-      var q = cl((p - .56) / .44);                       // giai đoạn "bước vào bức ảnh"
-      hero.style.setProperty('--he', ease(cl((p - .5) / .3)).toFixed(4));   // chữ nhỏ ở góc mờ đi trước
-      hero.style.setProperty('--hq', RM ? '0' : q.toFixed(4));
-      hero.style.setProperty('--hv', (RM ? 0 : Math.sin(Math.PI * Math.min(1, q * 1.05)) * .95).toFixed(4));   // ánh sáng toả lên rồi lùi
-      hero.style.setProperty('--hd', ease(cl((q - .72) / .28)).toFixed(4));    // phủ màu nền phần kế tiếp
+      var target = readP(hero), now = performance.now();
+      var dt = hT ? Math.min(64, now - hT) / 1000 : 1 / 60; hT = now;
+      if (hSm < 0 || RM) hSm = target;
+      else hSm += (target - hSm) * (1 - Math.exp(-hRate * dt));
+      if (Math.abs(target - hSm) < .0004) hSm = target;
+      hVars(hSm);
     });
+    /* mở màn: chờ ảnh tải xong rồi mới "mở màn trập", để không thấy ảnh hiện dở dang */
+    var hImg = $('.hb-photo img', hero);
+    var goIn = function () {
+      if (hero.classList.contains('is-in')) return;
+      requestAnimationFrame(function () { hero.classList.add('is-in'); });
+      /* xong hoạt cảnh mở màn thì gỡ nó ra, để độ mờ theo nhịp cuộn được làm chủ */
+      setTimeout(function () { hero.classList.add('is-done'); }, 3800);
+    };
+    if (hImg) { if (hImg.complete) goIn(); else { hImg.addEventListener('load', goIn); hImg.addEventListener('error', goIn); setTimeout(goIn, 2500); } }
     if (FINE && !RM) {
       var tx = 0, ty = 0, cx = 0, cy = 0, praf = 0;
       var step = function () {
@@ -961,7 +985,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 /* ── 16 · Chữ sau lưng cặp đôi: CMS lưu tiêu đề theo từng dòng (<br>). Ở đây gộp các dòng thường thành một hàng,
       phần in nghiêng tự xuống hàng riêng → "Lưu giữ món quà" / "hiện tại". ── */
 function initHeroWord() {
-  var w = document.querySelector('.hx-word [data-cms="hero.headline"]'); if (!w) return;
+  var w = document.querySelector('.hb-line [data-cms="hero.headline"], .hx-word [data-cms="hero.headline"]'); if (!w) return;
   function norm() {
     var brs = w.querySelectorAll('br'); if (!brs.length) return;
     brs.forEach(function (b) { b.replaceWith(document.createTextNode(' ')); });
