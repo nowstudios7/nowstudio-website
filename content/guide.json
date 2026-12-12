@@ -1,7 +1,7 @@
 {
   "_type": "collection.guide",
   "_id": "guide",
-  "_rev": "2026-09-11T12:26:05.258Z",
+  "_rev": "2026-12-12T10:00:00.000Z",
   "status": "published",
   "_note": "Nguồn dữ liệu Wedding Guide. Xuất từ admin/guide.html.",
   "site": {
@@ -14,7 +14,7 @@
       "heading": "Còn câu hỏi nào chưa có bài trả lời?",
       "text": "Nhắn tụi mình một câu. Trả lời được thì trả lời ngay, không thì hẹn cà phê.",
       "label": "Liên hệ NOW Studio",
-      "href": "../NOW Studio.html#contact"
+      "href": "/#contact"
     },
     "featuredLimit": 1,
     "perPage": 6
@@ -447,7 +447,7 @@
           "alt": "Cặp đôi đứng giữa đồi chè xanh"
         }
       ],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-08-18T09:00",
       "updatedAt": "2026-08-20T10:00",
       "createdAt": "2026-08-15T08:00",
@@ -600,7 +600,7 @@
         "alt": "Nghi thức trao nhẫn trong lễ cưới"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-08-04T09:00",
       "updatedAt": "2026-08-04T09:00",
       "createdAt": "2026-08-01T09:00",
@@ -639,7 +639,7 @@
         "alt": "Khoảnh khắc candid trong tiệc cưới"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-07-22T09:00",
       "updatedAt": "2026-07-22T09:00",
       "createdAt": "2026-07-20T09:00",
@@ -677,7 +677,7 @@
         "alt": "Cặp đôi đứng giữa đồi chè xanh"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-07-09T09:00",
       "updatedAt": "2026-07-09T09:00",
       "createdAt": "2026-07-06T09:00",
@@ -713,7 +713,7 @@
         "alt": "Chú rể chuẩn bị trước lễ"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-06-28T09:00",
       "updatedAt": "2026-06-28T09:00",
       "createdAt": "2026-06-25T09:00",
@@ -750,7 +750,7 @@
         "alt": "Cặp đôi trên đồi thông lúc nắng sớm"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-06-15T09:00",
       "updatedAt": "2026-06-15T09:00",
       "createdAt": "2026-06-12T09:00",
@@ -787,7 +787,7 @@
         "alt": "Cặp đôi trong nắng vàng"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-06-02T09:00",
       "updatedAt": "2026-06-02T09:00",
       "createdAt": "2026-05-30T09:00",
@@ -824,7 +824,7 @@
         "alt": "Cặp đôi ôm nhau giữa đồng cỏ"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-05-20T09:00",
       "updatedAt": "2026-05-20T09:00",
       "createdAt": "2026-05-17T09:00",
@@ -861,7 +861,7 @@
         "alt": "Toàn cảnh nơi tổ chức tiệc cưới"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-05-06T09:00",
       "updatedAt": "2026-05-06T09:00",
       "createdAt": "2026-05-02T09:00",
@@ -899,7 +899,7 @@
         "alt": "Cô dâu chú rể dắt tay nhau, ảnh đen trắng"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-04-24T09:00",
       "updatedAt": "2026-04-24T09:00",
       "createdAt": "2026-04-20T09:00",
@@ -936,7 +936,7 @@
         "alt": "Nghi thức trước cổng lễ"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-04-10T09:00",
       "updatedAt": "2026-04-10T09:00",
       "createdAt": "2026-04-06T09:00",
@@ -974,7 +974,7 @@
         "alt": "Cô dâu cầm hoa nhìn lại lúc hoàng hôn"
       },
       "galleryImages": [],
-      "status": "published",
+      "status": "archived",
       "publishedAt": "2026-03-28T09:00",
       "updatedAt": "2026-03-28T09:00",
       "createdAt": "2026-03-24T09:00",

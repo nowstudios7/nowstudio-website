@@ -30,16 +30,24 @@
   /* ── helpers ── */
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function rich(s) { return esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>'); }
+  /* ảnh bìa bài viết tải lên từ trang viết bài: có bản -900, -1400 (ghi trong coverSz) */
+  var BLOG_SIZES = {};
   function sized(url, w) {
     if (!url) return '';
+    var bs = BLOG_SIZES[url];
+    if (bs) { var n = bs.sz.filter(function (x) { return x >= w; }).sort(function (a, b) { return a - b; })[0]; return n && w < bs.w ? url.replace(/\.(webp|jpg)$/, '-' + n + '.$1') : url; }
     if (url.indexOf('res.cloudinary.com') > -1 && url.indexOf('/upload/') > -1) return url.replace('/upload/', '/upload/w_' + w + ',q_auto,f_auto/');
-    if (url.indexOf('images.unsplash.com') > -1) return url + '?w=' + w + '&q=80&auto=format&fit=crop';
+    if (url.indexOf('images.unsplash.com') > -1) return url.split('?')[0] + '?w=' + w + '&q=80&auto=format&fit=crop';
     /* ảnh tải lên qua CMS: /media/photos/ten.webp (2000px) kèm ten-500/900/1400.webp, chọn bản vừa đủ */
     var m = /^(\/media\/photos\/[a-z0-9-]+)\.(webp|jpg)$/.exec(url);
     if (m) return w >= 2000 ? url : m[1] + '-' + (w <= 500 ? 500 : w <= 900 ? 900 : 1400) + '.' + m[2];
     return url;
   }
-  function srcset(url) { return [500, 900, 1400, 2000].map(function (w) { return sized(url, w) + ' ' + w + 'w'; }).join(', '); }
+  function srcset(url) {
+    var bs = BLOG_SIZES[url];
+    if (bs) return bs.sz.map(function (n) { return url.replace(/\.(webp|jpg)$/, '-' + n + '.$1') + ' ' + n + 'w'; }).concat(url + ' ' + bs.w + 'w').join(', ');
+    return [500, 900, 1400, 2000].map(function (w) { return sized(url, w) + ' ' + w + 'w'; }).join(', ');
+  }
   var MM = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
   function fmtDate(iso) {
     if (!iso) return '';
@@ -267,28 +275,33 @@
   /* ── Bài viết từ trình viết Blog (content/blog.json) cũng hiện trong Wedding Guide.
      Chỉ lấy bài mới có ảnh bìa (bỏ 3 bài cũ dạng trang tĩnh). Bấm vào sẽ mở /blog/<slug>. ── */
   var BLOG_URL = CONTENT.replace(/guide\.json$/, 'blog.json');
-  var BLOG_CAT = { tips: 'planning', beauty: 'makeup', photography: 'photography', wedding: 'wedding-day', dress: 'dress', budget: 'budget' };
+  var GUIDE_CATS = ['pre-wedding', 'wedding-day', 'photography', 'makeup', 'dress', 'budget', 'planning'];
+  var BLOG_CAT = { tips: 'planning', beauty: 'makeup', stories: 'planning' };
   var blogPosts = [];
   function blogToArticles(j) {
     var posts = (j && j.posts) || [];
     var list = posts.filter(function (p) { return p && !p.legacy && p.cover && p.slug && p.status === 'published'; })
       .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-    return list.map(function (p, i) {
-      var cat = /pre-?wedding/i.test(p.title + ' ' + p.slug) ? 'pre-wedding' : (BLOG_CAT[p.cat] || 'planning');
+    var pin = list.filter(function (p) { return p.featured; })[0] || list[0];
+    return list.map(function (p) {
+      var cat = GUIDE_CATS.indexOf(p.cat) > -1 ? p.cat : /pre-?wedding/i.test(p.title + ' ' + p.slug) ? 'pre-wedding' : (BLOG_CAT[p.cat] || 'planning');
       var cover = /^(https?:)?\//.test(p.cover) ? p.cover : '/' + p.cover;
+      if (Array.isArray(p.coverSz) && p.coverSz.length && cover.indexOf('/media/blog/') === 0) BLOG_SIZES[cover] = { sz: p.coverSz, w: p.coverW || 2000 };
       return {
         id: 'blog-' + p.id, title: p.title, slug: p.slug, href: '/blog/' + encodeURIComponent(p.slug),
         excerpt: p.excerpt || '', category: cat, tags: [],
         author: { name: p.author || 'NOW Studio', role: 'NOW Studio' },
         featuredImage: { url: cover, alt: p.title }, status: 'published',
         publishedAt: (p.date || '') + 'T09:00', readingTime: p.readMin || null,
-        featured: i === 0, sortOrder: i === 0 ? -1 : 0
+        featured: p === pin, sortOrder: p === pin ? -1 : 0
       };
     });
   }
   function withBlog(d) {
     var have = {};
-    d.articles.forEach(function (a) { have[a.slug] = 1; });
+    /* trùng địa chỉ với bài mẫu đang ẩn thì bài mới thắng; trùng bài đang hiện thì giữ bài đang hiện */
+    d.articles.forEach(function (a) { if (isLive(a)) have[a.slug] = 1; });
+    d.articles = d.articles.filter(function (a) { return isLive(a) || !blogPosts.some(function (p) { return p.slug === a.slug; }); });
     blogPosts.forEach(function (a) { if (!have[a.slug]) d.articles.push(normArticle(a, d.authors)); });
     return d;
   }

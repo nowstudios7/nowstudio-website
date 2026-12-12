@@ -1,7 +1,9 @@
 /* NOW·STUDIO — Blog: dựng bài viết từ dữ liệu.
    Dùng chung cho trình viết bài (xem trước) và máy chủ (trang thật /blog/<địa-chỉ>), nên xem trước = đúng như web. */
 
-export const CATS = { tips: 'Tips & Advice', beauty: 'Beauty', photography: 'Photography', stories: 'Stories' };
+/* chuyên mục Wedding Guide (GUIDE_CATS hiện trong trình viết) + tên cũ để bài cũ vẫn đọc được */
+export const GUIDE_CATS = { 'pre-wedding': 'Pre-Wedding', 'wedding-day': 'Ngày cưới', photography: 'Nhiếp ảnh', makeup: 'Makeup', dress: 'Váy cưới', budget: 'Ngân sách', planning: 'Lên kế hoạch' };
+export const CATS = Object.assign({ tips: 'Lên kế hoạch', beauty: 'Makeup', stories: 'Câu chuyện' }, GUIDE_CATS);
 
 export function esc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -42,8 +44,25 @@ export function excerptOf(blocks) {
   return t.length > 170 ? t.slice(0, 167).replace(/\s+\S*$/, '') + '…' : t;
 }
 
+/* ảnh tải lên từ trang viết bài có thêm bản nhỏ: ten.webp (tối đa 2000px) + ten-900.webp, ten-1400.webp.
+   sz = các bản nhỏ đã có, w = bề ngang bản lớn. Ảnh cũ không có sz thì giữ nguyên một ảnh. */
+export const IMG_SIZES = [900, 1400];
+export const sizedPath = (src, w) => String(src).replace(/\.(webp|jpg)$/, '-' + w + '.$1');
+const isAbsUrl = (x) => /^(https?:|blob:|data:)/.test(x) || /^\/\//.test(x);
+function srcsetAttr(src, sz, w, R, sizes) {
+  if (!Array.isArray(sz) || !sz.length || isAbsUrl(src)) return '';
+  const set = sz.map((n) => `${R(sizedPath(src, n))} ${n}w`).concat(`${R(src)} ${w || 2000}w`).join(', ');
+  return ` srcset="${esc(set)}" sizes="${sizes}"`;
+}
+/* bản vừa đủ cho ảnh nhỏ (thẻ bài, bài liên quan) */
+export function smallSrc(src, sz, want) {
+  if (!Array.isArray(sz) || isAbsUrl(src)) return src;
+  const n = sz.filter((x) => x >= (want || 900)).sort((a, b) => a - b)[0];
+  return n ? sizedPath(src, n) : src;
+}
+
 export function blocksHtml(blocks, resolve) {
-  const R = resolve || ((x) => '/' + x);
+  const R = resolve || ((x) => (/^(https?:)?\/\//.test(x) || x[0] === '/' ? x : '/' + x));
   return (blocks || []).map((b) => {
     switch (b.t) {
       case 'lead': return `<p class="lead">${inline(b.x)}</p>`;
@@ -52,7 +71,7 @@ export function blocksHtml(blocks, resolve) {
       case 'ul': return `<ul>${(b.items || []).filter(Boolean).map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`;
       case 'quote': return `<blockquote class="pull">${inline(b.x)}</blockquote>`;
       case 'tip': return `<div class="tip-box">${b.title ? `<strong>${inline(b.title)}</strong>` : ''}<p>${inline(b.x)}</p></div>`;
-      case 'img': return b.src ? `<figure class="post-fig${b.r && b.r < 0.9 ? ' tall' : ''}"><img src="${esc(R(b.src))}" alt="${esc(b.alt || b.cap || '')}" loading="lazy" decoding="async">${b.cap ? `<figcaption>${inline(b.cap)}</figcaption>` : ''}</figure>` : '';
+      case 'img': return b.src ? `<figure class="post-fig${b.r && b.r < 0.9 ? ' tall' : ''}"><img src="${esc(R(b.src))}"${srcsetAttr(b.src, b.sz, b.w, R, b.r && b.r < 0.9 ? '(max-width: 760px) 80vw, 440px' : '(max-width: 760px) 100vw, 940px')} alt="${esc(b.alt || b.cap || '')}" loading="lazy" decoding="async">${b.cap ? `<figcaption>${inline(b.cap)}</figcaption>` : ''}</figure>` : '';
       default: return b.x ? `<p>${inline(b.x)}</p>` : '';
     }
   }).join('\n');
@@ -65,9 +84,9 @@ export function postUrl(p) { return p.url || '/blog/' + p.slug; }
 /* trang bài hoàn chỉnh. opts: { resolve(src), related:[post], origin } */
 export function postPage(post, opts) {
   opts = opts || {};
-  const R = opts.resolve || ((x) => '/' + x);
+  const R = opts.resolve || ((x) => (/^(https?:)?\/\//.test(x) || x[0] === '/' ? x : '/' + x));
   const origin = opts.origin || 'https://www.nowstudio.vn';
-  const cat = CATS[post.cat] || CATS.tips;
+  const cat = CATS[post.cat] || 'Wedding Guide';
   const mins = post.readMin || readMinutes(post.blocks);
   const desc = post.excerpt || excerptOf(post.blocks);
   const cover = post.cover ? R(post.cover) : '';
@@ -85,7 +104,7 @@ export function postPage(post, opts) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(post.title)} — NOW·STUDIO Blog</title>
+<title>${esc(post.title)} | NOW Wedding Guide</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(origin + '/blog/' + post.slug)}">
 <meta property="og:type" content="article">
@@ -102,12 +121,12 @@ ${cover ? `<meta property="og:image" content="${esc(abs(cover))}">` : ''}
   <nav>
     <a href="/#featured">Tác phẩm</a>
     <a href="/#services">Dịch vụ</a>
-    <a href="/blog/">Blog</a>
+    <a href="/guide/">Wedding Guide</a>
     <a href="/#contact" class="nav-cta">Đặt Lịch</a>
   </nav>
 </header>
 <div class="post-hero">
-  <div class="breadcrumb"><a href="/blog/">Blog</a><span>/</span><span>${esc(cat)}</span></div>
+  <div class="breadcrumb"><a href="/guide/">Wedding Guide</a><span>/</span><span>${esc(cat)}</span></div>
   <div class="post-cat">${esc(cat)}</div>
   <h1 class="post-title">${esc(post.title || 'Chưa có tiêu đề')}</h1>
   <div class="post-meta">
@@ -116,7 +135,7 @@ ${cover ? `<meta property="og:image" content="${esc(abs(cover))}">` : ''}
     <span>${esc(post.author || 'NOW Studio')}</span>
   </div>
 </div>
-${cover ? `<div class="post-cover"><div class="cover-img"><img src="${esc(cover)}" alt="${esc(post.title)}"></div></div>` : '<div style="height:24px"></div>'}
+${cover ? `<div class="post-cover"><div class="cover-img"><img src="${esc(cover)}"${srcsetAttr(post.cover, post.coverSz, post.coverW, R, '(max-width: 1100px) 100vw, 1100px')} alt="${esc(post.title)}" fetchpriority="high"></div></div>` : '<div style="height:24px"></div>'}
 <article class="post-body">
 ${blocksHtml(post.blocks, R)}
 </article>
@@ -130,7 +149,7 @@ ${blocksHtml(post.blocks, R)}
   <div class="author-info"><span class="author-name">${esc(post.author || 'NOW Studio')}</span><span class="author-role">Wedding &amp; Pre-Wedding Photography</span></div>
 </div>
 ${rel.length ? `<section class="related"><h2 class="related-title">Bài viết khác</h2><div class="related-grid">
-${rel.map((p) => `<a class="related-card" href="${esc(postUrl(p))}"><div class="related-thumb">${p.cover ? `<img src="${esc(R(p.cover))}" alt="">` : '<div class="related-thumb-fill" style="background:linear-gradient(135deg,#e2d5c5,#ccb99e)"></div>'}</div><div class="related-cat">${esc(CATS[p.cat] || '')}</div><div class="related-name">${esc(p.title)}</div></a>`).join('\n')}
+${rel.map((p) => `<a class="related-card" href="${esc(postUrl(p))}"><div class="related-thumb">${p.cover ? `<img src="${esc(R(smallSrc(p.cover, p.coverSz)))}" alt="" loading="lazy">` : '<div class="related-thumb-fill" style="background:linear-gradient(135deg,#e2d5c5,#ccb99e)"></div>'}</div><div class="related-cat">${esc(CATS[p.cat] || '')}</div><div class="related-name">${esc(p.title)}</div></a>`).join('\n')}
 </div></section>` : ''}
 <footer><div class="footer-inner"><a href="/" class="logo">NOW<span>·</span>STUDIO</a><a href="/">www.nowstudio.vn</a></div></footer>
 <div class="read-bar" aria-hidden="true"><i></i></div>
@@ -154,7 +173,7 @@ ${rel.map((p) => `<a class="related-card" href="${esc(postUrl(p))}"><div class="
 /* thẻ bài ở trang danh sách blog */
 export function cardHtml(p, featured, R) {
   R = R || ((x) => '/' + x);
-  const thumb = p.cover ? `<img src="${esc(R(p.cover))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`
+  const thumb = p.cover ? `<img src="${esc(R(smallSrc(p.cover, p.coverSz, featured ? 1400 : 900)))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`
     : '<div class="thumb-fill" style="background:linear-gradient(135deg,#e6d9cc,#d0bda8)"></div>';
   const body = `<div class="blog-cat">${esc(CATS[p.cat] || '')}</div>
 <div class="blog-title">${esc(p.title)}</div>

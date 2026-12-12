@@ -123,7 +123,8 @@ window.Guide.ready(function(G){
   if(q.get('cat'))active=q.get('cat');
 
   var all=G.getArticles({});
-  var cats=G.getCategories(true);
+  /* chỉ hiện chuyên mục đang có bài */
+  var cats=G.getCategories(true).filter(function(c){return c.slug==='all'||c.count>0});
 
   function listFor(slug){return G.getArticles(slug==='all'?{}:{category:slug})}
 
@@ -151,6 +152,8 @@ window.Guide.ready(function(G){
     var a=rest.slice(0,3), br=rest[3], duo=rest.slice(4,6), b=rest.slice(6,shown+3);
     $('count').textContent=list.length+' bài';
     $('grid-a').innerHTML=G.ArticleGrid(a);
+    document.querySelector('[aria-labelledby="latest-h"]').style.display=a.length?'':'none';
+    document.querySelector('.gd-cats').style.display=cats.length>2?'':'none';
     $('break-wrap').style.display=br?'':'none';
     if(br)$('break').innerHTML=G.FeatureBreak(br);
     $('duo').innerHTML=duo.map(function(x){return G.ArticleCard(x,{sizes:'(max-width:768px) 100vw, 560px'})}).join('');

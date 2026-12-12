@@ -175,6 +175,8 @@
     '#cms-bar button { font: inherit; border: 0; cursor: pointer; border-radius: 999px; padding: 10px 16px; white-space: nowrap; transition: background .18s, transform .18s; }',
     '#cms-bar button:active { transform: scale(.95); }',
     '#cms-bar .ghost { background: rgb(255 255 255 / .08); color: #F4EEE6; }',
+    '#cms-bar a.guide { font: inherit; text-decoration: none; border-radius: 999px; padding: 10px 16px; white-space: nowrap; background: rgb(255 255 255 / .08); color: #F4EEE6; font-weight: 600; transition: background .18s; }',
+    '#cms-bar a.guide:hover { background: rgb(255 255 255 / .16); }',
     '#cms-bar .ghost:hover { background: rgb(255 255 255 / .16); }',
     '#cms-bar .ghost[disabled] { opacity: .35; cursor: default; }',
     '#cms-bar .go { background: ' + G + '; color: #17130F; font-weight: 700; display: flex; align-items: center; gap: 8px; position: relative; }',
@@ -256,6 +258,7 @@
   var bar = h('div', { id: 'cms-bar', class: 'cms-ui', role: 'toolbar', 'aria-label': 'Chế độ sửa website' },
     '<span class="dot" aria-hidden="true"></span>' +
     '<span class="hint"><b>Đang sửa.</b> Rê chuột vào ảnh hoặc chữ bất kỳ</span>' +
+    '<a class="guide" href="/admin/guide.html" target="_blank" rel="noopener" title="Mở nơi viết bài Wedding Guide">✍ Wedding Guide</a>' +
     '<button type="button" class="ghost" data-act="undo" disabled title="Hoàn tác (Cmd/Ctrl + Z)">↶ Hoàn tác</button>' +
     '<button type="button" class="go" data-act="publish" disabled title="Cmd/Ctrl + S">Đăng lên website <i>0</i></button>' +
     '<button type="button" class="ghost more" data-act="menu" aria-label="Thêm" aria-haspopup="true">⋯</button>');
@@ -264,7 +267,7 @@
   }).join('');
   var menu = h('div', { id: 'cms-menu', class: 'cms-ui', role: 'menu' },
     '<button type="button" data-act="discard">Bỏ hết thay đổi chưa đăng</button>' +
-    '<a href="/admin/blog.html" target="_blank" rel="noopener" style="font-weight:600">✍ Viết bài blog</a>' +
+    '<a href="/admin/guide.html" target="_blank" rel="noopener" style="font-weight:600">✍ Viết bài Wedding Guide</a>' +
     '<button type="button" data-act="help">Xem lại hướng dẫn</button>' +
     '<button type="button" data-act="exit">Thoát chế độ sửa</button>' +
     (adminLinks ? '<p>Quản lý chi tiết (trang cũ)</p>' + adminLinks : ''));
