@@ -3,7 +3,7 @@
     {
       "id": "p-photographer-hop",
       "slug": "lam-sao-biet-mot-photographer-hop-voi-minh",
-      "title": "Làm sao biết một photographer hợp với mình",
+      "title": "Làm sao biết một photographer hợp với mình?",
       "cat": "photography",
       "date": "2026-12-12",
       "author": "NOW Studio",
@@ -211,7 +211,7 @@
         {
           "t": "img",
           "src": "media/blog/ph-goi-dich-vu.webp",
-          "r": 1.0,
+          "r": 1,
           "alt": "Chi tiết lưng váy cưới ren buộc dây, nền đen trắng",
           "cap": ""
         },
@@ -271,7 +271,9 @@
           "t": "p",
           "x": "Nếu cảm thấy một trong hai người vẫn chưa yên tâm, hai bạn nên tìm thêm một studio nữa để so sánh, chưa cần chốt ngay."
         }
-      ]
+      ],
+      "readMin": 6,
+      "excerpt": "Trang giới thiệu thường đặt những bộ ảnh nổi nhất lên đầu. Hai bạn nên xem thêm các bộ khác, càng nhiều cặp đôi khác nhau càng tốt, rồi tự hỏi: nếu đây là ảnh của…"
     },
     {
       "id": "p-pre-wedding",
