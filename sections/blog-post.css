@@ -186,6 +186,7 @@
 .post-body blockquote.pull::before{content:"";display:block;width:36px;height:1px;background:var(--gold);margin:0 auto 22px}
 .post-fig{margin:40px 0}
 .post-fig img{width:100%;height:auto;display:block;background:#e6d9cc}
+.post-fig.is-monochrome img{filter:grayscale(1)}
 .post-fig figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:12px;letter-spacing:.02em}
 .post-body .tip-box strong{font-weight:400}
 .post-cta{max-width:720px;margin:0 auto 72px;padding:0 60px}

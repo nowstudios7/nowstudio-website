@@ -71,7 +71,7 @@ export function blocksHtml(blocks, resolve) {
       case 'ul': return `<ul>${(b.items || []).filter(Boolean).map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`;
       case 'quote': return `<blockquote class="pull">${inline(b.x)}</blockquote>`;
       case 'tip': return `<div class="tip-box">${b.title ? `<strong>${inline(b.title)}</strong>` : ''}<p>${inline(b.x)}</p></div>`;
-      case 'img': return b.src ? `<figure class="post-fig${b.r && b.r < 0.9 ? ' tall' : ''}"><img src="${esc(R(b.src))}"${srcsetAttr(b.src, b.sz, b.w, R, b.r && b.r < 0.9 ? '(max-width: 760px) 80vw, 440px' : '(max-width: 760px) 100vw, 940px')} alt="${esc(b.alt || b.cap || '')}" loading="lazy" decoding="async">${b.cap ? `<figcaption>${inline(b.cap)}</figcaption>` : ''}</figure>` : '';
+      case 'img': return b.src ? `<figure class="post-fig${b.r && b.r < 0.9 ? ' tall' : ''}${b.bw === true ? ' is-monochrome' : ''}"><img src="${esc(R(b.src))}"${srcsetAttr(b.src, b.sz, b.w, R, b.r && b.r < 0.9 ? '(max-width: 760px) 80vw, 440px' : '(max-width: 760px) 100vw, 940px')} alt="${esc(b.alt || b.cap || '')}" loading="lazy" decoding="async">${b.cap ? `<figcaption>${inline(b.cap)}</figcaption>` : ''}</figure>` : '';
       default: return b.x ? `<p>${inline(b.x)}</p>` : '';
     }
   }).join('\n');

@@ -162,6 +162,12 @@ body.pv-open #edit .canvas{margin-right:calc(min(46vw,620px) + 20px)}
 .b-img{margin:26px -12px 26px}
 .b-img .ph{position:relative;border-radius:12px;overflow:hidden;background:var(--paper2)}
 .b-img img{display:block;width:100%;height:auto}
+.b-img img.is-monochrome{filter:grayscale(1)}
+.b-img .photo-tones{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:9px}
+.b-img .photo-tones .btn{min-height:36px}
+.b-img .bw-note{margin:8px 0 0;padding:8px 12px;border-left:2px solid var(--gold);background:var(--paper2);color:var(--ink);font-size:13px}
+.b-img .bw-note b{margin-right:4px}
+.b-img .photo-tones [aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .b-img.tall .ph{max-width:440px;margin:0 auto}
 .b-img .ops{position:absolute;right:10px;top:10px;display:flex;gap:6px;opacity:0;transition:opacity .2s}
 .b-img:hover .ops{opacity:1}
@@ -371,6 +377,8 @@ textarea.fi{resize:vertical;min-height:80px;line-height:1.6}
     <div class="row2"><div><label class="fl" for="date">Ngày đăng</label><input class="fi" type="date" id="date"></div><div><label class="fl" for="author">Người viết</label><input class="fi" id="author"></div></div>
     <label class="fl" for="slug">Địa chỉ bài trên web</label>
     <input class="fi" id="slug"><p class="hint" id="slugHint"></p>
+    <div class="tg"><div><b>Gợi ý ảnh trắng đen</b><small>Chỉ hiện trong trình biên tập trên máy này.</small></div><button class="btn" id="importBw" type="button">Nhập gợi ý</button></div>
+    <input type="file" id="bwFile" accept=".json,application/json" hidden>
     <div class="tg"><div><b>Ghim lên đầu Wedding Guide</b><small>Bài ghim nằm ở ô lớn đầu trang. Không ghim bài nào thì bài mới nhất tự lên đầu.</small></div><button class="sw" id="swPin" role="switch" aria-label="Ghim bài"></button></div>
   </div>
 </aside>
@@ -503,6 +511,7 @@ function clean(p) {
   q.status = 'published'; q.readMin = readMinutes(q.blocks);
   q.excerpt = (q.excerpt || '').trim() || excerptOf(q.blocks);
   q.blocks = q.blocks.filter((b) => (b.t === 'img' ? b.src : (b.x || b.title || (b.items || []).filter(Boolean).length)));
+  for (const b of q.blocks) { delete b.suggestBw; delete b.bwNote; }
   if (!q.featured) delete q.featured;
   return q;
 }
@@ -704,7 +713,7 @@ const IC = {
 };
 function blockHtml(b, i) {
   let body;
-  if (b.t === 'img') body = `<div class="ph">${b.src ? `<img src="${esc(resolve(b.src))}" alt="">` : ''}<div class="ops"><button class="btn" data-op="swap">Đổi ảnh</button><button class="btn" data-op="del">Xoá</button></div></div><input class="cap" data-f="cap" placeholder="Chú thích ảnh (có thể để trống)" value="${esc(b.cap || '')}">`;
+  if (b.t === 'img') body = `<div class="ph">${b.src ? `<img src="${esc(resolve(b.src))}" alt=""${b.bw === true ? ' class="is-monochrome"' : ''}>` : ''}<div class="ops"><button class="btn" data-op="swap">Đổi ảnh</button><button class="btn" data-op="del">Xoá</button></div></div>${b.src ? `<div class="photo-tones"><button type="button" class="btn" data-op="bw" aria-pressed="${b.bw === true}">Trắng đen</button><button type="button" class="btn" data-op="suggest-bw" aria-pressed="${b.suggestBw === true}">${b.suggestBw === true ? 'Đã đề xuất trắng đen' : 'Đề xuất trắng đen'}</button></div>` : ''}${b.bwNote ? `<p class="bw-note"><b>Gợi ý của Astra</b> ${esc(b.bwNote)}</p>` : ''}<input class="cap" data-f="cap" placeholder="Chú thích ảnh (có thể để trống)" value="${esc(b.cap || '')}">`;
   else if (b.t === 'tip') body = `<input class="cap tt" style="text-align:left;font-style:normal;font-family:var(--text);font-size:17px;color:var(--ink);padding:4px 0" data-f="title" placeholder="Tiêu đề ô mẹo, ví dụ: Lưu ý nhỏ" value="${esc(b.title || '')}">${rt('x', b.x || '', 'Nội dung mẹo')}`;
   else if (b.t === 'ul') body = rt('items', (b.items || []).join('\n'), ph.ul, 2);
   else body = rt('x', b.x || '', ph[b.t] || '');
@@ -746,6 +755,18 @@ $('#blocks').addEventListener('click', (e) => {
   });
   else if (op && op.dataset.op === 'swap') { pickMode = { replace: i }; $('#picker').click(); }
   else if (op && op.dataset.op === 'del') delBlock(i);
+  else if (op && b.t === 'img' && b.src && op.dataset.op === 'bw') {
+    if (b.bw === true) delete b.bw; else b.bw = true;
+    blk.querySelector('.ph img').classList.toggle('is-monochrome', b.bw === true);
+    op.setAttribute('aria-pressed', b.bw === true);
+    changed();
+  } else if (op && b.t === 'img' && b.src && op.dataset.op === 'suggest-bw') {
+    if (b.suggestBw === true) { delete b.suggestBw; delete b.bwNote; blk.querySelector('.bw-note')?.remove(); }
+    else b.suggestBw = true;
+    op.setAttribute('aria-pressed', b.suggestBw === true);
+    op.textContent = b.suggestBw === true ? 'Đã đề xuất trắng đen' : 'Đề xuất trắng đen';
+    changed();
+  }
 });
 function delBlock(i) {
   const el = $(`.blk[data-i="${i}"]`);
@@ -954,6 +975,39 @@ function openSide(id) { $$('.side').forEach((s) => s.classList.toggle('on', s.id
 function closeSide() { $$('.side').forEach((s) => s.classList.remove('on')); document.body.classList.remove('pv-open'); }
 $('#bPv').onclick = () => ($('#pv').classList.contains('on') ? closeSide() : openSide('pv'));
 $('#bSet').onclick = () => ($('#drawer').classList.contains('on') ? closeSide() : openSide('drawer'));
+$('#importBw').onclick = () => $('#bwFile').click();
+$('#bwFile').onchange = async (event) => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file || !cur) return;
+  const draft = cur;
+  try {
+    const plan = JSON.parse(await file.text());
+    if (cur !== draft) return;
+    const images = cur.blocks.filter((b) => b.t === 'img' && b.src);
+    const coverCount = cur.cover ? 1 : 0;
+    if (!plan || plan.slug !== cur.slug || plan.photoCount !== images.length + coverCount ||
+        !Array.isArray(plan.suggestions) || !plan.suggestions.length || plan.suggestions.length > 5) {
+      throw new Error('Tệp gợi ý chưa khớp với bài hoặc số ảnh đang mở.');
+    }
+    const seen = new Set();
+    for (const entry of plan.suggestions) {
+      const position = entry && entry.position;
+      if (!Number.isInteger(position) || !images[position - 1 - coverCount] || seen.has(position) ||
+          typeof entry.note !== 'string' || !entry.note.trim() || entry.note.length > 350) {
+        throw new Error('Tệp có vị trí ảnh hoặc lời gợi ý chưa hợp lệ.');
+      }
+      seen.add(position);
+    }
+    for (const {position, note} of plan.suggestions) {
+      const block = images[position - 1 - coverCount];
+      block.suggestBw = true;
+      block.bwNote = note.trim();
+    }
+    renderBlocks(); changed();
+    toast(`Đã lưu ${seen.size} gợi ý trắng đen trong bản nháp.`);
+  } catch (error) { toast(esc(error.message || 'Đọc tệp gợi ý chưa được.'), 1); }
+};
 $('#pvX').onclick = $('#drX').onclick = closeSide;
 $('#vD').onclick = () => { $('#stage').classList.remove('phone'); $('#vD').classList.add('on'); $('#vP').classList.remove('on'); };
 $('#vP').onclick = () => { $('#stage').classList.add('phone'); $('#vP').classList.add('on'); $('#vD').classList.remove('on'); };
