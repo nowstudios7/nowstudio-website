@@ -244,6 +244,10 @@ textarea.fi{resize:vertical;min-height:80px;line-height:1.6}
 .dlg p{color:var(--soft)}
 .dlg .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
 .dlg.wide{width:min(760px,100%)}
+.album-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin:16px 0 0}
+.album-photos button{padding:0;overflow:hidden}
+.album-photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.album-photos span{display:block;padding:4px}
 #pasteTx{width:100%;min-height:300px;border:1px solid var(--line2);border-radius:14px;padding:16px;font-family:var(--text);font-size:15px;line-height:1.7;resize:vertical;outline:0;margin-top:14px;background:#fff}
 #pasteTx:focus{border-color:var(--ink)}
 .check{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:13.5px;color:var(--soft);cursor:pointer}
@@ -397,6 +401,11 @@ textarea.fi{resize:vertical;min-height:80px;line-height:1.6}
   <div class="acts"><button class="btn" data-close>Huỷ</button><button class="btn solid" id="pasteGo">Chia bài và mở trình viết</button></div>
 </div></div>
 <div class="ov" id="ovAsk"><div class="dlg" id="askBox"></div></div>
+<div class="ov" id="ovAlbum"><div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="albumTitle">
+  <h2 id="albumTitle">Chọn ảnh</h2>
+  <div class="acts"><button class="btn" data-close>Huỷ</button><button class="btn solid" id="albumFile">Chọn ảnh từ máy</button></div>
+  <div class="album-photos" id="albumPhotos"></div>
+</div></div>
 <div class="pop" id="pop"></div>
 <div class="fmt" id="fmt"><button data-f="b"><b>Đậm</b></button><button data-f="hl" class="hlb">Tô vàng</button><button data-f="ln">Liên kết</button><button data-f="x">Bỏ định dạng</button></div>
 <div id="toast"></div>
@@ -404,7 +413,7 @@ textarea.fi{resize:vertical;min-height:80px;line-height:1.6}
 
 <script src="../js/nowcms.publish-api.js"></script>
 <script type="module">
-import { GUIDE_CATS, CATS, slugify, readMinutes, excerptOf, postPage, parsePaste, IMG_SIZES, sizedPath, photoTone, photoFilter, photoRows, postSearch } from '/js/blog-render.js?v=13619c9';
+import { GUIDE_CATS, CATS, slugify, readMinutes, excerptOf, postPage, parsePaste, IMG_SIZES, sizedPath, smallSrc, photoTone, photoFilter, photoRows, postSearch } from '/js/blog-render.js?v=13619c9';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -706,8 +715,56 @@ function renderCover() {
 $('#cover').addEventListener('click', (e) => {
   const a = e.target.closest('[data-c]');
   if (a && a.dataset.c === 'rm') { cur.cover = ''; delete cur.coverSz; delete cur.coverW; renderCover(); changed(); return; }
-  pickMode = { cover: 1 }; $('#picker').click();
+  chooseAlbumPhoto({ cover: 1 });
 });
+function chooseAlbumPhoto(mode) {
+  const photos = new Map();
+  const currentSrc = mode.cover ? cur.cover : cur.blocks[mode.replace]?.src;
+  if (cur.cover) photos.set(cur.cover, {src: cur.cover, sz: cur.coverSz, w: cur.coverW, label: 'Ảnh bìa'});
+  let number = 0;
+  for (const block of cur.blocks) {
+    if (block.t !== 'img' || !block.src) continue;
+    number++;
+    if (!photos.has(block.src)) photos.set(block.src, {...block, label: 'Ảnh ' + number});
+  }
+  photos.delete(currentSrc);
+  pickMode = mode;
+  if (!photos.size) { $('#picker').click(); return; }
+  const options = [...photos.values()];
+  const grid = $('#albumPhotos');
+  $('#albumTitle').textContent = 'Chọn ảnh trong album';
+  grid.innerHTML = options.map((im, i) => `<button type="button" class="btn" data-photo="${i}"><img src="${esc(thumb(smallSrc(im.src, im.sz, 500)))}" alt="" loading="lazy"><span>${im.label}</span></button>`).join('');
+  grid.onclick = (e) => {
+    const button = e.target.closest('[data-photo]');
+    if (!button) return;
+    setPickedPhoto(mode, options[Number(button.dataset.photo)]);
+    pickMode = null;
+    $('#ovAlbum').classList.remove('on');
+    (mode.cover ? $('#cover [data-c="pick"]') : $(`.blk[data-i="${mode.replace}"] [data-op="swap"]`))?.focus({preventScroll: true});
+    changed();
+  };
+  $('#ovAlbum').classList.add('on');
+  grid.querySelector('button').focus();
+}
+$('#albumFile').onclick = () => {
+  $('#ovAlbum').classList.remove('on');
+  $('#picker').click();
+};
+function setPickedPhoto(mode, im) {
+  if (mode.cover) {
+    cur.cover = im.src;
+    cur.coverSz = im.sz;
+    cur.coverW = im.w;
+    delete cur.coverAlt;
+    renderCover();
+    return;
+  }
+  const previous = cur.blocks[mode.replace];
+  const next = {t: 'img', src: im.src, sz: im.sz, w: im.w, r: im.r, cap: previous.cap || ''};
+  if (previous.rowJoin) next.rowJoin = true;
+  cur.blocks[mode.replace] = next;
+  renderBlocks(null, null, mode.replace);
+}
 function renderMeta() {
   $('#catBtn').textContent = (GUIDE_CATS[cur.cat] || 'Chọn chuyên mục') + ' ▾';
   const words = cur.blocks.map((b) => [b.x, b.title, (b.items || []).join(' ')].join(' ')).join(' ').split(/\s+/).filter(Boolean).length;
@@ -778,7 +835,7 @@ $('#blocks').addEventListener('click', (e) => {
     else if (a === 'dup') { cur.blocks.splice(i + 1, 0, clone(b)); renderBlocks(i + 1, true, i + 1); changed(); }
     else if (a === 'del') delBlock(i);
   });
-  else if (op && op.dataset.op === 'swap') { pickMode = { replace: i }; $('#picker').click(); }
+  else if (op && op.dataset.op === 'swap') chooseAlbumPhoto({ replace: i });
   else if (op && op.dataset.op === 'del') delBlock(i);
   else if (op && b.t === 'img' && b.src && op.dataset.op === 'photo-row') {
     if (op.getAttribute('aria-pressed') === 'true') delete b.rowJoin;
@@ -961,8 +1018,7 @@ async function takeFiles(files) {
   const one = async (f) => { k++; toast(n > 1 ? `Đang nén ảnh ${k}/${n}…` : 'Đang nén ảnh cho nhẹ…', 0, 30000); const im = await addImage(f); before += im.before; after += im.after; return im; };
   const blk = (im, cap) => ({ t: 'img', src: im.src, sz: im.sz, w: im.w, r: im.r, cap: cap || '' });
   try {
-    if (mode.cover) { const im = await one(files[0]); cur.cover = im.src; cur.coverSz = im.sz; cur.coverW = im.w; renderCover(); }
-    else if (mode.replace != null) { const b = cur.blocks[mode.replace]; const im = await one(files[0]); cur.blocks[mode.replace] = blk(im, b.t === 'img' ? b.cap : ''); renderBlocks(null, null, mode.replace); }
+    if (mode.cover || mode.replace != null) setPickedPhoto(mode, await one(files[0]));
     else {
       const nbs = []; for (const f of files) nbs.push(blk(await one(f)));
       let at = Math.min(mode.add, cur.blocks.length);
