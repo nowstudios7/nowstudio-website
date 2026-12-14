@@ -107,3 +107,8 @@ body.fr-page{background:var(--bg)}
   .pf-btn,.pf-link{min-height:52px;padding:0 20px}
   .pf-sitefoot{padding:24px 22px;flex-direction:column}
 }
+
+.fr-page .fr-tabs {min-height:42px}
+.fr-page #fr-flow:empty {min-height:100vh}
+.fr-page .fr-frame img {aspect-ratio:attr(width type(<number>)) / attr(height type(<number>));object-fit:contain}
+@media(max-width:760px){.fr-page .fr-tabs{min-height:40px}}

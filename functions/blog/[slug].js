@@ -6,7 +6,7 @@ import { postPage } from '../../js/blog-render.js';
 export async function onRequestGet(context) {
   const { env, request, params, next } = context;
   const slug = String(params.slug || '').replace(/\.html$/, '');
-  const origin = new URL(request.url).origin;
+  const origin = 'https://www.nowstudio.vn';
   let posts = [];
   try {
     const r = await env.ASSETS.fetch(new URL('/content/blog.json', request.url));

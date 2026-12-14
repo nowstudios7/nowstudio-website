@@ -3,40 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" as="fetch" crossorigin href="/content/feedback-proofs.json">
 <title>Feedback thật từ khách hàng | NOW Studio Wedding &amp; Bridal</title>
 <meta name="description" content="Ảnh chụp tin nhắn và bình luận nguyên bản của các cặp đôi đã chụp pre-wedding, ngày cưới và nhận album cùng NOW Studio — để bạn tự kiểm chứng trước khi chọn.">
-<link rel="canonical" href="https://nowstudio.vn/feedback">
+<link rel="canonical" href="https://www.nowstudio.vn/feedback/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NOW Studio Wedding &amp; Bridal">
 <meta property="og:locale" content="vi_VN">
-<meta property="og:url" content="https://nowstudio.vn/feedback">
+<meta property="og:url" content="https://www.nowstudio.vn/feedback/">
 <meta property="og:title" content="Những lời thương gửi lại — Feedback thật từ khách hàng NOW Studio">
 <meta property="og:description" content="Tin nhắn và bình luận nguyên bản từ các cặp đôi của NOW Studio.">
-<meta property="og:image" content="https://i.ibb.co/r2t2ZkDZ/IMG-5376.jpg">
+<meta property="og:image" content="https://www.nowstudio.vn/assets/now/hero-bridge-1400.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../sections/site-base.css">
 <link rel="stylesheet" href="../sections/proofs.css">
-<link rel="stylesheet" href="../sections/proofs-page.css">
+<link rel="stylesheet" href="../sections/proofs-page.css?v=20261213b">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../sections/now-theme.css">
 <script src="../js/now-theme.js"></script>
 </head>
 <body class="fr-page">
 <header>
-<a href="../index.html" class="logo" aria-label="Về trang chủ NOW Studio">NOW<span>·</span>STUDIO</a>
+<a href="/" class="logo" aria-label="Về trang chủ NOW Studio">NOW<span>·</span>STUDIO</a>
 <nav aria-label="Điều hướng chính">
-<a href="../index.html#featured">Bộ sưu tập</a>
-<a href="../index.html#services">Dịch vụ</a>
-<a href="../guide/index.html">Wedding Guide</a>
-<a href="../index.html#contact" class="nav-cta">Đặt Lịch</a>
+<a href="/#featured">Bộ sưu tập</a>
+<a href="/#services">Dịch vụ</a>
+<a href="/guide/">Wedding Guide</a>
+<a href="/#contact" class="nav-cta">Đặt Lịch</a>
 </nav>
 </header>
 <main class="pf-main">
 <section class="pf-hero" data-screen-label="Feedback Hero" aria-labelledby="pf-title">
-<div class="pf-hero-media"><img id="fr-hero-img" src="https://i.ibb.co/r2t2ZkDZ/IMG-5376.jpg" alt="" fetchpriority="high" decoding="async"><span class="pf-hero-sig" aria-hidden="true">Real<br>Feedback</span></div>
+<div class="pf-hero-media"><img id="fr-hero-img" data-fallback="/assets/now/hero-bridge-1400.webp" src="https://i.ibb.co/r2t2ZkDZ/IMG-5376.jpg" alt="" fetchpriority="high" decoding="async"><span class="pf-hero-sig" aria-hidden="true">Real<br>Feedback</span></div>
 <div class="pf-hero-in">
 <div class="pf-kicker">Feedback khách hàng</div>
 <h1 class="pf-title" id="pf-title">Những lời thương gửi lại</h1>
@@ -45,13 +46,13 @@
 <p class="pf-note">Ảnh chụp màn hình nguyên bản từ tin nhắn và bình luận của khách. Thông tin cá nhân đã được che trước khi đăng.</p>
 </div>
 </section>
-<div class="fr-bar" id="fr-bar" hidden><div class="fr-bar-in"><div class="fr-tabs" id="fr-tabs" role="group" aria-label="Lọc feedback theo giai đoạn"></div></div></div>
+<div class="fr-bar" id="fr-bar"><div class="fr-bar-in"><div class="fr-tabs" id="fr-tabs" role="group" aria-label="Lọc feedback theo giai đoạn"></div></div></div>
 <section id="feedback" data-screen-label="Feedback Gallery" aria-label="Ảnh feedback của khách hàng">
 <div class="fr-flow" id="fr-flow"></div>
 <div class="fr-foot" id="fr-foot" hidden><button type="button" class="fr-more" id="fr-more">Xem thêm feedback<svg width="17" height="10" viewBox="0 0 17 10" fill="none" aria-hidden="true"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><span class="fr-count" id="fr-count"></span></div>
 </section>
 <section class="pf-cta" data-screen-label="Feedback CTA" aria-labelledby="pf-cta-t">
-<div class="pf-cta-media"><img id="fr-cta-img" src="https://i.ibb.co/tP3ktmvh/DSC01065.jpg" alt="" loading="lazy" decoding="async"></div>
+<div class="pf-cta-media"><img id="fr-cta-img" data-fallback="/media/photos/nhan-cuoi-tren-trang-sach-1400.webp" src="https://i.ibb.co/tP3ktmvh/DSC01065.jpg" alt="" loading="lazy" decoding="async"></div>
 <div class="pf-cta-in" id="fr-cta">
 <div class="pf-kicker">Câu chuyện tiếp theo có thể là của hai bạn</div>
 <h2 id="pf-cta-t">Cùng NOW Studio viết nên câu chuyện của riêng bạn</h2>
@@ -59,7 +60,7 @@
 <div class="pf-cta-acts">
 <a class="pf-btn" id="fr-inbox" hidden>Inbox NOW Studio để được tư vấn</a>
 <p class="pf-inbox-note" id="fr-inbox-note" hidden>Nút Inbox đang ẩn — chưa có URL Inbox. Thêm tại CMS › Mạng xã hội (khách không thấy dòng này).</p>
-<a class="pf-link" href="../index.html#services">Khám phá các gói chụp cưới</a>
+<a class="pf-link" href="/#services">Khám phá các gói chụp cưới</a>
 </div>
 <p class="pf-tel">hoặc gọi <a href="tel:0969927875">096 992 7875</a></p>
 </div>
@@ -68,13 +69,22 @@
 <footer class="pf-sitefoot">
 <span>© 2026 NOW·STUDIO</span>
 <nav aria-label="Liên kết cuối trang">
-<a href="../index.html">Trang chủ</a>
-<a href="../guide/index.html">Wedding Guide</a>
+<a href="/">Trang chủ</a>
+<a href="/guide/">Wedding Guide</a>
 </nav>
 </footer>
 <script>window.NOWCMS_BASE='../';window.NOWPROOFS_PAGE=true;</script>
 <script src="../sections/social.js"></script>
 <script src="../sections/proofs.js"></script>
-<script src="../js/scroll-hint.js" defer></script>
+
+<script>
+document.querySelectorAll('img[data-fallback]').forEach(function (img) {
+  function recover() {
+    if (img.getAttribute('src') !== img.dataset.fallback) img.src = img.dataset.fallback;
+  }
+  img.addEventListener('error', recover);
+  if (img.complete && !img.naturalWidth) recover();
+});
+</script>
 </body>
 </html>

@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../sections/now-theme.css">
 <script src="../js/now-theme.js"></script>
+<link rel="stylesheet" href="/sections/compact-nav.css?v=20261213a">
 </head>
 <body>
 
@@ -82,9 +83,15 @@ window.Guide.ready(function(G){
   var D=G.data, S=D.site;
   var $=function(k){return document.querySelector('[data-guide="'+k+'"]')};
   var slug=new URLSearchParams(location.search).get('slug');
-  var a=(slug&&G.getArticleBySlug(slug))||G.getFeatured();
-  if(a&&!G.isLive(a)&&!/[?&]cms=preview/.test(location.search))a=G.getFeatured();
-  if(!a){document.querySelector('main').innerHTML='<div class="gd-wrap" style="padding:200px 56px"><p class="gd-empty">Không tìm thấy bài viết.</p></div>';return}
+  var a=slug ? G.getArticleBySlug(slug) : G.getFeatured();
+  if(!a || (!G.isLive(a) && new URLSearchParams(location.search).get('cms')!=='preview')) {
+    document.title='Bài viết tạm ngừng hiển thị | NOW Studio';
+    document.querySelector('link[rel="canonical"]').remove();
+    var robots=document.createElement('meta');
+    robots.name='robots'; robots.content='noindex,follow'; document.head.appendChild(robots);
+    document.querySelector('main').innerHTML='<div class="gd-wrap" style="padding-block:150px"><h1>Bài viết này hiện chưa có sẵn.</h1><p><a href="/guide/">Đọc những bài khác trong Cẩm nang cưới</a></p></div>';
+    return;
+  }
   var c=G.catOf(a.category);
 
   /* SEO */
@@ -137,6 +144,6 @@ window.Guide.ready(function(G){
   },{passive:true});
 });
 </script>
-<script src="../js/scroll-hint.js" defer></script>
+
 </body>
 </html>

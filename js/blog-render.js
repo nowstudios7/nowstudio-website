@@ -79,7 +79,7 @@ export function blocksHtml(blocks, resolve) {
 
 const ARROW = '<svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l4 3-4 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-export function postUrl(p) { return p.url || '/blog/' + p.slug; }
+export function postUrl(p) { return p.url && p.url !== p.slug + '.html' ? p.url : '/blog/' + p.slug; }
 
 /* trang bài hoàn chỉnh. opts: { resolve(src), related:[post], origin } */
 export function postPage(post, opts) {
@@ -138,6 +138,7 @@ ${cover ? `<meta property="og:image" content="${esc(abs(cover))}">` : ''}
 ${cover ? `<div class="post-cover"><div class="cover-img"><img src="${esc(cover)}"${srcsetAttr(post.cover, post.coverSz, post.coverW, R, '(max-width: 1100px) 100vw, 1100px')} alt="${esc(post.title)}" fetchpriority="high"></div></div>` : '<div style="height:24px"></div>'}
 <article class="post-body">
 ${blocksHtml(post.blocks, R)}
+<p>Tìm hiểu thêm về <a href="/chup-anh-pre-wedding">chụp Pre-Wedding</a> và <a href="/phong-su-cuoi">phóng sự cưới</a> tại NOW.</p>
 </article>
 <div class="post-cta"><div>
   <b>Lưu giữ món quà của hiện tại</b>

@@ -3,13 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOW·STUDIO · Ảnh cưới tự nhiên</title>
-<meta name="description" content="NOW Studio: ảnh cưới và chân dung tự nhiên, không dàn dựng. Trọn gói váy cưới, vest, makeup, chụp ảnh và quay phim.">
+<title>Chụp ảnh cưới tại Tây Ninh và Sóc Trăng | NOW Studio</title>
+<meta name="description" content="NOW Studio chụp ảnh Pre-Wedding và phóng sự cưới tự nhiên tại Tây Ninh, Sóc Trăng. Xem ảnh, tìm hiểu trang điểm cô dâu, váy cưới và hỏi lịch qua Zalo.">
+<link rel="canonical" href="https://www.nowstudio.vn/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nowstudio.vn/">
+<meta property="og:title" content="NOW Studio · Ảnh cưới tự nhiên">
+<meta property="og:description" content="Lưu giữ món quà của hiện tại. NOW nhận chụp ảnh cưới tại Tây Ninh và Sóc Trăng.">
+<meta property="og:image" content="https://www.nowstudio.vn/assets/now/hero-bridge-1400.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://www.nowstudio.vn/#studio","@type":"Organization","name":"NOW Studio","url":"https://www.nowstudio.vn/","telephone":"+84969927875","areaServed":["Tây Ninh","Sóc Trăng"]}</script>
 <meta name="theme-color" content="#0F0E0D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 <script>
 /* Ảnh bìa ngẫu nhiên: mỗi lần mở trang lấy một trong các ảnh trong assets/now/hero-*.
@@ -27,7 +34,7 @@
   try { sessionStorage.setItem('nowHero', i); } catch (e) {}
   var h = L[i], d = document.documentElement; d.setAttribute('data-hero', h.s);
   window.NOW_HERO = h;
-  var P = 'assets/now/hero-' + h.s + '-', ln = function (u, m) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = P + u + '.webp'; l.media = m; document.head.appendChild(l); };
+  var P = 'assets/now/hero-' + h.s + '-', ln = function (u, m) { var l = document.createElement('link'); l.rel = 'preload'; l.fetchPriority = 'high'; l.as = 'image'; l.href = P + u + '.webp'; l.media = m; document.head.appendChild(l); };
   ln('m2', '(max-aspect-ratio: 4/5) and (min-resolution: 1.4dppx)'); ln('m', '(max-aspect-ratio: 4/5) and (max-resolution: 1.39dppx)');
   ln('2800', '(min-aspect-ratio: 4/5) and (min-resolution: 1.4dppx)'); ln('1400', '(min-aspect-ratio: 4/5) and (max-width: 1500px) and (max-resolution: 1.39dppx)');
   ln('2000', '(min-aspect-ratio: 4/5) and (min-width: 1501px) and (max-resolution: 1.39dppx)');
@@ -39,9 +46,10 @@
 <link rel="stylesheet" href="sections/proofs.css?v=20261211n">
 <link rel="stylesheet" href="sections/legacy-album.css?v=20261211n">
 <link rel="stylesheet" href="sections/now-theme.css?v=20261211n">
-<link rel="stylesheet" href="sections/now-v3.css?v=20261211n">
+<link rel="stylesheet" href="sections/now-v3.css?v=20261213b">
 <script src="js/now-net.js?v=20261211n"></script>
 <script src="js/now-theme.js?v=20261211n"></script>
+<noscript><style>html,body{overflow-x:clip}</style></noscript>
 </head>
 <body>
 
@@ -61,7 +69,7 @@
       <a data-ed="e2" href="#services">Dịch vụ</a>
       <a data-ed="e3" href="#feedback">Feedback</a>
       <a data-ed="e4" href="#zalo">Zalo</a>
-      <a data-ed="e5" href="guide/index.html">Wedding Guide</a>
+      <a data-ed="e5" href="/guide/">Wedding Guide</a>
       <a data-ed="e6" href="#contact" class="nav-cta">Đặt lịch</a>
     </div>
     <button type="button" class="burger" id="burger" onclick="toggleMenu()" aria-label="Mở menu" aria-controls="nav-links" aria-expanded="false">
@@ -77,7 +85,7 @@
 
 <!-- ══ 1 · MỞ MÀN: một bức ảnh nguyên tấm (cặp đôi trên cầu).
      5 giây đầu: ảnh mở ra như màn trập máy ảnh, chữ "Wedding & Bridal" khổng lồ hiện dần từ nhoè sang nét.
-     Cuộn: hai nửa tiêu đề tách sang hai bên, câu "Lưu giữ món quà hiện tại" hiện lên giữa trời,
+     Cuộn: hai nửa tiêu đề tách sang hai bên, câu "Lưu giữ món quà của hiện tại" hiện lên giữa trời,
      hai dải đen điện ảnh khép lại quanh cặp đôi, rồi chuyển sang phần kế tiếp. Không cắt ghép, không phóng to ảnh. ══ -->
 <section id="hero" data-sc-act="pin" data-sc-span="3.2" data-folio="Mở màn" aria-labelledby="hero-title">
   <div data-sc-stage class="hb-stage">
@@ -90,7 +98,17 @@
         add('(max-aspect-ratio: 4/5)', P + 'm.webp 1x, ' + P + 'm2.webp 2x');
         add('(min-resolution: 1.4dppx)', P + '2800.webp');
         add('(max-width: 1500px)', P + '1400.webp');
-        var im = pc.querySelector('img'); im.alt = h.a; im.src = P + '2000.webp';
+        var im = pc.querySelector('img'); im.alt = h.a;
+        var hero = document.getElementById('hero');
+        function revealCover() {
+          if (hero.classList.contains('is-in')) return;
+          hero.classList.add('is-in');
+          setTimeout(function(){hero.classList.add('is-done');}, 2100);
+        }
+        im.addEventListener('load',revealCover,{once:true});
+        im.addEventListener('error',revealCover,{once:true});
+        setTimeout(revealCover,950);
+        im.src = P + '2000.webp';
       })();
       </script>
       <div class="hb-shade" aria-hidden="true"></div>
@@ -107,7 +125,7 @@
       </figure>
     </div>
 
-    <p class="hb-line"><span data-cms="hero.headline">Lưu giữ<br>món quà<br><em>hiện tại</em></span></p>
+    <p class="hb-line"><span data-cms="hero.headline">Lưu giữ<br>món quà<br><em>của hiện tại</em></span></p>
 
     <div class="hb-logo" aria-hidden="true">
       <span class="hb-rule"></span>
@@ -117,7 +135,7 @@
     <div class="hb-tag" aria-hidden="true">
       <b data-cms="hero.caption.name">WEDDING WALK #1</b><span data-cms="hero.caption.meta">SINCE 2014</span>
     </div>
-    <div class="hb-rail" data-cms="hero.rail">Cần Thơ · Miền Tây</div>
+    <div class="hb-rail" data-cms="hero.rail">Tây Ninh · Sóc Trăng</div>
 
     <div class="hb-side">
       <div class="hx-actions">
@@ -188,7 +206,7 @@
       <div class="fv-side">
         <p class="fv-say" aria-live="polite"></p>
         <div class="fv-rail" aria-hidden="true"><i></i></div>
-        <a data-ed="e13" class="fv-all" href="feedback/index.html">Xem tất cả feedback thật <svg width="17" height="10" viewBox="0 0 17 10" fill="none" aria-hidden="true"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a data-ed="e13" class="fv-all" href="/feedback/">Xem tất cả feedback thật <svg width="17" height="10" viewBox="0 0 17 10" fill="none" aria-hidden="true"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="fv-deck" role="list" aria-label="Lời nhắn của khách, cuộn để xem lần lượt"></div>
     </div>
@@ -198,7 +216,7 @@
   <div class="fr-cta" id="fr-cta">
     <p data-ed="e15" class="fr-cta-t">Câu chuyện tiếp theo có thể là <em>của hai bạn</em></p>
     <a data-ed="e16" class="fr-btn" id="fr-inbox" hidden>Inbox NOW Studio để được tư vấn</a>
-    <a data-ed="e17" class="fr-all" href="feedback/index.html">Xem tất cả feedback thật →</a>
+    <a data-ed="e17" class="fr-all" href="/feedback/">Xem tất cả feedback thật →</a>
     <p class="fr-inbox-note" id="fr-inbox-note" hidden>Nút Inbox đang ẩn, chưa có URL Inbox. Thêm tại CMS › Mạng xã hội (khách không thấy dòng này).</p>
   </div>
 </section>
@@ -267,6 +285,12 @@
     <div class="services-header px-head">
       <div data-ed="e18" class="section-label">What We Do</div>
       <h2 data-ed="e19" class="section-title">Dịch Vụ <br>Của Chúng Tôi</h2>
+      <div class="svc-paths" role="group" aria-label="Tìm hiểu từng dịch vụ">
+        <a href="/chup-anh-pre-wedding">Pre-Wedding</a>
+        <a href="/phong-su-cuoi">Phóng sự cưới</a>
+        <a href="/trang-diem-co-dau">Makeup cô dâu</a>
+        <a href="/vay-cuoi">Váy cưới</a>
+      </div>
       <p data-ed="e20" class="px-lede">Biểu tượng NOW mở dần như ống kính máy ảnh. Mỗi nấc cuộn mở ra một phần của ngày cưới mà chúng tôi lo trọn cho bạn.</p>
     </div>
     <div class="px-core">
@@ -315,7 +339,7 @@
           <path id="pm-ring" d="M200 200m-163 0a163 163 0 1 1 326 0a163 163 0 1 1-326 0"/>
         </defs>
         <circle class="pm-halo" cx="200" cy="200" r="200" fill="url(#pm-halo)"/>
-        <g class="pm-type"><text><textPath href="#pm-ring" textLength="1010" lengthAdjust="spacing">NOW STUDIO · WEDDING &amp; BRIDAL · LƯU GIỮ MÓN QUÀ HIỆN TẠI ·</textPath></text></g>
+        <g class="pm-type"><text><textPath href="#pm-ring" textLength="1010" lengthAdjust="spacing">NOW STUDIO · WEDDING &amp; BRIDAL · LƯU GIỮ MÓN QUÀ CỦA HIỆN TẠI ·</textPath></text></g>
         <ellipse cx="200" cy="352" rx="124" ry="11" fill="url(#pm-floor)"/>
         <circle class="pm-rim" cx="200" cy="200" r="142"/>
         <circle class="pm-barrel" cx="200" cy="200" r="131"/>
@@ -364,32 +388,32 @@
     <div data-sc-stage class="at-stage">
       <ol class="at-list" role="list">
       <li class="at-slide" style="--i:0">
-        <div class="at-bg"><img data-cms="page.atelier.0.bg" data-cms-img="page|atelier.0.bg" data-cms-sizes="100vw" src="assets/stock/den-mo-am.webp" alt="" loading="lazy" decoding="async"></div>
-        <figure class="at-card"><img data-cms="page.atelier.0.card" data-cms-img="page|atelier.0.card" data-cms-sizes="(max-width:860px) 76vw, 32vw" src="https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046755/DSC01186-Evoto.jpg" alt="Cô dâu trong chiếc váy cưới đính kết lấp lánh, cầm bó hoa rum" loading="lazy" decoding="async"></figure>
+        <div class="at-bg"><img data-cms="page.atelier.0.bg" data-cms-img="page|atelier.0.bg" data-cms-sizes="100vw" data-later="assets/stock/den-mo-am.webp" alt="" loading="lazy" decoding="async"></div>
+        <figure class="at-card"><img data-cms="page.atelier.0.card" data-cms-img="page|atelier.0.card" data-cms-sizes="(max-width:860px) 76vw, 32vw" data-later="https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046755/DSC01186-Evoto.jpg" alt="Cô dâu trong chiếc váy cưới đính kết lấp lánh, cầm bó hoa rum" loading="lazy" decoding="async"></figure>
         <div class="at-text"><h3 class="at-name" data-cms="page.atelier.0.name">Soiree &amp; Veston</h3><p class="at-desc" data-cms="page.atelier.0.desc">Từ váy áo đến những chi tiết cuối cùng, NOW lắng nghe và tư vấn để bạn tìm được lựa chọn vừa vặn với mình.</p></div>
         <span class="at-tag" data-cms="page.atelier.0.tag">Váy cưới · Vest</span>
       </li>
       <li class="at-slide" style="--i:1">
-        <div class="at-bg"><img data-cms="page.atelier.1.bg" data-cms-img="page|atelier.1.bg" data-cms-sizes="100vw" src="assets/stock/dong-hoa-vang.webp" alt="" loading="lazy" decoding="async"></div>
-        <figure class="at-card"><img data-cms="page.atelier.1.card" data-cms-img="page|atelier.1.card" data-cms-sizes="(max-width:860px) 76vw, 32vw" src="https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046758/J84A9983_20221212054153pm.jpg" alt="Cô dâu đội vương miện, lớp trang điểm trong trẻo" loading="lazy" decoding="async"></figure>
+        <div class="at-bg"><img data-cms="page.atelier.1.bg" data-cms-img="page|atelier.1.bg" data-cms-sizes="100vw" data-later="assets/stock/dong-hoa-vang.webp" alt="" loading="lazy" decoding="async"></div>
+        <figure class="at-card"><img data-cms="page.atelier.1.card" data-cms-img="page|atelier.1.card" data-cms-sizes="(max-width:860px) 76vw, 32vw" data-later="https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046758/J84A9983_20221212054153pm.jpg" alt="Cô dâu đội vương miện, lớp trang điểm trong trẻo" loading="lazy" decoding="async"></figure>
         <div class="at-text"><h3 class="at-name" data-cms="page.atelier.1.name">Bridal Makeup</h3><p class="at-desc" data-cms="page.atelier.1.desc">Hiểu làn da, đường nét và ánh sáng, để cô dâu trông tự nhiên, hài hòa và tự tin trong từng khoảnh khắc.</p></div>
         <span class="at-tag" data-cms="page.atelier.1.tag">Trang điểm cô dâu</span>
       </li>
       <li class="at-slide" style="--i:2">
-        <div class="at-bg"><img data-cms="page.atelier.2.bg" data-cms-img="page|atelier.2.bg" data-cms-sizes="100vw" src="assets/stock/dong-oai-huong.webp" alt="" loading="lazy" decoding="async"></div>
-        <figure class="at-card"><img data-cms="page.atelier.2.card" data-cms-img="page|atelier.2.card" data-cms-sizes="(max-width:860px) 76vw, 32vw" src="https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046755/DSCF6716.jpg" alt="Chú rể hôn cô dâu, cô dâu ôm bó hoa hồng" loading="lazy" decoding="async"></figure>
+        <div class="at-bg"><img data-cms="page.atelier.2.bg" data-cms-img="page|atelier.2.bg" data-cms-sizes="100vw" data-later="assets/stock/dong-oai-huong.webp" alt="" loading="lazy" decoding="async"></div>
+        <figure class="at-card"><img data-cms="page.atelier.2.card" data-cms-img="page|atelier.2.card" data-cms-sizes="(max-width:860px) 76vw, 32vw" data-later="https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046755/DSCF6716.jpg" alt="Chú rể hôn cô dâu, cô dâu ôm bó hoa hồng" loading="lazy" decoding="async"></figure>
         <div class="at-text"><h3 class="at-name" data-cms="page.atelier.2.name">Photography</h3><p class="at-desc" data-cms="page.atelier.2.desc">Hơn 500 câu chuyện cưới, ghi lại qua những khoảnh khắc chân thật, ánh sáng và những chi tiết riêng của mỗi gia đình.</p></div>
         <span class="at-tag" data-cms="page.atelier.2.tag">Chụp ảnh cưới</span>
       </li>
       <li class="at-slide" style="--i:3">
-        <div class="at-bg"><img data-cms="page.atelier.3.bg" data-cms-img="page|atelier.3.bg" data-cms-sizes="100vw" src="assets/stock/rung-suong-xanh.webp" alt="" loading="lazy" decoding="async"></div>
-        <figure class="at-card"><img data-cms="page.atelier.3.card" data-cms-img="page|atelier.3.card" data-cms-sizes="(max-width:860px) 76vw, 32vw" src="https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046757/IMG_3166.jpg" alt="Cặp đôi che chung chiếc ô trong suốt, bước đi giữa vườn cây" loading="lazy" decoding="async"></figure>
+        <div class="at-bg"><img data-cms="page.atelier.3.bg" data-cms-img="page|atelier.3.bg" data-cms-sizes="100vw" data-later="assets/stock/rung-suong-xanh.webp" alt="" loading="lazy" decoding="async"></div>
+        <figure class="at-card"><img data-cms="page.atelier.3.card" data-cms-img="page|atelier.3.card" data-cms-sizes="(max-width:860px) 76vw, 32vw" data-later="https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046757/IMG_3166.jpg" alt="Cặp đôi che chung chiếc ô trong suốt, bước đi giữa vườn cây" loading="lazy" decoding="async"></figure>
         <div class="at-text"><h3 class="at-name" data-cms="page.atelier.3.name">Films</h3><p class="at-desc" data-cms="page.atelier.3.desc">Những thước phim giữ lại cả nhịp đi, tiếng cười và cái nắm tay mà ảnh tĩnh chưa kể hết.</p></div>
         <span class="at-tag" data-cms="page.atelier.3.tag">Quay phim cưới</span>
       </li>
       <li class="at-slide" style="--i:4">
-        <div class="at-bg"><img data-cms="page.atelier.4.bg" data-cms-img="page|atelier.4.bg" data-cms-sizes="100vw" src="assets/stock/bien-lang-pastel.webp" alt="" loading="lazy" decoding="async"></div>
-        <figure class="at-card"><img data-cms="page.atelier.4.card" data-cms-img="page|atelier.4.card" data-cms-sizes="(max-width:860px) 76vw, 32vw" src="https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046757/_MG_0230.jpg" alt="Cặp đôi ôm nhau trước biển" loading="lazy" decoding="async"></figure>
+        <div class="at-bg"><img data-cms="page.atelier.4.bg" data-cms-img="page|atelier.4.bg" data-cms-sizes="100vw" data-later="assets/stock/bien-lang-pastel.webp" alt="" loading="lazy" decoding="async"></div>
+        <figure class="at-card"><img data-cms="page.atelier.4.card" data-cms-img="page|atelier.4.card" data-cms-sizes="(max-width:860px) 76vw, 32vw" data-later="https://res.cloudinary.com/wzaqnoaz/image/upload/w_900,q_auto,f_auto/v1789046757/_MG_0230.jpg" alt="Cặp đôi ôm nhau trước biển" loading="lazy" decoding="async"></figure>
         <div class="at-text"><h3 class="at-name" data-cms="page.atelier.4.name">Giữa đất trời</h3><p class="at-desc" data-cms="page.atelier.4.desc">Có những khoảnh khắc chỉ cần hai người và một khoảng trời đủ rộng. NOW lùi lại một bước, để cảm xúc tự kể.</p></div>
         <span class="at-tag" data-cms="page.atelier.4.tag">Khoảnh khắc tự nhiên</span>
       </li>
@@ -429,12 +453,12 @@
         <h2 data-guide="heading"></h2>
         <p data-guide="lede"></p>
       </div>
-      <a data-ed="e42" class="gl-all" href="guide/index.html">Xem toàn bộ Wedding Guide <svg width="17" height="10" viewBox="0 0 17 10" fill="none" aria-hidden="true"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a data-ed="e42" class="gl-all" href="/guide/">Xem toàn bộ Wedding Guide <svg width="17" height="10" viewBox="0 0 17 10" fill="none" aria-hidden="true"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="gl-chips" role="group" aria-label="Lọc bài theo chủ đề"></div>
     <div class="gl-body">
       <ol class="gl-list" aria-label="Bài viết mới nhất"></ol>
-      <a class="gl-frame" href="guide/index.html" tabindex="-1" aria-hidden="true">
+      <a class="gl-frame" href="/guide/" tabindex="-1" aria-hidden="true">
         <span class="gl-shot"><img alt="" decoding="async"><img alt="" decoding="async"></span>
         <span class="gl-cap"><span class="gl-fn">01</span><span class="gl-fc">Đọc bài <svg width="17" height="10" viewBox="0 0 17 10" fill="none" aria-hidden="true"><path d="M1 5h14M10 1l5 4-5 4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
       </a>
@@ -453,8 +477,8 @@
     </div>
     <div class="fq-list">
       <details><summary data-ed="e46">Chụp cưới ở NOW chi phí bao nhiêu?</summary><p data-ed="e47">Tùy gói (chụp ảnh, quay phim, makeup, váy áo) và địa điểm chụp. Nhắn NOW ngày cưới và những gì hai bạn cần, NOW gửi bảng giá phù hợp, nói rõ từng khoản.</p></details>
-      <details><summary data-ed="e48">Nên đặt lịch trước bao lâu?</summary><p data-ed="e49">Càng sớm càng dễ giữ được ngày đẹp, nhất là vào mùa cưới. Cẩm nang có bài viết riêng về chuyện này: <a href="guide/index.html">Nên chụp Pre-Wedding trước ngày cưới bao lâu?</a></p></details>
-      <details><summary data-ed="e50">NOW có chụp ở tỉnh khác không?</summary><p data-ed="e51">NOW ở Cần Thơ và đi chụp khắp Miền Tây. Nếu địa điểm của bạn xa hơn, cứ nhắn để NOW xem lịch và báo cụ thể.</p></details>
+      <details><summary data-ed="e48">Nên đặt lịch trước bao lâu?</summary><p data-ed="e49">Càng sớm càng dễ giữ được ngày đẹp, nhất là vào mùa cưới. Hai bạn có thể <a href="#contact">nhắn NOW để hỏi lịch trống</a>.</p></details>
+      <details><summary data-ed="e50">NOW có chụp ở tỉnh khác không?</summary><p data-ed="e51">NOW nhận chụp tại Tây Ninh và Sóc Trăng. Nếu hai bạn tổ chức ở nơi khác, cứ nhắn NOW ngày cưới và địa điểm để tụi mình cùng xem nhé.</p></details>
       <details><summary data-ed="e52">Bao lâu thì nhận được ảnh?</summary><p data-ed="e53">Tùy số lượng ảnh và mức hoàn thiện của gói. NOW báo thời gian cụ thể ngay khi hai bạn chốt gói, để không ai phải chờ trong mơ hồ.</p></details>
       <details><summary data-ed="e54">Tụi mình không biết tạo dáng, có sao không?</summary><p data-ed="e55">Không sao cả. Ekip gợi ý từng chút một, và ưu tiên những khoảnh khắc tự nhiên giữa hai bạn hơn là dáng đứng gượng.</p></details>
       <details><summary data-ed="e56">NOW có lo luôn makeup và váy cưới không?</summary><p data-ed="e57">Có. Ngoài chụp ảnh và quay phim, NOW có đội ngũ makeup cô dâu và tư vấn váy, veston, để hai bạn lo một nơi là đủ.</p></details>
@@ -507,7 +531,7 @@
   <div data-sc-stage class="cl-stage">
     <picture class="cl-bg">
       <source media="(max-width: 1500px)" srcset="assets/now/hero-wall-bg-1400.webp">
-      <img data-cms="page.closing.image" data-cms-img="page|closing.image" data-cms-sizes="100vw" src="assets/now/hero-wall-bg.webp" alt="" loading="lazy" decoding="async">
+      <img data-cms="page.closing.image" data-cms-img="page|closing.image" data-cms-sizes="100vw" data-later="assets/now/hero-wall-bg.webp" alt="" loading="lazy" decoding="async">
     </picture>
     <div class="cl-copy">
       <h2 data-ed="e62" id="cl-title" class="cl-q">Hai bạn đã sẵn sàng <mark class="hl">giữ lại ngày này</mark>?</h2>
@@ -521,7 +545,7 @@
   <div class="contact-inner">
     <div class="contact-lead">
       <h2 data-ed="e64" class="contact-title" id="contact-title">Đặt lịch chụp</h2>
-      <p data-ed="e65" class="contact-sub">Hãy để chúng tôi lưu giữ những khoảnh khắc đẹp nhất trong cuộc đời bạn.</p>
+      <p data-ed="e65" class="contact-sub">NOW nhận chụp Pre-Wedding và phóng sự cưới tại Tây Ninh và Sóc Trăng.</p>
 
       <dl class="contact-details">
         <div class="contact-item"><dt data-ed="e66" class="contact-item-label">Điện thoại</dt><dd class="contact-item-val"><a href="tel:0969927875">096 992 7875</a></dd></div>
@@ -537,52 +561,34 @@
     </div>
 
     <div class="ct-env">
-      <!-- Phong thư thiệp cưới: nắp thư mở, tờ form trượt lên. Chỉ là trang trí: form luôn bấm được, không có JS thì form hiện sẵn. -->
+      <!-- Thiệp mời liên hệ qua Zalo -->
       <span class="ct-flap" aria-hidden="true"><span class="ct-seal">N</span></span>
       <span class="ct-back" aria-hidden="true"></span>
-    <form class="contact-form" onsubmit="handleSubmit(event)">
-        <div class="form-field">
-          <label data-ed="e74" for="cf-name">Họ và tên</label>
-          <input id="cf-name" type="text" autocomplete="name" placeholder="Nguyễn Văn A">
-        </div>
-        <div class="form-field">
-          <label data-ed="e75" for="cf-tel">Số điện thoại</label>
-          <input id="cf-tel" type="tel" autocomplete="tel" placeholder="090 000 0000">
-        </div>
-        <div class="form-field">
-          <label data-ed="e76" for="cf-mail">Email</label>
-          <input id="cf-mail" type="email" autocomplete="email" placeholder="email@example.com">
-        </div>
-        <div class="form-field">
-          <label data-ed="e77" for="cf-svc">Dịch vụ</label>
-          <select id="cf-svc">
-            <option value="">Chọn dịch vụ...</option>
-            <option>Photography</option>
-            <option>Makeup</option>
-            <option>Styling</option>
-            <option>Trọn gói</option>
-          </select>
-        </div>
+    <div class="contact-form">
         <div class="form-field full">
-          <label data-ed="e78" for="cf-msg">Tin nhắn</label>
-          <textarea id="cf-msg" rows="4" placeholder="Ngày dự kiến, địa điểm, yêu cầu đặc biệt..."></textarea>
+          <p data-ed="e78">Hai bạn dự định cưới ngày nào, ở đâu? Nếu chưa chọn được ngày, cứ kể NOW nghe về đám cưới mà hai bạn hình dung nhé.</p>
+          <p>Mở Zalo và gửi lời nhắn cho NOW qua số <strong>096 992 7875</strong>.</p>
         </div>
         <div class="form-submit">
-          <button data-ed="e79" type="submit" class="btn-submit">Gửi Yêu Cầu</button>
+          <a data-ed="e79" class="btn-submit" data-zalo href="https://zalo.me/0969927875" target="_blank" rel="noopener noreferrer">Nhắn NOW qua Zalo</a>
         </div>
-    </form>
+    </div>
       <span class="ct-front" aria-hidden="true"></span>
     </div>
   </div>
 
   <footer class="colophon">
     <a href="#hero" class="logo" aria-label="Về trang chủ NOW Studio">NOW<span>·</span>STUDIO</a>
-    <p data-ed="e80">Studio nhiếp ảnh cưới và chân dung tại Long An / Tây Ninh. Lưu giữ những khoảnh khắc yêu thương của bạn.</p>
+    <p data-ed="e80">NOW Studio nhận chụp ảnh cưới tại Tây Ninh và Sóc Trăng.</p>
     <ul class="colophon-links">
       <li><a data-ed="e81" href="#featured">Tác phẩm</a></li>
       <li><a data-ed="e82" href="#services">Dịch vụ</a></li>
-      <li><a data-ed="e83" href="feedback/index.html">Feedback khách hàng</a></li>
-      <li><a data-ed="e84" href="guide/index.html">Wedding Guide</a></li>
+      <li><a href="/chup-anh-pre-wedding">Chụp ảnh Pre-Wedding</a></li>
+      <li><a href="/phong-su-cuoi">Chụp phóng sự cưới</a></li>
+      <li><a href="/trang-diem-co-dau">Trang điểm cô dâu</a></li>
+      <li><a href="/vay-cuoi">Váy cưới và veston</a></li>
+      <li><a data-ed="e83" href="/feedback/">Feedback khách hàng</a></li>
+      <li><a data-ed="e84" href="/guide/">Wedding Guide</a></li>
     </ul>
     <p class="colophon-fine"><span data-ed="e85">© 2026 NOW·STUDIO</span><span data-ed="e86">Made with care in Việt Nam</span></p>
   </footer>
@@ -634,7 +640,7 @@
 
 <script src="js/legacy-album.js?v=20261211n"></script>
 <script src="js/scrollcraft.js?v=20261211n"></script>
-<script src="js/now-v3.js?v=20261211n"></script>
+<script src="js/now-v3.js?v=20261213b"></script>
 <script>window.GUIDE_BASE='guide/';</script>
 <script src="guide/guide.data.js?v=20261211n"></script>
 <script src="guide/guide.js?v=20261212a"></script>
@@ -653,11 +659,11 @@ window.Guide&&window.Guide.ready(function(G){
 <script src="sections/social.js?v=20261211n"></script>
 <script src="sections/proofs.js?v=20261211n"></script>
 <script src="js/nowcms.schema.js?v=20261211n"></script>
-<script src="js/nowcms.js?v=20261211n"></script>
+<script src="js/nowcms.js?v=20261213c"></script>
 <script src="js/now-hl.js?v=20261211n" defer></script>
 <script>/* Chế độ sửa trực tiếp: chỉ nạp khi địa chỉ có ?sua (mở bằng /sua) */
 if (/[?&]sua(=|&|$)/.test(location.search)) { var se = document.createElement('script'); se.src = 'js/now-editor.js'; se.defer = true; document.body.appendChild(se); }</script>
-<script src="js/scroll-hint.js?v=20261211n" defer></script>
+
 <a class="to-top" href="#hero" aria-label="Về đầu trang"><svg width="14" height="18" viewBox="0 0 14 18" fill="none" aria-hidden="true"><path d="M7 17V2M1.5 7.5 7 2l5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đầu trang</span></a>
 </body>
 </html>

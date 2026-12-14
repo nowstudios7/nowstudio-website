@@ -133,8 +133,12 @@
       var pic = el.parentNode && el.parentNode.tagName === 'PICTURE' ? el.parentNode : null;
       if (pic) [].slice.call(pic.querySelectorAll('source')).forEach(function (s) { s.remove(); });
       var set = srcsetOf(im.url);
-      if (set) { el.srcset = set; el.sizes = el.getAttribute('data-cms-sizes') || '100vw'; } else el.removeAttribute('srcset');
-      el.src = sized(im.url, 1400);
+      if (set) { if (!el.hasAttribute('data-later')) el.srcset = set; el.sizes = el.getAttribute('data-cms-sizes') || '100vw'; } else el.removeAttribute('srcset');
+      if (el.hasAttribute('data-later')) {
+        el.dataset.later = sized(im.url, 1400);
+        if (set) { el.dataset.laterSet = set; }
+        else delete el.dataset.laterSet;
+      } else el.src = sized(im.url, 1400);
     },
     imageList: function (el, v, f, ctx) {
       var raw = [].concat(v || []);

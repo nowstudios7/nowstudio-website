@@ -8,7 +8,7 @@
    7 Cẩm nang   mục lục tạp chí: ảnh bài kế kéo màn từ dưới lên, tựa bài đang đọc sáng lên
    8 Zalo       tin nhắn hiện lần lượt như đang chat
    Chỉ dùng transform/opacity; mỗi phần chỉ tính toán khi đang ở trên màn hình.
-   Giữ các hàm CMS gọi: goSlide, initHeroSlider, toggleMenu, handleSubmit. Bộ máy cuộn: js/scrollcraft.js (không sửa). */
+   Giữ các hàm CMS gọi: goSlide, initHeroSlider, toggleMenu. Bộ máy cuộn: js/scrollcraft.js (không sửa). */
 (function () {
   'use strict';
 
@@ -87,15 +87,6 @@
       if (Math.abs(target - hSm) < .0004) hSm = target;
       hVars(hSm);
     });
-    /* mở màn: chờ ảnh tải xong rồi mới "mở màn trập", để không thấy ảnh hiện dở dang */
-    var hImg = $('.hb-photo img', hero);
-    var goIn = function () {
-      if (hero.classList.contains('is-in')) return;
-      requestAnimationFrame(function () { hero.classList.add('is-in'); });
-      /* xong hoạt cảnh mở màn thì gỡ nó ra, để độ mờ theo nhịp cuộn được làm chủ */
-      setTimeout(function () { hero.classList.add('is-done'); }, 3800);
-    };
-    if (hImg) { if (hImg.complete) goIn(); else { hImg.addEventListener('load', goIn); hImg.addEventListener('error', goIn); setTimeout(goIn, 2500); } }
     if (FINE && !RM) {
       var tx = 0, ty = 0, cx = 0, cy = 0, praf = 0;
       var step = function () {
@@ -127,15 +118,6 @@
   window.toggleMenu = toggleMenu;
   $$('#nav-links a').forEach(function (a) { a.addEventListener('click', function () { if ($('#nav-links').classList.contains('open')) toggleMenu(false); }); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#nav-links').classList.contains('open')) toggleMenu(false); });
-
-  /* Form: giống bản cũ, chỉ báo đã gửi trên màn hình (chưa có nơi nhận thật). */
-  window.handleSubmit = function (e) {
-    e.preventDefault();
-    var btn = e.target.querySelector('.btn-submit');
-    btn.textContent = 'Đã gửi! ✓';
-    btn.style.background = '#4d7a55';
-    setTimeout(function () { btn.textContent = 'Gửi Yêu Cầu'; btn.style.background = ''; }, 3000);
-  };
 
   /* tên chương ở lề trái */
   var folio = $('.folio-t');
@@ -1037,3 +1019,24 @@ function initAtelier() {
   paint();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAtelier); else initAtelier();
+
+// Keep the last two image sequences off the critical loading path.
+(function () {
+  function show(section) {
+    section.querySelectorAll('img[data-later]').forEach(function (img) {
+      if (!img.hasAttribute('src')) {
+        if (img.dataset.laterSet) img.srcset=img.dataset.laterSet;
+        img.src=img.dataset.later;
+      }
+      img.removeAttribute('data-later');
+      img.removeAttribute('data-later-set');
+    });
+  }
+  var io = 'IntersectionObserver' in window && new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){show(e.target);io.unobserve(e.target);} });
+  },{rootMargin:'1800px 0px'});
+  document.querySelectorAll('#atelier,#closing').forEach(function(section){
+    if(io && !new URLSearchParams(location.search).has('sua')) io.observe(section);
+    else show(section);
+  });
+})();
