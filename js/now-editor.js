@@ -219,6 +219,12 @@
     '#cms-ask footer { display: flex; justify-content: flex-end; gap: 8px; }',
     '#cms-ask button { border: 0; border-radius: 999px; padding: 10px 18px; font: 600 13px/1 "Be Vietnam Pro", system-ui, sans-serif; cursor: pointer; background: rgb(23 19 15 / .07); color: #17130F; }',
     '#cms-ask button.yes { background: #17130F; color: #fff; }',
+    '#cms-photo-ask { position: fixed; inset: 0; z-index: 2147483006; display: grid; place-items: center; background: rgb(10 9 8 / .55); backdrop-filter: blur(5px); }',
+    '#cms-photo-ask > div { width: min(940px, calc(100vw - 28px)); max-height: min(760px, calc(100vh - 28px)); overflow: auto; padding: 24px; border-radius: 18px; background: #F7F2EA; color: #17130F; box-shadow: 0 30px 80px rgb(0 0 0 / .4); }',
+    '#cms-photo-ask h3 { margin: 0 0 6px; font: 400 28px/1.1 "Cormorant Garamond", Georgia, serif; } #cms-photo-ask p { margin: 0 0 16px; color: #6d6359; }',
+    '#cms-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 11px; }',
+    '#cms-photo-grid button { border: 1px solid rgb(23 19 15 / .14); border-radius: 10px; padding: 6px; background: #fff; text-align: left; cursor: pointer; } #cms-photo-grid button:hover { border-color: #C8A36B; box-shadow: 0 0 0 1px #C8A36B; }',
+    '#cms-photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 6px; } #cms-photo-grid b { display:block; margin-top:6px; font: 600 11px/1.3 "Be Vietnam Pro",sans-serif; } #cms-photo-grid small { display:block; color:#8a7d70; font: 10px/1.3 "Be Vietnam Pro",sans-serif; }',
     '#cms-coach { position: fixed; z-index: 2147483001; left: 18px; top: 84px; width: min(350px, calc(100vw - 36px)); padding: 18px 18px 14px; border-radius: 16px;',
     '  background: #F7F2EA; color: #17130F; font: 400 13.5px/1.5 "Be Vietnam Pro", system-ui, sans-serif; box-shadow: 0 20px 60px rgb(0 0 0 / .35); animation: cms-pop .45s ' + EASE + '; }',
     '#cms-coach h3 { margin: 0 0 10px; font: 400 23px/1.1 "Cormorant Garamond", Georgia, serif; }',
@@ -237,6 +243,8 @@
     if (html != null) e.innerHTML = html;
     return e;
   }
+  function escAttr(v) { return String(v == null ? '' : v).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function escText(v) { return escAttr(v); }
   var I = {
     swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>',
     left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 8.5 12l6 6"/></svg>',
@@ -296,7 +304,7 @@
     if (bump && n > lastN && !RM) btnGo.querySelector('i').animate([{ transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.6,.5,1)' });
     lastN = n;
   }
-  function isUI(el) { return !!(el && el.closest && el.closest('#cms-bar, #cms-menu, #cms-toast, #cms-coach, #cms-tbar, #cms-ask, #cms-pill')); }
+  function isUI(el) { return !!(el && el.closest && el.closest('#cms-bar, #cms-menu, #cms-toast, #cms-coach, #cms-tbar, #cms-ask, #cms-photo-ask, #cms-pill, #nowcms-auth-overlay')); }
   function ask(title, text, yes, no) {
     return new Promise(function (res) {
       var a = h('div', { id: 'cms-ask', class: 'cms-ui', role: 'dialog', 'aria-modal': 'true' },
@@ -455,7 +463,69 @@
   addEventListener('pointerdown', function (e) { touchy = e.pointerType === 'touch'; }, { capture: true, passive: true });
   function openPicker(img, mode) {
     if (img._cmsBusy) return;
+    if (mode === 'replace') return openFeaturedPicker(img);
     pickFor = img; pickMode = mode; picker.multiple = mode === 'add'; picker.value = ''; picker.click();
+  }
+  var featuredPhotosPromise;
+  function openFeaturedPicker(img) {
+    if (!featuredPhotosPromise) featuredPhotosPromise = Promise.all([
+      fetch('/content/gallery.json?t=' + Date.now()).then(function (r) { return r.json(); }),
+      fetch('/content/guide.json?t=' + Date.now()).then(function (r) { return r.json(); }),
+      fetch('/content/blog.json?t=' + Date.now()).then(function (r) { return r.json(); })
+    ]).then(function (all) {
+      var g = all[0], guide = all[1], blog = all[2], out = [];
+      function candidateSrc(src) {
+        if (!src) return '';
+        if (/^(https?:|data:|blob:|\/)/.test(src)) return src;
+        return /^media\/blog\//.test(src) ? 'https://www.nowstudio.vn/' + src : '/' + src;
+      }
+      function add(x, source, article, score) {
+        if (x && x.src) out.push({ src: candidateSrc(x.src), alt: x.alt || article || 'Ảnh NOW Studio', source: source, article: article || '', score: score });
+      }
+      (g.fields && g.fields.featured && g.fields.featured.images || []).forEach(function (x) { add(x, 'Gallery', '', 9); });
+      (g.fields && g.fields.editorial && g.fields.editorial.images || []).forEach(function (x) { add(x, 'Gallery', '', 8); });
+      (guide.articles || []).forEach(function (a) {
+        add({ src: a.featuredImage && a.featuredImage.url, alt: a.title }, 'Wedding Guide', a.title, 8);
+        (a.galleryImages || []).forEach(function (x) { add({ src: x.url || x.src, alt: x.alt || a.title }, 'Wedding Guide', a.title, 8); });
+        (a.content || []).forEach(function (block) {
+          (block.images || []).forEach(function (x) { add({ src: x.url || x.src, alt: x.alt || a.title }, 'Wedding Guide', a.title, 8); });
+        });
+      });
+      (blog.posts || []).filter(function (p) { return p.status !== 'hidden'; }).forEach(function (p) {
+        add({ src: p.cover, alt: p.title }, 'Wedding Guide · đã đăng', p.title, 8);
+        (p.blocks || []).forEach(function (block) {
+          if (block.t === 'img' && block.src) add({ src: block.src, alt: block.alt || p.title }, 'Wedding Guide · đã đăng', p.title, 8);
+        });
+      });
+      try {
+        var localGuide = JSON.parse(localStorage.getItem('nowBlog.v1') || '{}');
+        Object.keys(localGuide.drafts || {}).forEach(function (id) {
+          var draft = localGuide.drafts[id], title = draft.title || 'Bài Wedding Guide đang viết';
+          add({ src: draft.cover, alt: title }, 'Wedding Guide · bản nháp', title, 8);
+          (draft.blocks || []).forEach(function (block) {
+            if (block.t === 'img' && block.src) add({ src: block.src, alt: block.alt || title }, 'Wedding Guide · bản nháp', title, 8);
+          });
+        });
+      } catch (e) {}
+      return out;
+    });
+    featuredPhotosPromise.then(function (photos) {
+      var box = h('div', { id: 'cms-photo-ask', class: 'cms-ui', role: 'dialog', 'aria-modal': 'true' },
+        '<div><h3>Chọn ảnh xứng đáng lên trang chủ</h3><p>Chọn một ảnh trong các ảnh được đề xuất từ Gallery và Wedding Guide. Ảnh sẽ thay ngay ảnh đang chọn.</p><div id="cms-photo-grid">' +
+        photos.map(function (p, i) { return '<button type="button" data-photo="' + i + '"><img src="' + escAttr(p.src) + '" alt="' + escAttr(p.alt) + '"><b>' + escText(p.alt) + '</b><small>' + p.source + ' · đề xuất ' + p.score + '/10</small></button>'; }).join('') +
+        '</div><footer style="display:flex;justify-content:flex-end;margin-top:18px"><button type="button" data-close>Đóng</button></footer></div>');
+      document.body.appendChild(box);
+      box.querySelector('[data-close]').onclick = function () { box.remove(); };
+      box.onclick = function (e) {
+        e.stopPropagation();
+        var b = e.target.closest('[data-photo]'); if (!b) { if (e.target === box) box.remove(); return; }
+        var p = photos[+b.getAttribute('data-photo')], k = keyOf(img); if (!needDoc(k.section)) return;
+        change([k.section], 'chọn ảnh nổi bật', function (f) { setImage(f, k.path, { url: p.src, alt: p.alt }); });
+        img.src = p.src; img.removeAttribute('srcset'); img.alt = p.alt || '';
+        img.setAttribute('data-cms-touched', '');
+        box.remove(); pinned = null; hideFrame(); toast('Đã thay bằng ảnh đề xuất từ ' + p.source, { ms: 2200 });
+      };
+    }).catch(function () { toast('Chưa tải được thư viện ảnh đề xuất', { bad: true }); });
   }
   picker.addEventListener('change', function () {
     var fs = [].slice.call(picker.files || []); if (!fs.length || !pickFor) return;
@@ -648,6 +718,11 @@
   /* ═════════ thao tác ảnh ═════════ */
   function needDoc(section) { if (docs[section]) return true; toast('Phần này chưa sửa trực tiếp được, hãy dùng trang quản lý cũ trong menu ⋯', { bad: true }); return false; }
   function setImage(fields, path, p) {
+    if (path === 'heroCover') {
+      var heroSlides = fields.slides || (fields.slides = []);
+      if (heroSlides[0]) { heroSlides[0].url = p.url; heroSlides[0].alt = p.alt || ''; }
+      return;
+    }
     var cur = getPath(fields, path);
     if (cur && typeof cur === 'object') {
       if ('src' in cur) cur.src = p.url;
