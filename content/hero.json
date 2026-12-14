@@ -60,12 +60,9 @@
       },
       {
         "_id": "img-ajtepda",
-        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046758/_MG_2313_20220902104855am.jpg",
-        "alt": "Ảnh cưới NOW Studio",
-        "focus": "center",
-        "width": 5300,
-        "height": 3739,
-        "srcset": null
+        "url": "/media/photos/co-dau-voan-ren-canh-cua.webp",
+        "alt": "Cô dâu trùm voan ren bên khung cửa sáng",
+        "focus": "center"
       },
       {
         "_id": "img-9oiptoj",
@@ -142,5 +139,5 @@
   },
   "status": "published",
   "_rev": "2026-10-20T11:34:36.847Z",
-  "updatedAt": "2026-12-10T14:32:06.602Z"
+  "updatedAt": "2026-12-14T10:51:43.000Z"
 }
