@@ -7,13 +7,13 @@
       "cat": "wedding-day",
       "date": "2026-12-14",
       "author": "NOW Studio",
-      "cover": "media/blog/anh-a5ket0.webp",
+      "cover": "media/blog/anh-1s1wxc.webp",
       "excerpt": "Ra tới cổng thì vui hơn chút. Cái mũ lá còn trên tay cô dâu mà hai bạn đã cười rồi.",
       "status": "published",
       "blocks": [
         {
           "t": "lead",
-          "x": "Xem lại bộ này, mình cứ dừng ở đoạn mẹ ngồi cài quai giày cho con gái."
+          "x": "Xem lại bộ này, mình cứ dừng ở đoạn mẹ ngồi cài quai giày cho con gái..."
         },
         {
           "t": "img",
@@ -175,16 +175,6 @@
         },
         {
           "t": "img",
-          "src": "media/blog/anh-lf3r2f.webp",
-          "sz": [
-            900
-          ],
-          "w": 1200,
-          "r": 0.6666666666666666,
-          "cap": ""
-        },
-        {
-          "t": "img",
           "src": "media/blog/anh-yu9xib.webp",
           "sz": [
             900
@@ -213,17 +203,6 @@
           "r": 0.6666666666666666,
           "cap": "",
           "bwLevel": 4
-        },
-        {
-          "t": "img",
-          "src": "media/blog/anh-3s5gti.webp",
-          "sz": [
-            900,
-            1400
-          ],
-          "w": 1800,
-          "r": 1.4173228346456692,
-          "cap": ""
         },
         {
           "t": "img",
