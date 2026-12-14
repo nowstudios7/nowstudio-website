@@ -33,12 +33,9 @@
     "slides": [
       {
         "_id": "img-g88en89",
-        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046757/_MG_0230.jpg",
-        "alt": "Ảnh cưới NOW Studio",
-        "focus": "center",
-        "width": 5250,
-        "height": 3704,
-        "srcset": null
+        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046755/DSC01186-Evoto.jpg",
+        "alt": "Chân dung cô dâu ngoài trời",
+        "focus": "center"
       },
       {
         "_id": "img-z6qaec1",
@@ -133,5 +130,5 @@
   },
   "status": "published",
   "_rev": "2026-10-20T11:34:36.847Z",
-  "updatedAt": "2026-12-14T10:52:57.842Z"
+  "updatedAt": "2026-12-14T10:54:21.422Z"
 }
