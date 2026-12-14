@@ -162,9 +162,10 @@ body.pv-open #edit .canvas{margin-right:calc(min(46vw,620px) + 20px)}
 .b-img{margin:26px -12px 26px}
 .b-img .ph{position:relative;border-radius:12px;overflow:hidden;background:var(--paper2)}
 .b-img img{display:block;width:100%;height:auto}
-.b-img img.is-monochrome{filter:grayscale(1)}
 .b-img .photo-tones{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:9px}
 .b-img .photo-tones .btn{min-height:36px}
+.seo-summary{padding:10px 12px;border:1px solid var(--line2);border-radius:8px;overflow-wrap:anywhere}
+.seo-summary p+p{margin-top:5px}
 .b-img .bw-note{margin:8px 0 0;padding:8px 12px;border-left:2px solid var(--gold);background:var(--paper2);color:var(--ink);font-size:13px}
 .b-img .bw-note b{margin-right:4px}
 .b-img .photo-tones [aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -373,7 +374,11 @@ textarea.fi{resize:vertical;min-height:80px;line-height:1.6}
     <label class="fl">Chuyên mục</label><div class="cats" id="cats"></div>
     <label class="fl" for="excerpt">Mô tả ngắn</label>
     <textarea class="fi" id="excerpt" rows="3" placeholder="Để trống: tự lấy từ đoạn đầu bài"></textarea>
-    <p class="hint">Hiện dưới tiêu đề ở danh sách bài và trên Google.</p>
+    <p class="hint">Mô tả ngắn dùng cho danh sách bài và thông tin gửi cho Google.</p>
+    <label class="fl" for="coverAlt">Mô tả ảnh bìa</label>
+    <input class="fi" id="coverAlt" placeholder="Mô tả ngắn nội dung thật của ảnh">
+    <h3 class="fl">SEO tự điền</h3>
+    <div class="seo-summary"><p id="seoTitle"></p><p id="seoDescription"></p><p id="seoLink"></p></div>
     <div class="row2"><div><label class="fl" for="date">Ngày đăng</label><input class="fi" type="date" id="date"></div><div><label class="fl" for="author">Người viết</label><input class="fi" id="author"></div></div>
     <label class="fl" for="slug">Địa chỉ bài trên web</label>
     <input class="fi" id="slug"><p class="hint" id="slugHint"></p>
@@ -399,7 +404,7 @@ textarea.fi{resize:vertical;min-height:80px;line-height:1.6}
 
 <script src="../js/nowcms.publish-api.js"></script>
 <script type="module">
-import { GUIDE_CATS, CATS, slugify, readMinutes, excerptOf, postPage, parsePaste, IMG_SIZES, sizedPath } from '/js/blog-render.js';
+import { GUIDE_CATS, CATS, slugify, readMinutes, excerptOf, postPage, parsePaste, IMG_SIZES, sizedPath, photoTone, photoFilter, photoRows, postSearch } from '/js/blog-render.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -511,7 +516,14 @@ function clean(p) {
   q.status = 'published'; q.readMin = readMinutes(q.blocks);
   q.excerpt = (q.excerpt || '').trim() || excerptOf(q.blocks);
   q.blocks = q.blocks.filter((b) => (b.t === 'img' ? b.src : (b.x || b.title || (b.items || []).filter(Boolean).length)));
-  for (const b of q.blocks) { delete b.suggestBw; delete b.bwNote; }
+  for (const b of q.blocks) {
+    delete b.suggestBw; delete b.bwNote;
+    if (b.t === 'img' && Number.isInteger(b.bwLevel)) {
+      delete b.bw;
+      if (!b.bwLevel) delete b.bwLevel;
+    }
+  }
+  q.coverAlt = String(q.coverAlt || '').trim(); if (!q.coverAlt) delete q.coverAlt;
   if (!q.featured) delete q.featured;
   return q;
 }
@@ -711,9 +723,11 @@ const IC = {
   hd: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
 };
-function blockHtml(b, i) {
+const toneLabel = (level) => level ? `Trắng đen ${level}/4` : 'Trắng đen';
+const nextToneLabel = (level) => level === 4 ? 'Bấm lần nữa để về ảnh màu' : `Chuyển sang trắng đen mức ${level + 1}`;
+function blockHtml(b, i, row) {
   let body;
-  if (b.t === 'img') body = `<div class="ph">${b.src ? `<img src="${esc(resolve(b.src))}" alt=""${b.bw === true ? ' class="is-monochrome"' : ''}>` : ''}<div class="ops"><button class="btn" data-op="swap">Đổi ảnh</button><button class="btn" data-op="del">Xoá</button></div></div>${b.src ? `<div class="photo-tones"><button type="button" class="btn" data-op="bw" aria-pressed="${b.bw === true}">Trắng đen</button><button type="button" class="btn" data-op="suggest-bw" aria-pressed="${b.suggestBw === true}">${b.suggestBw === true ? 'Đã đề xuất trắng đen' : 'Đề xuất trắng đen'}</button></div>` : ''}${b.bwNote ? `<p class="bw-note"><b>Gợi ý của Astra</b> ${esc(b.bwNote)}</p>` : ''}<input class="cap" data-f="cap" placeholder="Chú thích ảnh (có thể để trống)" value="${esc(b.cap || '')}">`;
+  if (b.t === 'img') body = `<div class="ph">${b.src ? `<img src="${esc(resolve(b.src))}" alt=""${photoTone(b) ? ` style="filter:${photoFilter(b)}"` : ''}>` : ''}<div class="ops"><button class="btn" data-op="swap">Đổi ảnh</button><button class="btn" data-op="del">Xoá</button></div></div>${b.src ? `<div class="photo-tones"><button type="button" class="btn" data-op="bw" title="${nextToneLabel(photoTone(b))}">${toneLabel(photoTone(b))}</button>${row ? `<button type="button" class="btn" data-op="photo-row" aria-pressed="${row.joined}" ${row.canJoin || row.joined ? '' : 'disabled'}>${row.joined ? 'Tách khỏi hàng' : 'Xếp cạnh ảnh trước'}</button>` : ''}<button type="button" class="btn" data-op="suggest-bw" aria-pressed="${b.suggestBw === true}">${b.suggestBw === true ? 'Đã đề xuất trắng đen' : 'Đề xuất trắng đen'}</button></div>` : ''}${b.bwNote ? `<p class="bw-note"><b>Gợi ý của Astra</b> ${esc(b.bwNote)}</p>` : ''}<input class="cap" data-f="cap" placeholder="Chú thích ảnh (có thể để trống)" value="${esc(b.cap || '')}">`;
   else if (b.t === 'tip') body = `<input class="cap tt" style="text-align:left;font-style:normal;font-family:var(--text);font-size:17px;color:var(--ink);padding:4px 0" data-f="title" placeholder="Tiêu đề ô mẹo, ví dụ: Lưu ý nhỏ" value="${esc(b.title || '')}">${rt('x', b.x || '', 'Nội dung mẹo')}`;
   else if (b.t === 'ul') body = rt('items', (b.items || []).join('\n'), ph.ul, 2);
   else body = rt('x', b.x || '', ph[b.t] || '');
@@ -722,7 +736,18 @@ function blockHtml(b, i) {
 }
 function renderBlocks(focusI, atEnd, fresh) {
   const box = $('#blocks');
-  box.innerHTML = cur.blocks.map(blockHtml).join('');
+  const groups = photoRows(cur.blocks);
+  const rowOptions = new Map();
+  groups.forEach((group, groupIndex) => {
+    const previous = groups[groupIndex - 1];
+    group.forEach(({block, index}, slot) => {
+      if (block.t !== 'img' || !block.src) return;
+      if (slot > 0 || previous?.at(-1).block.t === 'img' && previous.at(-1).block.src) {
+        rowOptions.set(index, {joined: slot > 0, canJoin: slot > 0 || previous.length < 3});
+      }
+    });
+  });
+  box.innerHTML = cur.blocks.map((block, index) => blockHtml(block, index, rowOptions.get(index))).join('');
   $$('textarea', box).forEach(fit);
   if (fresh != null) [].concat(fresh).forEach((k) => { const el = box.children[k]; el && el.classList.add('nw'); });
   $('#addrow').innerHTML = ['p', 'h2', 'img', 'ul', 'quote', 'tip'].map((t) => `<button class="btn" data-add="${t}">+ ${TYPES[t][0]}</button>`).join('');
@@ -755,10 +780,20 @@ $('#blocks').addEventListener('click', (e) => {
   });
   else if (op && op.dataset.op === 'swap') { pickMode = { replace: i }; $('#picker').click(); }
   else if (op && op.dataset.op === 'del') delBlock(i);
+  else if (op && b.t === 'img' && b.src && op.dataset.op === 'photo-row') {
+    if (op.getAttribute('aria-pressed') === 'true') delete b.rowJoin;
+    else b.rowJoin = true;
+    renderBlocks();
+    const updated = $(`.blk[data-i="${i}"] [data-op="photo-row"]`);
+    if (updated) updated.focus({preventScroll: true});
+    changed();
+  }
   else if (op && b.t === 'img' && b.src && op.dataset.op === 'bw') {
-    if (b.bw === true) delete b.bw; else b.bw = true;
-    blk.querySelector('.ph img').classList.toggle('is-monochrome', b.bw === true);
-    op.setAttribute('aria-pressed', b.bw === true);
+    b.bwLevel = (photoTone(b) + 1) % 5;
+    delete b.bw;
+    blk.querySelector('.ph img').style.filter = photoFilter(b);
+    op.textContent = toneLabel(b.bwLevel);
+    op.title = nextToneLabel(b.bwLevel);
     changed();
   } else if (op && b.t === 'img' && b.src && op.dataset.op === 'suggest-bw') {
     if (b.suggestBw === true) { delete b.suggestBw; delete b.bwNote; blk.querySelector('.bw-note')?.remove(); }
@@ -959,11 +994,18 @@ $('#title').addEventListener('paste', (e) => {
 });
 function fillDrawer() {
   $('#cats').innerHTML = Object.entries(GUIDE_CATS).map(([k, v]) => `<button data-cat="${k}" class="${cur.cat === k ? 'on' : ''}">${v}</button>`).join('');
-  $('#excerpt').value = cur.excerpt || ''; $('#date').value = cur.date || today(); $('#author').value = cur.author || '';
-  $('#slug').value = cur.slug || ''; slugHint();
+  $('#excerpt').value = cur.excerpt || ''; $('#coverAlt').value = cur.coverAlt || ''; $('#date').value = cur.date || today(); $('#author').value = cur.author || '';
+  $('#slug').value = cur.slug || ''; slugHint(); renderSearch();
   $('#swPin').classList.toggle('on', !!cur.featured); $('#swPin').setAttribute('aria-checked', !!cur.featured);
 }
 $('#cats').addEventListener('click', (e) => { const k = e.target.dataset.cat; if (!k) return; cur.cat = k; fillDrawer(); renderMeta(); changed(); });
+function renderSearch() {
+  const seo = postSearch(cur);
+  $('#seoTitle').textContent = seo.title || 'Tiêu đề sẽ hiện khi bạn nhập tên bài.';
+  $('#seoDescription').textContent = seo.description || 'Mô tả sẽ lấy từ phần lời của bài.';
+  $('#seoLink').textContent = seo.canonical;
+}
+$('#coverAlt').addEventListener('input', (e) => { cur.coverAlt = e.target.value; changed(); });
 $('#excerpt').addEventListener('input', (e) => { cur.excerpt = e.target.value; changed(); });
 $('#date').addEventListener('input', (e) => { cur.date = e.target.value; changed(); });
 $('#author').addEventListener('input', (e) => { cur.author = e.target.value; renderMeta(); changed(); });
@@ -1019,13 +1061,13 @@ function changed() {
   dirty = true;
   $('#save').classList.add('ing'); $('#save').textContent = 'Đang lưu…';
   clearTimeout(sT); sT = setTimeout(() => { saveLocal(); markSaved(cur && cur._t); }, 450);
-  clearTimeout(rT); rT = setTimeout(refresh, 350); setState(); renderMeta();
+  clearTimeout(rT); rT = setTimeout(refresh, 350); setState(); renderMeta(); renderSearch();
 }
 function setState() { if (!cur) return; const [k, l] = stateOf(cur); const s = $('#state'); s.textContent = l; s.className = 'pill ' + k; }
 function previewHtml() {
   const q = clean(cur); q.slug = q.slug || 'ten-bai';
   const rel = remote.filter((p) => p.status === 'published' && p.id !== cur.id && !p.legacy);
-  return postPage(Object.assign(q, { title: q.title || 'Chưa có tiêu đề' }), { resolve, related: rel, origin: location.origin }).replace('<head>', '<head><base href="' + location.origin + '/">');
+  return postPage(Object.assign(q, { title: q.title || 'Chưa có tiêu đề' }), { resolve, related: rel, origin: location.origin, preview: true }).replace('<head>', '<head><base href="' + location.origin + '/">');
 }
 function refresh() {
   if (!cur || !$('#pv').classList.contains('on')) return;

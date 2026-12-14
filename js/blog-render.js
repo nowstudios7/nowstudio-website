@@ -39,8 +39,10 @@ export function readMinutes(blocks) {
 }
 
 export function excerptOf(blocks) {
-  const b = (blocks || []).find((x) => x.t === 'p') || (blocks || []).find((x) => x.t === 'lead');
-  const t = b ? plain(b).replace(/\s+/g, ' ').trim() : '';
+  const t = (blocks || []).filter((b) => b.t === 'p' || b.t === 'lead')
+    .map((b) => String(b.x || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/(?:\*\*|==|\*)/g, '').replace(/\s+/g, ' ').trim())
+    .filter(Boolean).join(' ');
   return t.length > 170 ? t.slice(0, 167).replace(/\s+\S*$/, '') + '…' : t;
 }
 
@@ -61,9 +63,34 @@ export function smallSrc(src, sz, want) {
   return n ? sizedPath(src, n) : src;
 }
 
+const MONO_CONTRAST = [1, .96, 1, 1.045, 1.09];
+
+export function photoTone(block) {
+  const level = block.bwLevel;
+  return Number.isInteger(level) && level >= 0 && level <= 4 ? level : (block.bw === true ? 2 : 0);
+}
+
+export function photoFilter(block) {
+  const level = photoTone(block);
+  return level ? `grayscale(1) contrast(${MONO_CONTRAST[level]})` : '';
+}
+
+export function photoRows(blocks) {
+  const rows = [];
+  for (const [index, block] of (blocks || []).entries()) {
+    const previous = rows.at(-1);
+    const image = block.t === 'img' && block.src;
+    const item = { block, index };
+    if (image && block.rowJoin === true && previous?.[0].block.t === 'img' &&
+        previous[0].block.src && previous.length < 3) previous.push(item);
+    else rows.push([item]);
+  }
+  return rows;
+}
+
 export function blocksHtml(blocks, resolve) {
   const R = resolve || ((x) => (/^(https?:)?\/\//.test(x) || x[0] === '/' ? x : '/' + x));
-  return (blocks || []).map((b) => {
+  const render = (b, columns) => {
     switch (b.t) {
       case 'lead': return `<p class="lead">${inline(b.x)}</p>`;
       case 'h2': return `<h2>${inline(b.x)}</h2>`;
@@ -71,15 +98,32 @@ export function blocksHtml(blocks, resolve) {
       case 'ul': return `<ul>${(b.items || []).filter(Boolean).map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`;
       case 'quote': return `<blockquote class="pull">${inline(b.x)}</blockquote>`;
       case 'tip': return `<div class="tip-box">${b.title ? `<strong>${inline(b.title)}</strong>` : ''}<p>${inline(b.x)}</p></div>`;
-      case 'img': return b.src ? `<figure class="post-fig${b.r && b.r < 0.9 ? ' tall' : ''}${b.bw === true ? ' is-monochrome' : ''}"><img src="${esc(R(b.src))}"${srcsetAttr(b.src, b.sz, b.w, R, b.r && b.r < 0.9 ? '(max-width: 760px) 80vw, 440px' : '(max-width: 760px) 100vw, 940px')} alt="${esc(b.alt || b.cap || '')}" loading="lazy" decoding="async">${b.cap ? `<figcaption>${inline(b.cap)}</figcaption>` : ''}</figure>` : '';
+      case 'img': {
+        const filter = photoFilter(b);
+        return b.src ? `<figure class="post-fig${b.r && b.r < 0.9 ? ' tall' : ''}"><img${filter ? ` style="filter:${filter}"` : ''} src="${esc(R(b.src))}"${srcsetAttr(b.src, b.sz, b.w, R, columns > 1 ? `(max-width: 760px) ${100 / columns}vw, ${Math.ceil(940 / columns)}px` : b.r && b.r < 0.9 ? '(max-width: 760px) 80vw, 440px' : '(max-width: 760px) 100vw, 940px')} alt="${esc(b.alt || b.cap || '')}" loading="lazy" decoding="async">${b.cap ? `<figcaption>${inline(b.cap)}</figcaption>` : ''}</figure>` : '';
+      }
       default: return b.x ? `<p>${inline(b.x)}</p>` : '';
     }
+  };
+  return photoRows(blocks).map((row) => {
+    const html = row.map(({block}) => render(block, row.length)).join('\n');
+    return row.length > 1 ? `<div class="post-photo-row cols-${row.length}">${html}</div>` : html;
   }).join('\n');
 }
 
 const ARROW = '<svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 4h10M7 1l4 3-4 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export function postUrl(p) { return p.url && p.url !== p.slug + '.html' ? p.url : '/blog/' + p.slug; }
+
+export function postSearch(post, origin = 'https://www.nowstudio.vn') {
+  const headline = String(post.title || '').trim();
+  const slug = post.slug || slugify(headline);
+  return {
+    title: headline ? headline + ' | NOW Wedding Guide' : '',
+    description: String(post.excerpt || '').trim() || excerptOf(post.blocks),
+    canonical: slug ? new URL('/blog/' + encodeURIComponent(slug), origin).href : '',
+  };
+}
 
 /* trang bài hoàn chỉnh. opts: { resolve(src), related:[post], origin } */
 export function postPage(post, opts) {
@@ -88,15 +132,17 @@ export function postPage(post, opts) {
   const origin = opts.origin || 'https://www.nowstudio.vn';
   const cat = CATS[post.cat] || 'Wedding Guide';
   const mins = post.readMin || readMinutes(post.blocks);
-  const desc = post.excerpt || excerptOf(post.blocks);
+  const seo = postSearch(post, origin);
+  const desc = seo.description;
   const cover = post.cover ? R(post.cover) : '';
   const abs = (u) => (/^https?:|^blob:|^data:/.test(u) ? u : origin + (u[0] === '/' ? '' : '/') + u);
   const rel = (opts.related || []).filter((p) => p.slug !== post.slug).slice(0, 3);
   const ld = {
     '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: desc,
     datePublished: post.date, author: { '@type': 'Organization', name: post.author || 'NOW Studio' },
+    articleSection: cat, inLanguage: 'vi',
     publisher: { '@type': 'Organization', name: 'NOW Studio' },
-    mainEntityOfPage: origin + '/blog/' + post.slug
+    mainEntityOfPage: seo.canonical
   };
   if (cover) ld.image = abs(cover);
   return `<!DOCTYPE html>
@@ -104,13 +150,15 @@ export function postPage(post, opts) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(post.title)} | NOW Wedding Guide</title>
+<title>${esc(seo.title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${esc(origin + '/blog/' + post.slug)}">
+${seo.canonical ? `<link rel="canonical" href="${esc(seo.canonical)}">` : ''}
+${opts.preview ? '<meta name="robots" content="noindex,nofollow">' : ''}
 <meta property="og:type" content="article">
 <meta property="og:title" content="${esc(post.title)}">
+${seo.canonical ? `<meta property="og:url" content="${esc(seo.canonical)}">` : ''}
 <meta property="og:description" content="${esc(desc)}">
-${cover ? `<meta property="og:image" content="${esc(abs(cover))}">` : ''}
+${cover ? `<meta property="og:image" content="${esc(abs(cover))}">${post.coverAlt ? `<meta property="og:image:alt" content="${esc(post.coverAlt)}">` : ''}` : ''}
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/sections/blog-post.css">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
@@ -135,14 +183,14 @@ ${cover ? `<meta property="og:image" content="${esc(abs(cover))}">` : ''}
     <span>${esc(post.author || 'NOW Studio')}</span>
   </div>
 </div>
-${cover ? `<div class="post-cover"><div class="cover-img"><img src="${esc(cover)}"${srcsetAttr(post.cover, post.coverSz, post.coverW, R, '(max-width: 1100px) 100vw, 1100px')} alt="${esc(post.title)}" fetchpriority="high"></div></div>` : '<div style="height:24px"></div>'}
+${cover ? `<div class="post-cover"><div class="cover-img"><img src="${esc(cover)}"${srcsetAttr(post.cover, post.coverSz, post.coverW, R, '(max-width: 1100px) 100vw, 1100px')} alt="${esc(post.coverAlt || post.title)}" fetchpriority="high"></div></div>` : '<div style="height:24px"></div>'}
 <article class="post-body">
 ${blocksHtml(post.blocks, R)}
-<p>Tìm hiểu thêm về <a href="/chup-anh-pre-wedding">chụp Pre-Wedding</a> và <a href="/phong-su-cuoi">phóng sự cưới</a> tại NOW.</p>
+<p class="post-services"><a href="/chup-anh-pre-wedding">Chụp ảnh hai bạn trước ngày cưới</a><a href="/phong-su-cuoi">Chụp phóng sự trong ngày cưới</a></p>
 </article>
 <div class="post-cta"><div>
   <b>Lưu giữ món quà của hiện tại</b>
-  <p>Hai bạn đang nghĩ đến bộ ảnh cưới? Nhắn NOW Studio, tụi mình tư vấn thoải mái, không áp lực.</p>
+  <p>Hai bạn đã có ngày cưới chưa? Nhắn tụi mình ngày dự kiến để cùng xem lịch nha.</p>
   <a href="/#contact">Đặt lịch tư vấn</a>
 </div></div>
 <div class="post-author">

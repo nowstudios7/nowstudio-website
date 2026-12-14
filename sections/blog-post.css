@@ -253,3 +253,11 @@ mark.hl{color:inherit;background-color:transparent;padding:0 .12em;margin:0 -.12
   .post-fig figcaption{padding:0 22px}
 }
 @media (prefers-reduced-motion:reduce){.js-rv .post-fig,.js-rv .post-body h2,.js-rv blockquote.pull{opacity:1;transform:none;transition:none}}
+
+.post-photo-row{display:grid;gap:clamp(5px,1.5vw,16px);align-items:start;margin:40px 0}
+.post-photo-row.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.post-photo-row.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.post-photo-row .post-fig{min-width:0;margin:0}
+.post-photo-row .post-fig figcaption{padding-inline:0}
+.post-services{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:2.4rem}
+@media(min-width:1100px){.post-photo-row{margin-inline:-110px}}
