@@ -93,12 +93,9 @@
       },
       {
         "_id": "img-esz168m",
-        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046757/IMG_1746.jpg",
-        "alt": "Ảnh cưới NOW Studio",
-        "focus": "center 26%",
-        "width": 4476,
-        "height": 3158,
-        "srcset": null
+        "url": "/assets/stock/den-trang-dat-tay.webp",
+        "alt": "Cô dâu chú rể dắt tay nhau, ảnh đen trắng",
+        "focus": "center 26%"
       },
       {
         "_id": "img-4g8bq3m",
@@ -130,5 +127,5 @@
   },
   "status": "published",
   "_rev": "2026-10-20T11:34:36.847Z",
-  "updatedAt": "2026-12-14T10:54:21.422Z"
+  "updatedAt": "2026-12-14T10:54:50.618Z"
 }
