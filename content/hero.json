@@ -75,12 +75,9 @@
       },
       {
         "_id": "img-w4uhfzb",
-        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046756/IMG_0335.jpg",
-        "alt": "Ảnh cưới NOW Studio",
-        "focus": "center 26%",
-        "width": 4410,
-        "height": 3112,
-        "srcset": null
+        "url": "https://www.nowstudio.vn/media/blog/anh-giphdy.webp",
+        "alt": "Ngày cưới, mẹ cài quai giày cho con",
+        "focus": "center 26%"
       },
       {
         "_id": "img-ecqh105",
@@ -93,12 +90,9 @@
       },
       {
         "_id": "img-6o012fe",
-        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046755/DSCF6716.jpg",
-        "alt": "Ảnh cưới NOW Studio",
-        "focus": "center",
-        "width": 2366,
-        "height": 3353,
-        "srcset": null
+        "url": "https://www.nowstudio.vn/media/blog/anh-1s1wxc.webp",
+        "alt": "Ngày cưới, mẹ cài quai giày cho con",
+        "focus": "center"
       },
       {
         "_id": "img-esz168m",
@@ -139,5 +133,5 @@
   },
   "status": "published",
   "_rev": "2026-10-20T11:34:36.847Z",
-  "updatedAt": "2026-12-14T10:51:43.000Z"
+  "updatedAt": "2026-12-14T10:52:57.842Z"
 }
