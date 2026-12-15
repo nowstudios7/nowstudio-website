@@ -33,27 +33,21 @@
     "slides": [
       {
         "_id": "img-g88en89",
-        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046755/DSC01186-Evoto.jpg",
-        "alt": "Chân dung cô dâu ngoài trời",
+        "url": "/media/photos/doi-ban-cong-pho-co.webp",
+        "alt": "Cặp đôi đứng trước quán cà phê cổ, tay cầm bó hoa",
         "focus": "center"
       },
       {
         "_id": "img-z6qaec1",
-        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046754/494196593_4092484617651282_1969764344332102598_n.jpg",
-        "alt": "Ảnh cưới NOW Studio",
-        "focus": "center",
-        "width": 1115,
-        "height": 1580,
-        "srcset": null
+        "url": "/media/photos/co-dau-voan-ren.webp",
+        "alt": "Cô dâu ngồi bên cửa sổ, voan ren phủ vai",
+        "focus": "center"
       },
       {
         "_id": "img-wqm3lcg",
-        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046758/J84A9983_20221212054153pm.jpg",
-        "alt": "Ảnh cưới NOW Studio",
-        "focus": "center 26%",
-        "width": 2184,
-        "height": 3096,
-        "srcset": null
+        "url": "/media/photos/chong-chong-ho-phan-chieu.webp",
+        "alt": "Cặp đôi trong vọng đình bên hồ nước, cây bách phản chiếu",
+        "focus": "center 26%"
       },
       {
         "_id": "img-ajtepda",
@@ -72,23 +66,20 @@
       },
       {
         "_id": "img-w4uhfzb",
-        "url": "https://www.nowstudio.vn/media/blog/anh-giphdy.webp",
-        "alt": "Ngày cưới, mẹ cài quai giày cho con",
+        "url": "/media/photos/bo-hoa-cuoi-nen-toi.webp",
+        "alt": "Bó hoa cưới trắng và vàng trên nền tối",
         "focus": "center 26%"
       },
       {
         "_id": "img-ecqh105",
-        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046756/IMG_0165_Original.jpg",
-        "alt": "Ảnh cưới NOW Studio",
-        "focus": "center 26%",
-        "width": 3228,
-        "height": 4575,
-        "srcset": null
+        "url": "/media/photos/chong-chong-ho-phan-chieu.webp",
+        "alt": "Cặp đôi trong vọng đình bên hồ nước, cây bách phản chiếu",
+        "focus": "center 26%"
       },
       {
         "_id": "img-6o012fe",
-        "url": "https://www.nowstudio.vn/media/blog/anh-1s1wxc.webp",
-        "alt": "Ngày cưới, mẹ cài quai giày cho con",
+        "url": "/media/photos/ao-dai-do-truoc-cong-chua.webp",
+        "alt": "Cặp đôi mặc áo đỏ truyền thống trước cổng chùa",
         "focus": "center"
       },
       {
@@ -127,5 +118,5 @@
   },
   "status": "published",
   "_rev": "2026-10-20T11:34:36.847Z",
-  "updatedAt": "2026-12-14T10:54:50.618Z"
+  "updatedAt": "2026-12-15T15:47:36.630Z"
 }
