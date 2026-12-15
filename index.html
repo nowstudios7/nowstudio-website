@@ -11,7 +11,18 @@
 <meta property="og:title" content="NOW Studio · Ảnh cưới tự nhiên">
 <meta property="og:description" content="Lưu giữ món quà của hiện tại. NOW nhận chụp ảnh cưới tại Tây Ninh và Sóc Trăng.">
 <meta property="og:image" content="https://www.nowstudio.vn/assets/now/hero-bridge-1400.webp">
-<script type="application/ld+json">{"@context":"https://schema.org","@id":"https://www.nowstudio.vn/#studio","@type":"Organization","name":"NOW Studio","url":"https://www.nowstudio.vn/","telephone":"+84969927875","areaServed":["Tây Ninh","Sóc Trăng"]}</script>
+<meta property="og:image:alt" content="Cô dâu chú rể vui mừng trên cầu ở Tây Ninh">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chụp ảnh cưới tại Tây Ninh và Sóc Trăng | NOW Studio">
+<meta name="twitter:description" content="NOW Studio chụp ảnh Pre-Wedding và phóng sự cưới tự nhiên tại Tây Ninh, Sóc Trăng.">
+<meta name="twitter:image" content="https://www.nowstudio.vn/assets/now/hero-bridge-1400.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"LocalBusiness","@id":"https://www.nowstudio.vn/#studio","name":"NOW Studio - Wedding & Bridal","url":"https://www.nowstudio.vn/","telephone":"+84969927875","email":"nowstudios7@gmail.com","image":"https://www.nowstudio.vn/assets/now/hero-bridge-1400.webp","priceRange":"$$","address":{"@type":"PostalAddress","streetAddress":"Ấp Thành Đông","addressLocality":"Xã Đông Thành","addressRegion":"Tây Ninh","addressCountry":"VN"},"areaServed":["Tây Ninh","Sóc Trăng"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"18:00"}],"sameAs":["https://www.nowstudio.vn/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Dịch vụ cưới","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Chụp ảnh Pre-Wedding"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Chụp phóng sự cưới"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Trang điểm cô dâu"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Váy cưới và veston"}}]}},
+  {"@type":"WebSite","@id":"https://www.nowstudio.vn/#website","url":"https://www.nowstudio.vn/","name":"NOW Studio","inLanguage":"vi-VN","publisher":{"@id":"https://www.nowstudio.vn/#studio"}}
+]}
+</script>
 <meta name="theme-color" content="#0F0E0D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -660,6 +671,21 @@ window.Guide&&window.Guide.ready(function(G){
 <script src="sections/proofs.js?v=20261211n"></script>
 <script src="js/nowcms.schema.js?v=20261211n"></script>
 <script src="js/nowcms.js?v=20261213c"></script>
+<script>
+/* Bảo đảm ảnh nội dung được Google và trình đọc màn hình nhận diện kể cả khi dữ liệu CMS cũ thiếu alt. */
+(function () {
+  function fillAlt() {
+    document.querySelectorAll('img[src]:not([src^="data:"])').forEach(function (im) {
+      if (im.alt) return;
+      var src = im.currentSrc || im.src || '', name = src.split('/').pop().split('?')[0].replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ').trim();
+      im.alt = name ? ('Ảnh cưới NOW Studio — ' + name) : 'Ảnh cưới NOW Studio';
+    });
+  }
+  fillAlt();
+  window.addEventListener('load', fillAlt, { once: true });
+  new MutationObserver(fillAlt).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 <script src="js/now-hl.js?v=20261211n" defer></script>
 <script>/* Chế độ sửa trực tiếp: chỉ nạp khi địa chỉ có ?sua (mở bằng /sua) */
 if (/[?&]sua(=|&|$)/.test(location.search)) { var se = document.createElement('script'); se.src = 'js/now-editor.js?v=20261214h'; se.defer = true; document.body.appendChild(se); }</script>

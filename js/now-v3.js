@@ -693,7 +693,7 @@
           '<span class="gl-cat">' + G.esc(c.name) + '</span>' +
           '<span class="gl-main"><span class="gl-t">' + G.esc(a.title) + '</span><span class="gl-x">' + G.esc(a.excerpt) + '</span></span>' +
           '<span class="gl-meta">' + (a.readingTime ? G.esc(a.readingTime) + ' phút đọc' : G.esc(G.fmtDate(a.publishedAt))) + '</span>' +
-          '<span class="gl-thumb"><img loading="lazy" decoding="async" alt="" src="' + G.esc(G.sized(url, 300)) + '"></span>' +
+          '<span class="gl-thumb"><img loading="lazy" decoding="async" alt="' + G.esc(a.title || 'Bài viết Wedding Guide NOW Studio') + '" src="' + G.esc(G.sized(url, 300)) + '"></span>' +
           '</a></li>';
       }).join('') : '<li class="gl-empty">Chưa có bài nào trong chủ đề này.</li>';
       glRows = $$('.gl-row', glList); glOn = -1; glY = -1;

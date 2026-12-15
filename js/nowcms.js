@@ -66,7 +66,7 @@
   window.NOWMedia = { sized: sized, srcset: srcsetOf, isMedia: function (u) { return MEDIA_RE.test(String(u || '')); } };
 
   function imgAttrs(im) {
-    var a = 'src="' + esc(im.url) + '" alt="' + esc(im.alt) + '"';
+    var a = 'src="' + esc(im.url) + '" alt="' + esc(im.alt || 'Ảnh cưới NOW Studio') + '"';
     if (im.srcset) a += ' srcset="' + esc([].concat(im.srcset).join(', ')) + '"';
     if (im.width && im.height) a += ' width="' + im.width + '" height="' + im.height + '"';
     if (im.focus) a += ' style="object-position:' + esc(im.focus) + '"';
@@ -128,7 +128,7 @@
     image: function (el, v) {
       var im = normalizeImage(v);
       if (!im.url || el.tagName !== 'IMG') return;
-      if (im.alt) el.alt = im.alt;
+      el.alt = im.alt || el.alt || 'Ảnh cưới NOW Studio';
       if (el.getAttribute('src') === im.url && !el.hasAttribute('data-cms-touched')) return;   // giống HTML tĩnh → giữ nguyên (trừ khi chế độ sửa vừa đổi ảnh này)
       var pic = el.parentNode && el.parentNode.tagName === 'PICTURE' ? el.parentNode : null;
       if (pic) [].slice.call(pic.querySelectorAll('source')).forEach(function (s) { s.remove(); });
