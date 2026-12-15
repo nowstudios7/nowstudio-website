@@ -45,8 +45,8 @@
       },
       {
         "_id": "img-wqm3lcg",
-        "url": "/media/photos/chong-chong-ho-phan-chieu.webp",
-        "alt": "Cặp đôi trong vọng đình bên hồ nước, cây bách phản chiếu",
+        "url": "https://res.cloudinary.com/wzaqnoaz/image/upload/v1789046757/IMG_2265.jpg",
+        "alt": "Bó hoa cưới và chi tiết váy",
         "focus": "center 26%"
       },
       {
@@ -118,5 +118,5 @@
   },
   "status": "published",
   "_rev": "2026-10-20T11:34:36.847Z",
-  "updatedAt": "2026-12-15T15:47:36.630Z"
+  "updatedAt": "2026-12-15T15:49:32.667Z"
 }
