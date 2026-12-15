@@ -45,6 +45,9 @@
 
 /* ══════════ 2 · EDITORIAL STORIES — 3 cột art-directed ══════════ */
 #editorial{background:var(--bg);padding:140px 60px 150px}
+#editorial.merged-story{padding-top:42px}
+#editorial.merged-story .e-head{display:none}
+#editorial.merged-story .e-foot{margin-top:42px}
 #editorial .e-inner{max-width:1180px;margin:0 auto}
 /* intro: headline trái · philosophy phải, canh phải như reference */
 #editorial .e-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start;margin-bottom:92px}
@@ -101,6 +104,7 @@
   #featured{padding:104px 40px 110px}
   .f-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   #editorial{padding:112px 40px 120px}
+  #editorial.merged-story{padding-top:28px}
   #editorial .e-head{grid-template-columns:1fr;gap:24px;margin-bottom:60px}
   #editorial .e-philosophy{text-align:left;margin-left:0}
   .e-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -127,6 +131,7 @@
   #featured .g-more,#editorial .g-more{min-height:48px;align-items:center;font-size:11.5px}
 
   #editorial{padding:82px 20px 90px}
+  #editorial.merged-story{padding-top:20px}
   #editorial .e-head{margin-bottom:44px}
   #editorial .g-head{font-size:22px;line-height:1.36}
   #editorial .e-philosophy{font-size:16px;max-width:none}

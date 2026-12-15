@@ -60,7 +60,7 @@
     featured: {
       label: 'Our Work',
       heading: 'Những khoảnh khắc đáng giữ lại.',
-      description: 'Những khoảnh khắc thật, được ghi lại theo cách tự nhiên nhất.',
+      description: 'Ảnh cưới tự nhiên, không dàn dựng, không diễn — từ một ánh nhìn, cái nắm tay đến lúc mẹ sửa tóc cho con. Cứ vui với ngày cưới theo cách của mình; NOW sẽ giữ lại câu chuyện ấy.',
       cta: { label: 'Xem tiếp phần kể chuyện', href: '#editorial' },
       recommendedCount: 9,
       images: [
