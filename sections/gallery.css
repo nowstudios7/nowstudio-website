@@ -83,6 +83,10 @@
 #editorial .e-foot .e-cta svg{transition:transform .25s}
 #editorial .e-foot .e-cta:hover svg{transform:translateX(4px)}
 
+/* Hai mạch kể ảnh đã gộp: phần editorial tiếp nối trực tiếp gallery phía trên. */
+#editorial.merged-story .e-head{display:none}
+#editorial.merged-story{padding-top:42px}
+
 /* ══════════ lightbox ══════════ */
 #glb{position:fixed;inset:0;z-index:800;display:none;background:rgba(14,12,10,.97);align-items:center;justify-content:center}
 #glb.open{display:flex}
