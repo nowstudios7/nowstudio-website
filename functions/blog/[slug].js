@@ -14,6 +14,10 @@ export async function onRequestGet(context) {
   } catch (e) { /* không đọc được thì coi như chưa có bài */ }
   const live = posts.filter((p) => p.status === 'published');
   const post = live.find((p) => p.slug === slug && !p.legacy);
+  if (slug === 'ngay-cuoi-me-cai-quai-giay-cho-con') {
+    const replacement = live.find(p => p.slug === 'ngay-cuoi-cu-nhin-nhau-la-cuoi' && !p.legacy);
+    if (replacement) return Response.redirect(new URL('/blog/' + replacement.slug, origin), 301);
+  }
   if (!post) return next();
   const related = live.sort((a, b) => String(b.date).localeCompare(String(a.date)));
   return new Response(postPage(post, { origin, related }), {

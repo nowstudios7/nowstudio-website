@@ -1,0 +1,6 @@
+.article-share{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:14px 0 22px;font:500 14px/1.25 system-ui,sans-serif}
+.article-share button,.article-share a{min-height:40px;padding:9px 14px;border:1px solid #d4c9bb;border-radius:999px;background:#fff;color:#332a22;text-decoration:none;font:inherit;cursor:pointer}
+.article-share a{display:inline-flex;align-items:center}
+.article-share-options:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.article-share input{font:inherit;max-width:100%;padding:6px}
+.article-share :focus-visible{outline:2px solid #795b3a;outline-offset:3px}

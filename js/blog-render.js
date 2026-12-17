@@ -88,7 +88,7 @@ export function photoRows(blocks) {
   return rows;
 }
 
-export function blocksHtml(blocks, resolve) {
+export function blocksHtml(blocks, resolve, steadyPhotos = false) {
   const R = resolve || ((x) => (/^(https?:)?\/\//.test(x) || x[0] === '/' ? x : '/' + x));
   const render = (b, columns) => {
     switch (b.t) {
@@ -100,7 +100,17 @@ export function blocksHtml(blocks, resolve) {
       case 'tip': return `<div class="tip-box">${b.title ? `<strong>${inline(b.title)}</strong>` : ''}<p>${inline(b.x)}</p></div>`;
       case 'img': {
         const filter = photoFilter(b);
-        return b.src ? `<figure class="post-fig${b.r && b.r < 0.9 ? ' tall' : ''}"><img${filter ? ` style="filter:${filter}"` : ''} src="${esc(R(b.src))}"${srcsetAttr(b.src, b.sz, b.w, R, columns > 1 ? `(max-width: 760px) ${100 / columns}vw, ${Math.ceil(940 / columns)}px` : b.r && b.r < 0.9 ? '(max-width: 760px) 80vw, 440px' : '(max-width: 760px) 100vw, 940px')} alt="${esc(b.alt || b.cap || '')}" loading="lazy" decoding="async">${b.cap ? `<figcaption>${inline(b.cap)}</figcaption>` : ''}</figure>` : '';
+        const width = Number(b.w);
+        const ratio = Number(b.r);
+        const knownSize = steadyPhotos && Number.isInteger(width) && width > 0 && Number.isFinite(ratio) && ratio > 0;
+        const dimensions = knownSize ? ` width="${width}" height="${Math.max(1, Math.round(width / ratio))}"` : '';
+        const tall = ratio > 0 && ratio < 0.9;
+        const sizes = steadyPhotos
+          ? columns > 1
+            ? `(max-width: 760px) calc((100vw - 44px - ${columns - 1} * clamp(5px, 1.5vw, 16px)) / ${columns}), (max-width: 1099px) ${Math.ceil((680 - (columns - 1) * 16) / columns)}px, ${Math.min(tall ? 440 : Infinity, Math.ceil((900 - (columns - 1) * 16) / columns))}px`
+            : tall ? '(max-width: 484px) calc(100vw - 44px), 440px' : '(max-width: 760px) 100vw, (max-width: 1099px) 680px, 900px'
+          : columns > 1 ? `(max-width: 760px) ${100 / columns}vw, ${Math.ceil(940 / columns)}px` : tall ? '(max-width: 760px) 80vw, 440px' : '(max-width: 760px) 100vw, 940px';
+        return b.src ? `<figure class="post-fig${tall ? ' tall' : ''}${steadyPhotos ? ' on' : ''}"><img${filter ? ` style="filter:${filter}"` : ''} src="${esc(R(b.src))}"${srcsetAttr(b.src, b.sz, b.w, R, sizes)}${dimensions} alt="${esc(b.alt || b.cap || '')}" loading="lazy" decoding="async">${b.cap ? `<figcaption>${inline(b.cap)}</figcaption>` : ''}</figure>` : '';
       }
       default: return b.x ? `<p>${inline(b.x)}</p>` : '';
     }
@@ -145,6 +155,7 @@ export function postPage(post, opts) {
     mainEntityOfPage: seo.canonical
   };
   if (cover) ld.image = abs(cover);
+  const steadyPhotos = post.slug === "ngay-cuoi-cu-nhin-nhau-la-cuoi";
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -185,7 +196,7 @@ ${cover ? `<meta property="og:image" content="${esc(abs(cover))}">${post.coverAl
 </div>
 ${cover ? `<div class="post-cover"><div class="cover-img"><img src="${esc(cover)}"${srcsetAttr(post.cover, post.coverSz, post.coverW, R, '(max-width: 1100px) 100vw, 1100px')} alt="${esc(post.coverAlt || post.title)}" fetchpriority="high"></div></div>` : '<div style="height:24px"></div>'}
 <article class="post-body">
-${blocksHtml(post.blocks, R)}
+${blocksHtml(post.blocks, R, steadyPhotos)}
 <p class="post-services"><a href="/chup-anh-pre-wedding">Chụp ảnh hai bạn trước ngày cưới</a><a href="/phong-su-cuoi">Chụp phóng sự trong ngày cưới</a></p>
 </article>
 <div class="post-cta"><div>
@@ -208,13 +219,14 @@ ${rel.map((p) => `<a class="related-card" href="${esc(postUrl(p))}"><div class="
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function prog(){var r=art.getBoundingClientRect(),h=r.height-innerHeight*.6,v=Math.min(1,Math.max(0,(-r.top+innerHeight*.2)/h));bar.style.transform='scaleX('+v+')'}
   addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
-  var els=[].slice.call(document.querySelectorAll('.post-body mark.hl,.post-body .post-fig,.post-body h2,.post-body blockquote.pull'));
+  var els=[].slice.call(document.querySelectorAll('.post-body mark.hl,.post-body .post-fig:not(.on),.post-body h2,.post-body blockquote.pull'));
   if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
   document.documentElement.classList.add('js-rv');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px',threshold:.15});
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
+<script defer src="/js/article-share.js"></script>
 </body>
 </html>`;
 }
