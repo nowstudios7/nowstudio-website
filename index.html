@@ -45,10 +45,9 @@
   try { sessionStorage.setItem('nowHero', i); } catch (e) {}
   var h = L[i], d = document.documentElement; d.setAttribute('data-hero', h.s);
   window.NOW_HERO = h;
-  var P = 'assets/now/hero-' + h.s + '-', ln = function (u, m) { var l = document.createElement('link'); l.rel = 'preload'; l.fetchPriority = 'high'; l.as = 'image'; l.href = P + u + '.webp'; l.media = m; document.head.appendChild(l); };
-  ln('m2', '(max-aspect-ratio: 4/5) and (min-resolution: 1.4dppx)'); ln('m', '(max-aspect-ratio: 4/5) and (max-resolution: 1.39dppx)');
-  ln('2800', '(min-aspect-ratio: 4/5) and (min-resolution: 1.4dppx)'); ln('1400', '(min-aspect-ratio: 4/5) and (max-width: 1500px) and (max-resolution: 1.39dppx)');
-  ln('2000', '(min-aspect-ratio: 4/5) and (min-width: 1501px) and (max-resolution: 1.39dppx)');
+  var P = 'assets/now/hero-' + h.s + '-', mobile = matchMedia('(max-aspect-ratio: 4/5)').matches, hi = (window.devicePixelRatio || 1) >= 1.4;
+  var u = mobile ? (hi ? 'm2' : 'm') : (hi ? '2800' : (innerWidth > 1500 ? '2000' : '1400'));
+  var l = document.createElement('link'); l.rel = 'preload'; l.fetchPriority = 'high'; l.as = 'image'; l.href = P + u + '.webp'; document.head.appendChild(l);
 })();
 </script>
 <link rel="stylesheet" href="sections/scrollcraft.css?v=20261211n">
