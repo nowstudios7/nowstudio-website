@@ -290,6 +290,26 @@
 }
 
 @media (max-width: 860px) {
+  /* A natural flow block on touch-sized layouts; Safari’s browser bars
+     can resize the viewport during a swipe. Keep the cover geometry fixed. */
+  #album-dai-dien {
+    --album-p: 1;
+    height: auto !important;
+    min-height: 0;
+  }
+  #album-dai-dien .now-album__stage {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+  }
+  #album-dai-dien .now-album__inner { min-height: 0; }
+  #album-dai-dien :is(.now-album__frame, .now-album__frame-layer, .now-album__photo img, .now-album__copy, .now-album__frame-note),
+  #album-dai-dien .now-album__frame::before {
+    transform: none;
+    will-change: auto;
+  }
+  #album-dai-dien .now-album__progress { display: none; }
   .now-album__inner {
     width: min(100% - 40px, 620px);
     padding-block: 70px 48px;
@@ -316,6 +336,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .now-album { --album-p: 1; }
   .now-album__frame,
   .now-album__frame-layer,
   .now-album__frame-layer--back,

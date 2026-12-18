@@ -1392,3 +1392,6 @@ html[data-hero="dark"] { --sh-a: .45; --sh-b: .2; --sh-c: .04; --sh-d: .5; }    
 
 #hero:not(.sc-act--pinned) {height:320vh}
 #hero .hb-stage:not(.sc-stage){position:sticky;top:0;height:100svh;overflow:clip}
+
+/* Keep service destinations; suppress the duplicate shortcut row. */
+#services .svc-paths[hidden] { display: none !important; }
