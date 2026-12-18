@@ -3,6 +3,7 @@
     {
       "id": "pq9m2wkwd",
       "slug": "ngay-cuoi-cu-nhin-nhau-la-cuoi",
+      "photoLayout": "masonry3",
       "title": "Ngày cưới, cứ nhìn nhau là cười",
       "cat": "wedding-day",
       "date": "2026-12-14",
@@ -173,7 +174,7 @@
         },
         {
           "t": "img",
-          "src": "media/blog/magimir-17-12-15.webp",
+          "src": "media/blog/magimir-18-12-15-img-6148.webp",
           "sz": [
             480,
             900
@@ -196,7 +197,7 @@
         },
         {
           "t": "img",
-          "src": "media/blog/magimir-17-12-17.webp",
+          "src": "media/blog/magimir-18-12-17-img-6703.webp",
           "sz": [
             480,
             900
@@ -230,24 +231,24 @@
         },
         {
           "t": "img",
-          "src": "media/blog/magimir-17-12-20.webp",
+          "src": "media/blog/magimir-18-12-20-img-6622.webp",
           "sz": [
             480,
             900
           ],
           "w": 1440,
-          "r": 1.499870566916904,
+          "r": 1.5,
           "alt": "Ảnh cưới 20"
         },
         {
           "t": "img",
-          "src": "media/blog/magimir-17-12-21.webp",
+          "src": "media/blog/magimir-18-12-21-img-6678.webp",
           "sz": [
             480,
             900
           ],
           "w": 1440,
-          "r": 0.6667838312829526,
+          "r": 0.6666666666666666,
           "alt": "Ảnh cưới 21",
           "rowJoin": true
         },
@@ -264,7 +265,7 @@
         },
         {
           "t": "img",
-          "src": "media/blog/magimir-17-12-23.webp",
+          "src": "media/blog/magimir-18-12-23-img-5204.webp",
           "sz": [
             480,
             900
@@ -354,7 +355,7 @@
         },
         {
           "t": "img",
-          "src": "media/blog/magimir-17-12-31.webp",
+          "src": "media/blog/magimir-18-12-31-img-7133.webp",
           "sz": [
             480,
             900
@@ -376,7 +377,7 @@
         },
         {
           "t": "img",
-          "src": "media/blog/magimir-17-12-33.webp",
+          "src": "media/blog/magimir-18-12-33-img-7203.webp",
           "sz": [
             480,
             900
@@ -455,7 +456,7 @@
         },
         {
           "t": "img",
-          "src": "media/blog/magimir-17-12-40.webp",
+          "src": "media/blog/magimir-18-12-40-img-5446.webp",
           "sz": [
             480,
             900
@@ -522,13 +523,13 @@
         },
         {
           "t": "img",
-          "src": "media/blog/magimir-17-12-46.webp",
+          "src": "media/blog/magimir-18-12-46-img-7385.webp",
           "sz": [
             480,
             900
           ],
           "w": 1440,
-          "r": 1.5,
+          "r": 1.294921875,
           "alt": "Ảnh cưới 46"
         },
         {
@@ -691,13 +692,13 @@
         },
         {
           "t": "img",
-          "src": "media/blog/magimir-17-12-61.webp",
+          "src": "media/blog/magimir-18-12-61-img-7590.webp",
           "sz": [
             480,
             900
           ],
           "w": 1440,
-          "r": 1.41725,
+          "r": 1.4169741697416973,
           "alt": "Ảnh cưới 61"
         }
       ],

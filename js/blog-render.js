@@ -88,7 +88,7 @@ export function photoRows(blocks) {
   return rows;
 }
 
-export function blocksHtml(blocks, resolve, steadyPhotos = false) {
+export function blocksHtml(blocks, resolve, steadyPhotos = false, photoLayout = '') {
   const R = resolve || ((x) => (/^(https?:)?\/\//.test(x) || x[0] === '/' ? x : '/' + x));
   const render = (b, columns) => {
     switch (b.t) {
@@ -105,7 +105,9 @@ export function blocksHtml(blocks, resolve, steadyPhotos = false) {
         const knownSize = steadyPhotos && Number.isInteger(width) && width > 0 && Number.isFinite(ratio) && ratio > 0;
         const dimensions = knownSize ? ` width="${width}" height="${Math.max(1, Math.round(width / ratio))}"` : '';
         const tall = ratio > 0 && ratio < 0.9;
-        const sizes = steadyPhotos
+        const sizes = photoLayout === 'masonry3' && columns > 1
+          ? '(max-width: 500px) calc(100vw - 32px), (max-width: 760px) calc((100vw - 40px) / 2), (max-width: 1840px) calc((100vw - 108px) / 3), 587px'
+          : steadyPhotos
           ? columns > 1
             ? `(max-width: 760px) calc((100vw - 44px - ${columns - 1} * clamp(5px, 1.5vw, 16px)) / ${columns}), (max-width: 1099px) ${Math.ceil((680 - (columns - 1) * 16) / columns)}px, ${Math.min(tall ? 440 : Infinity, Math.ceil((900 - (columns - 1) * 16) / columns))}px`
             : tall ? '(max-width: 484px) calc(100vw - 44px), 440px' : '(max-width: 760px) 100vw, (max-width: 1099px) 680px, 900px'
@@ -115,6 +117,20 @@ export function blocksHtml(blocks, resolve, steadyPhotos = false) {
       default: return b.x ? `<p>${inline(b.x)}</p>` : '';
     }
   };
+  if (photoLayout === 'masonry3') {
+    const parts = [];
+    let photos = [];
+    const flush = () => {
+      if (photos.length) parts.push(`<div class="post-masonry">${photos.join('\n')}</div>`);
+      photos = [];
+    };
+    for (const block of blocks || []) {
+      if (block.t === 'img' && block.src) photos.push(render(block, 3));
+      else { flush(); parts.push(render(block, 1)); }
+    }
+    flush();
+    return parts.join('\n');
+  }
   return photoRows(blocks).map((row) => {
     const html = row.map(({block}) => render(block, row.length)).join('\n');
     return row.length > 1 ? `<div class="post-photo-row cols-${row.length}">${html}</div>` : html;
@@ -156,6 +172,7 @@ export function postPage(post, opts) {
   };
   if (cover) ld.image = abs(cover);
   const steadyPhotos = post.slug === "ngay-cuoi-cu-nhin-nhau-la-cuoi";
+  const masonry = steadyPhotos && post.photoLayout === 'masonry3';
   return `<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -195,8 +212,8 @@ ${cover ? `<meta property="og:image" content="${esc(abs(cover))}">${post.coverAl
   </div>
 </div>
 ${cover ? `<div class="post-cover"><div class="cover-img"><img src="${esc(cover)}"${srcsetAttr(post.cover, post.coverSz, post.coverW, R, '(max-width: 1100px) 100vw, 1100px')} alt="${esc(post.coverAlt || post.title)}" fetchpriority="high"></div></div>` : '<div style="height:24px"></div>'}
-<article class="post-body">
-${blocksHtml(post.blocks, R, steadyPhotos)}
+<article class="post-body${masonry ? ' masonry-article' : ''}">
+${blocksHtml(post.blocks, R, steadyPhotos, masonry ? 'masonry3' : '')}
 <p class="post-services"><a href="/chup-anh-pre-wedding">Chụp ảnh hai bạn trước ngày cưới</a><a href="/phong-su-cuoi">Chụp phóng sự trong ngày cưới</a></p>
 </article>
 <div class="post-cta"><div>
@@ -215,6 +232,31 @@ ${rel.map((p) => `<a class="related-card" href="${esc(postUrl(p))}"><div class="
 <div class="read-bar" aria-hidden="true"><i></i></div>
 <script>
 (function(){
+  var galleries=[].slice.call(document.querySelectorAll('.post-masonry'));
+  galleries.forEach(function(gallery){
+    var lastWidth=0;
+    function layout(){
+      var width=gallery.clientWidth;
+      if(!width)return;
+      var count=width<=500?1:width<=760?2:3;
+      var gap=width<=760?8:14;
+      var tile=(width-gap*(count-1))/count;
+      var heights=Array(count).fill(0);
+      gallery.style.setProperty('--tile-width',tile+'px');
+      gallery.classList.add('is-laid-out');
+      [].forEach.call(gallery.children,function(figure){
+        var column=heights.indexOf(Math.min.apply(null,heights));
+        figure.style.left=(column*(tile+gap))+'px';
+        figure.style.top=heights[column]+'px';
+        heights[column]+=figure.getBoundingClientRect().height+gap;
+      });
+      gallery.style.height=(Math.max.apply(null,heights)-gap)+'px';
+      lastWidth=width;
+    }
+    if('ResizeObserver' in window)new ResizeObserver(function(){if(gallery.clientWidth!==lastWidth)layout()}).observe(gallery);
+    else addEventListener('resize',layout);
+    layout();
+  });
   var bar=document.querySelector('.read-bar i'),art=document.querySelector('.post-body');
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function prog(){var r=art.getBoundingClientRect(),h=r.height-innerHeight*.6,v=Math.min(1,Math.max(0,(-r.top+innerHeight*.2)/h));bar.style.transform='scaleX('+v+')'}
