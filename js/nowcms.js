@@ -131,6 +131,9 @@
       el.alt = im.alt || el.alt || 'Ảnh cưới NOW Studio';
       if (el.getAttribute('src') === im.url && !el.hasAttribute('data-cms-touched')) return;   // giống HTML tĩnh → giữ nguyên (trừ khi chế độ sửa vừa đổi ảnh này)
       var pic = el.parentNode && el.parentNode.tagName === 'PICTURE' ? el.parentNode : null;
+      // Keep authored responsive sources while the unchanged image is deferred.
+      if (pic && el.getAttribute('data-later') === im.url && !el.hasAttribute('data-cms-touched') &&
+          pic.querySelector('source[data-later-srcset]')) return;
       if (pic) [].slice.call(pic.querySelectorAll('source')).forEach(function (s) { s.remove(); });
       var set = srcsetOf(im.url);
       if (set) { if (!el.hasAttribute('data-later')) el.srcset = set; el.sizes = el.getAttribute('data-cms-sizes') || '100vw'; } else el.removeAttribute('srcset');

@@ -1024,10 +1024,14 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 (function () {
   function show(section) {
     section.querySelectorAll('img[data-later]').forEach(function (img) {
+      var deferredSource = img.parentElement && img.parentElement.querySelector('source[data-later-srcset]');
+      var fallback = /(?:^|\/)assets\/now\/hero-wall-bg\.webp(?:[?#]|$)/.test(img.dataset.later || '');
       if (!img.hasAttribute('src')) {
+        if (deferredSource && fallback && !img.dataset.laterSet) deferredSource.srcset = deferredSource.dataset.laterSrcset;
         if (img.dataset.laterSet) img.srcset=img.dataset.laterSet;
         img.src=img.dataset.later;
       }
+      if (deferredSource) deferredSource.removeAttribute('data-later-srcset');
       img.removeAttribute('data-later');
       img.removeAttribute('data-later-set');
     });

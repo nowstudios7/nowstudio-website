@@ -308,6 +308,23 @@
     var y = 0, needsLayout = true;
     var progressBar = root.querySelector('[data-sc-progress]');
     var docEl = document.documentElement;
+    var stableScroll = docEl.hasAttribute('data-stable-scroll') && window.CSS &&
+      CSS.supports('height', '100svh');
+    var phoneHeightProbe = null;
+    function stablePhoneScroll() {
+      return stableScroll && isMobile();
+    }
+    function scrollViewportHeight() {
+      if (!stablePhoneScroll()) return innerHeight;
+      if (!phoneHeightProbe) {
+        phoneHeightProbe = document.createElement('i');
+        phoneHeightProbe.setAttribute('aria-hidden', 'true');
+        phoneHeightProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+        docEl.appendChild(phoneHeightProbe);
+      }
+      return phoneHeightProbe.getBoundingClientRect().height || innerHeight;
+    }
+
 
     // One rate for the page, overridable per clip. Read from the mount root, the
     // document element, or the option bag, in that order.
@@ -577,9 +594,9 @@
       // layout() and read() are both on the returned api, so a framework's
       // updated() arriving after destroyed() enters them directly.
       if (scDead) return;
-      vh = innerHeight; vw = innerWidth;
+      vh = scrollViewportHeight(); vw = innerWidth;
       acts.forEach(function (a) {
-        if (a.pinned) a.el.style.height = (a.span * 100) + 'vh';
+        if (a.pinned) a.el.style.height = (a.span * 100) + (stablePhoneScroll() ? 'svh' : 'vh');
       });
       // The spacer is the whole document flow of a worldflight. Its height is
       // the sum of the leg weights plus one viewport: without that extra screen
@@ -883,7 +900,8 @@
           a.vp = a.dwell ? dwell(vraw, a.dwell) : vraw;
         }
         a.live = (y > a.top - vh * 1.25) && (y < a.top + a.height + vh * 1.25);
-        a.el.style.setProperty('--sc-p', a.p.toFixed(4));
+        var nextP = a.p.toFixed(4);
+        if (a.lastPaintedP !== nextP) { a.el.style.setProperty('--sc-p', nextP); a.lastPaintedP = nextP; }
 
         // Fetch earlier than we drive. A 1080p clip is megabytes, and a reader
         // who scrolls briskly will otherwise arrive at a stage that is still
@@ -1216,7 +1234,7 @@
       // Ignore URL-bar-only height changes on phones. Relaying out on those
       // makes the page jump under the reader's thumb for no reason.
       if (scDead) return;
-      if (innerWidth === lastW && isMobile()) { vh = innerHeight; return; }
+      if (innerWidth === lastW && isMobile()) { if (!stablePhoneScroll()) vh = innerHeight; return; }
       lastW = innerWidth;
       layout();
     }, { passive: true });

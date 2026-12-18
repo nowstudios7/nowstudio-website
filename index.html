@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-palette="toi">
+<html lang="vi" data-palette="toi" data-stable-scroll>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,6 +58,12 @@
 <link rel="stylesheet" href="sections/now-theme.css?v=20261211n">
 <link rel="stylesheet" href="sections/now-v3.css?v=services-links-20261218">
 <link rel="stylesheet" href="sections/album-feature.css?v=mobile-flow-20261218">
+<style>
+@media(max-width:860px) and (pointer:coarse){
+  #site-header.scrolled{background:color-mix(in oklab,var(--dark) 96%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .to-top{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+</style>
 <!-- NOW mobile album flow, isolated from the long-lived stylesheet cache -->
 <style>
 #services .svc-paths[hidden]{display:none!important}
@@ -579,7 +585,7 @@
 <section id="closing" data-sc-act="pin" data-sc-span="1.7" data-folio="Lời mời" aria-labelledby="cl-title">
   <div data-sc-stage class="cl-stage">
     <picture class="cl-bg">
-      <source media="(max-width: 1500px)" srcset="assets/now/hero-wall-bg-1400.webp">
+      <source media="(max-width: 1500px)" data-later-srcset="assets/now/hero-wall-bg-1400.webp">
       <img data-cms="page.closing.image" data-cms-img="page|closing.image" data-cms-sizes="100vw" data-later="assets/now/hero-wall-bg.webp" alt="" loading="lazy" decoding="async">
     </picture>
     <div class="cl-copy">
@@ -688,8 +694,8 @@
 </div>
 
 <script src="js/legacy-album.js?v=20261211n"></script>
-<script src="js/scrollcraft.js?v=20261211n"></script>
-<script src="js/now-v3.js?v=20261213b"></script>
+<script src="js/scrollcraft.js?v=stable-mobile-20261218"></script>
+<script src="js/now-v3.js?v=defer-closing-20261218"></script>
 <script src="js/faq-zalo-demo.js?v=cms-new-faq-20261218"></script>
 <script>window.GUIDE_BASE='guide/';</script>
 <script src="guide/guide.data.js?v=20261211n"></script>
@@ -709,7 +715,7 @@ window.Guide&&window.Guide.ready(function(G){
 <script src="sections/social.js?v=20261211n"></script>
 <script src="sections/proofs.js?v=20261211n"></script>
 <script src="js/nowcms.schema.js?v=20261211n"></script>
-<script src="js/nowcms.js?v=20261213c"></script>
+<script src="js/nowcms.js?v=deferred-source-20261218"></script>
 <script>
 /* Bảo đảm ảnh nội dung được Google và trình đọc màn hình nhận diện kể cả khi dữ liệu CMS cũ thiếu alt. */
 (function () {
