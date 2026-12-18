@@ -1373,7 +1373,13 @@ html[data-hero="dark"] { --sh-a: .45; --sh-b: .2; --sh-c: .04; --sh-d: .5; }    
  .svc-paths a{font-size:14px}
  #services .px-core{height:min(32svh,65vw);top:calc(235px + min(16svh,32.5vw))}
 }
-@media(prefers-reduced-motion:reduce),(max-height:719px),(min-width:861px) and (max-width:1100px) {
+/* Safari's visible area shrinks when the browser bars are open.
+   Keep the mobile scroll sequence except in genuinely short viewports. */
+@media(max-width:860px) and (min-height:620px) and (max-height:719px) {
+ #services .px-core{height:min(24svh,42vw);top:52%}
+ #services .service-card{--tx:var(--gut)!important}
+}
+@media(prefers-reduced-motion:reduce),(max-width:860px) and (max-height:619px),(min-width:861px) and (max-height:719px),(min-width:861px) and (max-width:1100px) {
  #services {height:auto!important;min-height:0!important;padding:88px var(--gut) 64px}
  #services .px-stage{position:relative;height:auto!important;overflow:visible}
  #services .px-head,#services .px-end{position:static;translate:none;transform:none;opacity:1;width:auto;margin:auto}
