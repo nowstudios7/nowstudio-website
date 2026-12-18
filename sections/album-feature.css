@@ -1,0 +1,331 @@
+/* Album nổi bật — bản thử trong CMS mới /?sua
+   Scroll Craft owns --sc-p on the pinned act. The image itself stays 3:2 and
+   the camera movement is made from frame, mat and type layers around it. */
+.now-album {
+  --album-p: var(--sc-p, 0);
+  --album-ink: var(--ink-d);
+  --album-muted: var(--ink-d-soft);
+  --album-accent: var(--accent);
+  --album-dark: var(--dark);
+  position: relative;
+  min-height: 100svh;
+  background: var(--album-dark);
+  color: var(--album-ink);
+  overflow: clip;
+}
+
+.now-album__stage {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background:
+    radial-gradient(70% 90% at 22% 46%, color-mix(in oklab, var(--dark-3) 72%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%);
+}
+
+.now-album__stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(105deg, rgb(10 14 15 / .78), transparent 52%, rgb(10 14 15 / .24));
+  opacity: calc(.82 - var(--album-p) * .34);
+}
+
+.now-album__stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22svh;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg, transparent, var(--dark));
+}
+
+.now-album__inner {
+  position: relative;
+  z-index: 1;
+  width: min(1280px, calc(100% - 2 * var(--gut)));
+  min-height: 100svh;
+  padding-block: clamp(72px, 12svh, 140px) clamp(42px, 8svh, 92px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(290px, .72fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 84px);
+}
+
+.now-album__topline {
+  position: absolute;
+  inset: clamp(24px, 4svh, 46px) 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid color-mix(in oklab, var(--album-ink) 19%, transparent);
+  padding-top: 11px;
+  color: var(--album-muted);
+  font: 600 10px/1.25 var(--sc-font-text), sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.now-album__topline span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  height: 1px;
+  margin: 0 12px 3px 0;
+  background: var(--album-accent);
+}
+
+.now-album__visual {
+  position: relative;
+  min-width: 0;
+  perspective: 1200px;
+}
+
+.now-album__frame-layer {
+  position: absolute;
+  inset: 4% 6% 7% 2%;
+  border: 1px solid color-mix(in oklab, var(--album-ink) 20%, transparent);
+  pointer-events: none;
+  transform: translate3d(calc((1 - var(--album-p)) * 4vw), calc((1 - var(--album-p)) * -2.5vh), 0) rotate(1.8deg);
+  transform-origin: 50% 50%;
+  opacity: calc(.28 + var(--album-p) * .42);
+  will-change: transform, opacity;
+}
+
+.now-album__frame-layer::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid color-mix(in oklab, var(--album-accent) 38%, transparent);
+}
+
+.now-album__frame-layer--back {
+  inset: 1% 2% 11% 7%;
+  transform: translate3d(calc((1 - var(--album-p)) * 7vw), calc((1 - var(--album-p)) * 2vh), 0) rotate(-1.2deg);
+  opacity: calc(.16 + var(--album-p) * .34);
+}
+
+.now-album__frame {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  transform: translate3d(calc((1 - var(--album-p)) * -3.4vw), calc((1 - var(--album-p)) * 6vh), 0) scale(calc(.92 + var(--album-p) * .08));
+  transform-origin: 50% 62%;
+  opacity: calc(.3 + var(--album-p) * .7);
+  will-change: transform, opacity;
+}
+
+.now-album__frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -13px;
+  border: 1px solid color-mix(in oklab, var(--album-ink) 13%, transparent);
+  box-shadow: 0 34px 74px -36px rgb(0 0 0 / .95);
+  transform: translate3d(calc((1 - var(--album-p)) * -1.5vw), calc((1 - var(--album-p)) * 2vh), 0);
+  transition: border-color .3s ease;
+}
+
+.now-album__photo {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #161513;
+  border: 1px solid color-mix(in oklab, var(--album-ink) 18%, transparent);
+  box-shadow: 0 38px 90px -52px rgb(0 0 0 / .95);
+  outline-offset: 6px;
+}
+
+.now-album__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translate3d(calc((1 - var(--album-p)) * 1.5vw), calc((1 - var(--album-p)) * -1vh), 0);
+  transition: filter .35s ease;
+  will-change: transform;
+}
+
+.now-album__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgb(5 8 9 / .36), transparent 42%, rgb(255 240 213 / .10));
+  mix-blend-mode: screen;
+  opacity: calc(.58 - var(--album-p) * .32);
+}
+
+.now-album__cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 13px;
+  color: var(--album-muted);
+  font: 500 10px/1.4 var(--sc-font-text), sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.now-album__frame-note {
+  position: absolute;
+  right: 3%;
+  bottom: 17%;
+  color: color-mix(in oklab, var(--album-ink) 55%, transparent);
+  font: 400 10px/1.3 var(--sc-font-text), sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: translate3d(calc((1 - var(--album-p)) * 2vw), 0, 0);
+  opacity: calc(.35 + var(--album-p) * .45);
+}
+
+.now-album__copy {
+  max-width: 40ch;
+  transform: translate3d(calc((1 - var(--album-p)) * 5vw), calc((1 - var(--album-p)) * 4vh), 0);
+  opacity: calc(.7 + var(--album-p) * .3);
+  will-change: transform, opacity;
+}
+
+.now-album__eyebrow {
+  margin: 0 0 16px;
+  color: var(--album-accent);
+  font: 600 11px/1.35 var(--sc-font-text), sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.now-album__title {
+  margin: 0 0 20px;
+  max-width: 8ch;
+  color: var(--album-ink);
+  font: 300 clamp(43px, 5.4vw, 80px)/.95 var(--sc-font-display), Georgia, serif;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.now-album__desc {
+  max-width: 32ch;
+  margin: 0 0 28px;
+  color: var(--album-muted);
+  font: 400 15px/1.7 var(--sc-font-text), sans-serif;
+}
+
+.now-album__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.now-album .now-album__cta,
+.now-album .now-album__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 16px;
+  color: var(--album-ink);
+  font: 600 12px/1.4 var(--sc-font-text), sans-serif;
+  text-decoration: none;
+  outline-offset: 5px;
+}
+
+.now-album .now-album__cta {
+  background: var(--album-accent);
+  color: var(--accent-ink);
+  box-shadow: 0 14px 30px -20px color-mix(in oklab, var(--album-accent) 85%, #000);
+}
+
+.now-album .now-album__link {
+  padding-inline: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--album-ink) 44%, transparent);
+}
+
+.now-album .now-album__cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.now-album .now-album__link:hover { border-color: var(--album-accent); }
+.now-album :focus-visible { outline: 2px solid var(--album-accent); }
+
+.now-album__scroll-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: clamp(30px, 5vh, 56px) 0 0;
+  color: color-mix(in oklab, var(--album-muted) 80%, transparent);
+  font: 500 10px/1.35 var(--sc-font-text), sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.now-album__scroll-note::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: var(--album-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(calc(.45 + var(--album-p) * .55));
+}
+
+.now-album__progress {
+  position: absolute;
+  z-index: 2;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: clamp(17px, 3svh, 30px);
+  height: 1px;
+  background: color-mix(in oklab, var(--album-ink) 16%, transparent);
+}
+
+.now-album__progress i {
+  display: block;
+  width: calc(var(--album-p) * 100%);
+  height: 100%;
+  transform-origin: 0 50%;
+  background: var(--album-accent);
+}
+
+@media (max-width: 860px) {
+  .now-album__inner {
+    width: min(100% - 40px, 620px);
+    padding-block: 70px 48px;
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 28px;
+  }
+  .now-album__visual { order: 1; }
+  .now-album__copy { order: 2; max-width: 34ch; }
+  .now-album__title { max-width: 11ch; font-size: clamp(42px, 12vw, 62px); }
+  .now-album__desc { margin-bottom: 18px; font-size: 14px; }
+  .now-album__scroll-note { margin-top: 22px; }
+  .now-album__frame-note { display: none; }
+  .now-album__cap { margin-top: 9px; font-size: 9px; }
+}
+
+@media (max-width: 520px) {
+  .now-album__inner { width: calc(100% - 40px); gap: 20px; }
+  .now-album__topline { font-size: 9px; }
+  .now-album__frame::before { inset: -8px; }
+  .now-album__desc { line-height: 1.6; }
+  .now-album__actions { gap: 10px 14px; }
+  .now-album .now-album__cta, .now-album .now-album__link { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-album__frame,
+  .now-album__frame-layer,
+  .now-album__frame-layer--back,
+  .now-album__frame::before,
+  .now-album__photo img,
+  .now-album__copy,
+  .now-album__frame-note { transform: none !important; }
+  .now-album__frame,
+  .now-album__copy { opacity: 1; }
+}
+
+/* Reversible preview flag for the independently verified 23-image Câu chuyện block. */
+#editorial.album-draft-hidden { display: none !important; }

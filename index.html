@@ -56,7 +56,8 @@
 <link rel="stylesheet" href="sections/proofs.css?v=20261211n">
 <link rel="stylesheet" href="sections/legacy-album.css?v=20261211n">
 <link rel="stylesheet" href="sections/now-theme.css?v=20261211n">
-<link rel="stylesheet" href="sections/now-v3.css?v=20261213b">
+<link rel="stylesheet" href="sections/now-v3.css?v=cms-new-faq-20261218b">
+<link rel="stylesheet" href="sections/album-feature.css?v=cms-new-scroll-20261218">
 <script src="js/now-net.js?v=20261211n"></script>
 <script src="js/now-theme.js?v=20261211n"></script>
 <noscript><style>html,body{overflow-x:clip}</style></noscript>
@@ -163,6 +164,32 @@
   </div>
 </section>
 
+<!-- Album đại diện, ngay sau hero -->
+<section class="now-album" id="album-dai-dien" data-sc-act="pin" data-sc-span="1.75" data-folio="Album nổi bật" aria-labelledby="now-album-title">
+  <div class="now-album__stage" data-sc-stage>
+    <div class="now-album__inner">
+      <div class="now-album__visual">
+        <span class="now-album__frame-layer now-album__frame-layer--back" aria-hidden="true"></span>
+        <span class="now-album__frame-layer" aria-hidden="true"></span>
+        <figure class="now-album__frame">
+          <a class="now-album__photo" href="https://www.nowstudio.vn/blog/ngay-cuoi-cu-nhin-nhau-la-cuoi" aria-label="Xem album này — Ngày cưới, cứ nhìn nhau là cười">
+            <img src="/__album_assets/magimir.webp" width="1440" height="960" alt="Ảnh đại diện album cưới MagiMir của NOW Studio" loading="lazy" decoding="async">
+          </a>
+        </figure>
+      </div>
+      <div class="now-album__copy">
+        <h2 class="now-album__title" id="now-album-title">Ngày cưới, cứ nhìn nhau là cười</h2>
+        <p class="now-album__desc">Hai bạn cứ vui ngày cưới của mình.</p>
+        <div class="now-album__actions">
+          <a class="now-album__cta" href="https://www.nowstudio.vn/blog/ngay-cuoi-cu-nhin-nhau-la-cuoi">Xem album này <span aria-hidden="true">↗</span></a>
+          <a class="now-album__link" href="/album/">Xem tất cả album</a>
+        </div>
+      </div>
+    </div>
+    <div class="now-album__progress" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
 
 <!-- ══ 3 · LỜI NGỎ: bên trái ảnh lớn đứng yên đổi dần (ảnh lấy từ CMS › Hero › Ảnh trình chiếu),
      bên phải chữ sáng lên từng từ theo nhịp cuộn, như đang đọc chậm. ══ -->
@@ -256,7 +283,7 @@
 </section>
 
 <!-- ══ 4 · CÂU CHUYỆN: ảnh tự nhiên, ba cột trôi ở ba độ sâu ══ -->
-<section id="editorial" class="ground-paper merged-story" data-screen-label="Editorial Story Gallery" data-folio="Câu chuyện">
+<section id="editorial" class="ground-paper merged-story album-draft-hidden" data-draft-hidden="editorial-23" data-screen-label="Editorial Story Gallery" data-folio="Câu chuyện">
   <!-- Khung ngắm: mỗi nấc cuộn là một lần bấm máy. Ảnh lấy từ CMS › Gallery › Câu chuyện (gallery.js vẽ vào .e-cols, ở đây chỉ làm nguồn).
        Khung tự đổi hình theo đúng tỉ lệ từng ảnh (không cắt mặt); dải phim bên dưới chạy theo; bấm vào ảnh để xem lớn. -->
   <div class="ev-act" data-sc-act="pin" data-sc-span="4.4">
@@ -437,7 +464,7 @@
 
 <!-- ══ QUY TRÌNH: 4 bước, đi chéo như bậc thang. Đường nối giữa các số tự vẽ theo nhịp cuộn (--pk).
      Nội dung không có con số cam kết (giá, ngày giao): những thông tin đó NOW tự điền khi xác nhận. ══ -->
-<section id="process" class="ground-paper" data-folio="Quy trình" aria-labelledby="pc-title">
+<section id="process" class="ground-paper process-draft-hidden" data-draft-hidden="process" data-folio="Quy trình" aria-labelledby="pc-title">
   <div class="pc-head">
     <h2 data-ed="e32" id="pc-title">Từ <mark class="hl">tin nhắn đầu tiên</mark> <em>đến cuốn album</em></h2>
     <p data-ed="e33">Bốn bước, không giấy tờ rườm rà. Bạn chỉ cần nhắn một câu, phần còn lại NOW đi cùng bạn.</p>
@@ -478,7 +505,7 @@
 
 <!-- ══ HỎI ĐÁP: tĩnh, nhẹ (khoảng lặng trước đoạn kết). Bấm để mở từng câu, không cần JS.
      NỘI DUNG MẪU: NOW cần xác nhận lại các câu trả lời trước khi đưa lên mạng. ══ -->
-<section id="faq" data-folio="Hỏi đáp" aria-labelledby="fq-title">
+<section id="faq-source" data-folio="Hỏi đáp" aria-labelledby="fq-title" class="faq-draft-hidden">
   <div class="fq-wrap">
     <div class="fq-head">
       <h2 data-ed="e43" id="fq-title">Hỏi trước, <em><mark class="hl">cưới yên tâm</mark></em></h2>
@@ -507,29 +534,28 @@
         <h2 data-ed="e59" class="zl-title" id="zalo-title">Hỏi nhanh qua <em>Zalo</em></h2>
         <p data-ed="e60" class="zl-sub">Còn lịch trống ngày cưới của bạn không, gói nào hợp, chụp ở đâu đẹp... Cứ nhắn thẳng cho NOW, không cần điền form.</p>
         <div class="zl-acts">
-          <span class="zl-btn-wrap"><span class="zl-ring" aria-hidden="true"></span><span class="zl-ring" aria-hidden="true"></span>
-          <a data-ed="e61" class="zl-btn" data-zalo href="https://zalo.me/0969927875" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6a3.5 3.5 0 0 1-3.5 3.5H11l-4.5 4v-4.2A3.5 3.5 0 0 1 4 12.5z"/><path d="M9 7.6h5.2L9 12.4h5.2"/></svg>
-            Nhắn Zalo cho NOW
-          </a></span>
           <span class="zl-num">Zalo: <b data-zalo-num>096 992 7875</b></span>
         </div>
       </div>
-      <div class="zl-phone" aria-hidden="true">
+      <div class="zl-phone" role="region" aria-label="Demo tin nhắn minh hoạ, không phải cuộc trò chuyện trực tiếp">
         <div class="zl-screen">
           <div class="zl-chat-top"><span class="zl-ava">N</span><span><b>NOW Studio</b><i>Thường trả lời trong giờ làm việc</i></span></div>
-          <div class="zl-thread">
-            <div class="zl-flow">
-              <span class="zl-day">Hôm nay</span>
-              <div class="zl-msg zl-msg--in">Chào NOW, tháng 3 năm sau mình cưới, còn lịch không ạ?</div>
-              <div class="zl-msg zl-msg--in">Mình muốn chụp phóng sự ngày cưới, kiểu tự nhiên.</div>
-              <div class="zl-msg zl-typing"><span></span><span></span><span></span></div>
-              <div class="zl-msg zl-msg--out">NOW đây ạ. Bạn cho mình xin ngày và địa điểm cụ thể nhé.<span class="zl-react"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></span></div>
-              <span class="zl-msg zl-seen">Đã xem</span>
-            </div>
+          <div id="faq" class="zl-faq-demo" aria-label="Câu hỏi thường gặp, bản minh hoạ" tabindex="-1">
+            <p class="zl-faq-demo__title">Hỏi nhanh</p>
+            <div class="zl-faq-choices" role="group" aria-label="Chọn một câu hỏi"></div>
+            <div class="zl-faq-live" id="zl-faq-live" role="log" aria-live="polite" aria-atomic="true"></div>
           </div>
-          <div class="zl-hearts"><i style="--o:0;--x:-18px"></i><i style="--o:.18;--x:14px"></i><i style="--o:.34;--x:-6px"></i><i style="--o:.5;--x:22px"></i><i style="--o:.64;--x:-24px"></i></div>
-          <p class="zl-note">Ví dụ minh hoạ</p>
+          <div class="zl-faq-cta-wrap">
+            <span class="zl-ring" aria-hidden="true"></span><span class="zl-ring" aria-hidden="true"></span>
+            <a data-ed="e61" class="zl-btn" data-zalo href="https://zalo.me/0969927875" target="_blank" rel="noopener noreferrer" aria-describedby="zl-faq-cta-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6a3.5 3.5 0 0 1-3.5 3.5H11l-4.5 4v-4.2A3.5 3.5 0 0 1 4 12.5z"/><path d="M9 7.6h5.2L9 12.4h5.2"/></svg>
+              Nhắn Zalo cho NOW
+            </a>
+            <span class="zl-faq-cta-note" id="zl-faq-cta-note">Mở Zalo · không tự gửi</span>
+          </div>
+          <div class="zl-thread">
+            <div class="zl-flow" aria-hidden="true"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -651,6 +677,8 @@
 <script src="js/legacy-album.js?v=20261211n"></script>
 <script src="js/scrollcraft.js?v=20261211n"></script>
 <script src="js/now-v3.js?v=20261213b"></script>
+<script src="js/album-feature.js?v=cms-new-scroll-20261218"></script>
+<script src="js/faq-zalo-demo.js?v=cms-new-faq-20261218"></script>
 <script>window.GUIDE_BASE='guide/';</script>
 <script src="guide/guide.data.js?v=20261211n"></script>
 <script src="guide/guide.js?v=20261212a"></script>
