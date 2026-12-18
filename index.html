@@ -58,6 +58,19 @@
 <link rel="stylesheet" href="sections/now-theme.css?v=20261211n">
 <link rel="stylesheet" href="sections/now-v3.css?v=services-links-20261218">
 <link rel="stylesheet" href="sections/album-feature.css?v=mobile-flow-20261218">
+<!-- NOW mobile album flow, isolated from the long-lived stylesheet cache -->
+<style>
+#services .svc-paths[hidden]{display:none!important}
+@media(max-width:860px){
+ #album-dai-dien{--album-p:1;height:auto!important;min-height:0}
+ #album-dai-dien .now-album__stage{position:relative;top:auto;height:auto;min-height:0}
+ #album-dai-dien .now-album__inner{min-height:0}
+ #album-dai-dien :is(.now-album__frame,.now-album__frame-layer,.now-album__photo img,.now-album__copy,.now-album__frame-note),
+ #album-dai-dien .now-album__frame::before{transform:none;will-change:auto}
+ #album-dai-dien .now-album__progress{display:none}
+}
+@media(prefers-reduced-motion:reduce){#album-dai-dien{--album-p:1}}
+</style>
 <script src="js/now-net.js?v=20261211n"></script>
 <script src="js/now-theme.js?v=20261211n"></script>
 <noscript><style>html,body{overflow-x:clip}</style></noscript>
