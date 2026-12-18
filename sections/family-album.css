@@ -1,0 +1,14 @@
+.family-album-page .cover-img { aspect-ratio:auto; background:transparent; overflow:visible; }
+.family-album-page .cover-img img { width:auto; max-width:100%; height:auto; max-height:72vh; object-fit:contain; }
+.family-album-page .post-cover { margin-bottom:52px; }
+.family-album-btn { display:block; margin:24px auto 54px; background:#252523; color:white; border:0; padding:14px 25px; font:inherit; cursor:pointer; border-radius:3px; }
+.family-album-view { position:fixed; inset:0; background:#111; color:white; border:0; width:100vw; height:100dvh; max-width:100vw; max-height:100dvh; margin:0; padding:0; overflow:hidden; display:none; }
+.family-album-view[open] { display:grid; place-items:center; }
+.family-album-view img { max-width:calc(100vw - 96px); max-height:calc(100dvh - 90px); object-fit:contain; }
+.family-album-view button { position:absolute; background:#222b; border:0; color:white; cursor:pointer; border-radius:50%; font-size:36px; width:48px; height:48px; display:grid; place-items:center; }
+.family-album-close { top:15px; right:15px; }
+.family-album-prev { left:10px; top:calc(50% - 24px); }
+.family-album-next { right:10px; top:calc(50% - 24px); }
+.family-album-count { position:absolute; bottom:14px; color:white; font:14px sans-serif; }
+.family-album-page .post-masonry img { cursor:zoom-in; }
+.family-album-view::backdrop { background:#111; }

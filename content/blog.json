@@ -1,6 +1,517 @@
 {
   "posts": [
     {
+      "id": "phuong-chau-mot-ngay-o-nha",
+      "slug": "mot-ngay-o-nha",
+      "title": "Một ngày ở nhà",
+      "cat": "photography",
+      "date": "2026-12-18",
+      "author": "NOW Studio",
+      "status": "published",
+      "photoLayout": "masonry3",
+      "cover": "media/phuong-chau/057_IMG_6792.webp",
+      "coverW": 1544,
+      "blocks": [
+        {
+          "t": "lead",
+          "x": "Hôm đó mình ghé nhà và để hai đứa bé cứ chơi theo cách của tụi nhỏ. Mình không muốn ngắt cuộc chơi để mọi người nhìn vào máy, mình cứ thích chờ lúc họ tự quay sang nhau rồi bấm máy."
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/001_IMG_5658.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/002_IMG_5672.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/003_IMG_5677.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/004_IMG_5689.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/005_IMG_5691.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/006_IMG_5702.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/007_IMG_5715.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/008_IMG_5718.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/009_IMG_5727.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/010_IMG_5733.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/011_IMG_5779.webp",
+          "w": 1600,
+          "r": 0.7575757575757576,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/012_IMG_5801.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/013_IMG_5811.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/014_IMG_5785.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/015_IMG_5792.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/016_IMG_5818.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/017_IMG_5844.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/018_IMG_5957.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/019_IMG_5967.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/020_IMG_5861.webp",
+          "w": 1594,
+          "r": 0.7245454545454545,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/021_IMG_5887.webp",
+          "w": 1594,
+          "r": 0.7245454545454545,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/022_IMG_5931.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/023_IMG_5953.webp",
+          "w": 1600,
+          "r": 0.7407407407407407,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/024_IMG_6033.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/025_IMG_5975.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/026_IMG_5991.webp",
+          "w": 1577,
+          "r": 0.7168181818181818,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/027_IMG_6001.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/028_IMG_6016.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/029_IMG_6041.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/030_IMG_6046.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/031_IMG_6050.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/032_IMG_6059.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/033_IMG_6054.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/034_IMG_6085.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/035_IMG_6110.webp",
+          "w": 1600,
+          "r": 1.4022787028922,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/036_IMG_6112.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/037_IMG_6131.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/038_IMG_6122.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/039_IMG_6148.webp",
+          "w": 1600,
+          "r": 0.7407407407407407,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/040_IMG_6153.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/041_IMG_6164.webp",
+          "w": 1600,
+          "r": 0.7407407407407407,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/042_IMG_6199.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/043_IMG_6225.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/044_IMG_6258.webp",
+          "w": 1594,
+          "r": 0.7245454545454545,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/045_IMG_6269.webp",
+          "w": 1594,
+          "r": 0.7245454545454545,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/046_IMG_6301.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/047_IMG_6332.webp",
+          "w": 1600,
+          "r": 0.7575757575757576,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/048_IMG_6334.webp",
+          "w": 1600,
+          "r": 0.7575757575757576,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/049_IMG_6433.webp",
+          "w": 1600,
+          "r": 0.7407407407407407,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/050_IMG_6450.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/051_IMG_6465.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/052_IMG_6475.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/053_IMG_6495.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/054_IMG_6537.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/055_IMG_6565.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/056_IMG_6585.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/057_IMG_6792.webp",
+          "w": 1544,
+          "r": 0.7018181818181818,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/058_IMG_6811.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/059_IMG_6821.webp",
+          "w": 1600,
+          "r": 0.7326007326007326,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/060_IMG_6823.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/061_IMG_6829.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/062_IMG_6824.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/063_IMG_6835.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/064_IMG_6851.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/065_IMG_6882.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/066_IMG_6896.webp",
+          "w": 1600,
+          "r": 1.499531396438613,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/067_IMG_6928.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/068_IMG_6924.webp",
+          "w": 1467,
+          "r": 0.6668181818181819,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/069_IMG_6930.webp",
+          "w": 1600,
+          "r": 0.7326007326007326,
+          "cap": ""
+        },
+        {
+          "t": "img",
+          "src": "media/phuong-chau/070_IMG_6398.webp",
+          "w": 1560,
+          "r": 0.7090909090909091,
+          "cap": ""
+        }
+      ],
+      "excerpt": "Hôm đó mình ghé nhà và để hai đứa bé cứ chơi theo cách của tụi nhỏ. Mình không muốn ngắt cuộc chơi để mọi người nhìn vào máy, mình cứ thích chờ lúc họ tự quay sang nhau rồi bấm máy.",
+      "readMin": 1,
+      "coverAlt": "Một ngày ở nhà"
+    },
+    {
       "id": "pq9m2wkwd",
       "slug": "ngay-cuoi-cu-nhin-nhau-la-cuoi",
       "photoLayout": "masonry3",

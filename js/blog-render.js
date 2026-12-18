@@ -171,7 +171,8 @@ export function postPage(post, opts) {
     mainEntityOfPage: seo.canonical
   };
   if (cover) ld.image = abs(cover);
-  const steadyPhotos = post.slug === "ngay-cuoi-cu-nhin-nhau-la-cuoi";
+  const familyAlbum = post.slug === "mot-ngay-o-nha";
+  const steadyPhotos = post.slug === "ngay-cuoi-cu-nhin-nhau-la-cuoi" || familyAlbum;
   const masonry = steadyPhotos && post.photoLayout === 'masonry3';
   return `<!DOCTYPE html>
 <html lang="vi">
@@ -188,10 +189,10 @@ ${seo.canonical ? `<meta property="og:url" content="${esc(seo.canonical)}">` : '
 <meta property="og:description" content="${esc(desc)}">
 ${cover ? `<meta property="og:image" content="${esc(abs(cover))}">${post.coverAlt ? `<meta property="og:image:alt" content="${esc(post.coverAlt)}">` : ''}` : ''}
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/sections/blog-post.css">
+<link rel="stylesheet" href="/sections/blog-post.css">${familyAlbum ? '\n<link rel="stylesheet" href="/sections/family-album.css">' : ''}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
-<body>
+<body${familyAlbum ? ' class="family-album-page"' : ''}>
 <header>
   <a href="/" class="logo" aria-label="Về trang chủ NOW Studio">NOW<span>·</span>STUDIO</a>
   <nav>
@@ -213,7 +214,8 @@ ${cover ? `<meta property="og:image" content="${esc(abs(cover))}">${post.coverAl
 </div>
 ${cover ? `<div class="post-cover"><div class="cover-img"><img src="${esc(cover)}"${srcsetAttr(post.cover, post.coverSz, post.coverW, R, '(max-width: 1100px) 100vw, 1100px')} alt="${esc(post.coverAlt || post.title)}" fetchpriority="high"></div></div>` : '<div style="height:24px"></div>'}
 <article class="post-body${masonry ? ' masonry-article' : ''}">
-${blocksHtml(post.blocks, R, steadyPhotos, masonry ? 'masonry3' : '')}
+${blocksHtml(post.blocks, R, steadyPhotos, masonry ? 'masonry3' : '')}${familyAlbum ? `
+<button class="family-album-btn" type="button">Xem toàn bộ album</button><dialog class="family-album-view" aria-label="Xem toàn bộ album"><button class="family-album-close" type="button" aria-label="Đóng">×</button><button class="family-album-prev" type="button" aria-label="Ảnh trước">‹</button><img alt=""><button class="family-album-next" type="button" aria-label="Ảnh sau">›</button><span class="family-album-count" aria-live="polite"></span></dialog>` : ''}
 <p class="post-services"><a href="/chup-anh-pre-wedding">Chụp ảnh hai bạn trước ngày cưới</a><a href="/phong-su-cuoi">Chụp phóng sự trong ngày cưới</a></p>
 </article>
 <div class="post-cta"><div>
@@ -268,7 +270,7 @@ ${rel.map((p) => `<a class="related-card" href="${esc(postUrl(p))}"><div class="
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
-<script defer src="/js/article-share.js"></script>
+<script defer src="/js/article-share.js"></script>${familyAlbum ? '\n<script defer src="/js/family-album.js"></script>' : ''}
 </body>
 </html>`;
 }
